@@ -15,10 +15,10 @@
           </DialogTitle>
         </DialogHeader>
 
-        <LogosThe1068fm class="mx-auto w-1/2" />
+        <LogosThe1068readers class="mx-auto w-1/2" />
         <section class="prose">
           <p>
-            <em>the1068fm</em> 是由 <b>COSMO 智慧校园平台运研中心</b> 为 <b>风华子衿广播站</b> 声声慢点歌节目开发的一体化系统，包含歌曲投稿，歌曲审核，一键排歌，导出歌单等功能。
+            <em>the1068readers</em> 是由 <b>COSMO 智慧校园平台运研中心</b> 为 <b>风华子衿广播站</b> 开发的一体化书评系统，包含书评投稿、书籍信息管理、内容审核、评论与点赞等功能。
           </p>
           <p>
             这个项目的代码是开源的，你可以在

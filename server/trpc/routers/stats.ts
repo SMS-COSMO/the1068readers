@@ -1,82 +1,104 @@
-import type { TSongState } from '~~/types';
-import { count } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 import { db } from '~~/server/db';
-import { songs, users } from '~~/server/db/schema';
+import { commentLikes, comments, postLikes, posts, users } from '~~/server/db/schema';
 import { adminProcedure, protectedProcedure, router } from '../trpc';
 
-async function getSongMap() {
-  const songs = await db.query.songs.findMany({
-    columns: {
-      createdAt: true,
-      state: true,
-    },
-  });
-
-  const map = new Map<string, { [key in TSongState]: number }>();
-  for (const song of songs) {
-    const date = song.createdAt.toLocaleDateString('zh-CN');
-    const val = map.get(date) ?? { approved: 0, dropped: 0, pending: 0, rejected: 0, used: 0, ghost: 0 };
-    val[song.state]++;
-    map.set(date, val);
-  };
-
-  return { songs, map };
+function toDateKey(date: Date) {
+  return date.toLocaleDateString('zh-CN');
 }
 
 export const statsRouter = router({
+  /** 后台数据看板 */
   dashboard: adminProcedure
     .query(async () => {
-      const userCount = (await db.select({ count: count() }).from(users))[0]?.count;
+      const [postTotal, commentTotal, userTotal, pendingPosts, pendingComments] = await Promise.all([
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(posts),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(comments),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(users),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(posts).where(eq(posts.state, 'pending')),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(comments).where(eq(comments.state, 'pending')),
+      ]);
 
-      const { songs, map } = await getSongMap();
+      const postTimes = await db.select({ createdAt: posts.createdAt }).from(posts);
+      const commentTimes = await db.select({ createdAt: comments.createdAt }).from(comments);
+
+      const map = new Map<string, { post: number; comment: number }>();
+      const bump = (date: Date, key: 'post' | 'comment') => {
+        const day = toDateKey(date);
+        const value = map.get(day) ?? { post: 0, comment: 0 };
+        value[key]++;
+        map.set(day, value);
+      };
+      for (const row of postTimes)
+        bump(row.createdAt, 'post');
+      for (const row of commentTimes)
+        bump(row.createdAt, 'comment');
 
       return {
-        songCount: songs.length,
-        userCount,
-        chart: Array.from(map, ([date, count]) => ({ date, ...count })).toSorted((a, b) => (new Date(a.date)).getTime() - (new Date(b.date)).getTime()),
+        postCount: postTotal?.[0]?.value ?? 0,
+        commentCount: commentTotal?.[0]?.value ?? 0,
+        userCount: userTotal?.[0]?.value ?? 0,
+        pendingCount: (pendingPosts?.[0]?.value ?? 0) + (pendingComments?.[0]?.value ?? 0),
+        chart: Array.from(map, ([date, value]) => ({ date, ...value }))
+          .toSorted((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
       };
     }),
 
-  count: protectedProcedure
+  /** 公开统计页概览 */
+  overview: protectedProcedure
     .query(async () => {
-      const userCount = (await db.select({ count: count() }).from(users))[0]?.count;
-      const songCount = (await db.select({ count: count() }).from(songs))[0]?.count;
+      const [postTotal, commentTotal, userTotal] = await Promise.all([
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(posts),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(comments),
+        db.select({ value: sql<number>`count(*)`.mapWith(Number) }).from(users),
+      ]);
 
       return {
-        userCount,
-        songCount,
+        postCount: postTotal?.[0]?.value ?? 0,
+        commentCount: commentTotal?.[0]?.value ?? 0,
+        userCount: userTotal?.[0]?.value ?? 0,
       };
     }),
 
-  song: protectedProcedure
+  /** 获赞最多的用户排行榜（只统计审核通过内容收到的赞） */
+  ranking: protectedProcedure
     .query(async () => {
-      const { map } = await getSongMap();
-      return Array.from(
-        map,
-        ([date, count]) => ({
-          date,
-          count: count.approved + count.used + count.ghost + count.dropped + count.pending + count.rejected,
-        }),
-      ).toSorted((a, b) => ((new Date(b.date)).getTime() - (new Date(a.date)).getTime()));
-    }),
+      const [postRows, commentRows] = await Promise.all([
+        db
+          .select({ authorId: posts.authorId, value: sql<number>`count(*)`.mapWith(Number) })
+          .from(postLikes)
+          .innerJoin(posts, eq(postLikes.postId, posts.id))
+          .where(eq(posts.state, 'approved'))
+          .groupBy(posts.authorId),
+        db
+          .select({ authorId: comments.authorId, value: sql<number>`count(*)`.mapWith(Number) })
+          .from(commentLikes)
+          .innerJoin(comments, eq(commentLikes.commentId, comments.id))
+          .where(eq(comments.state, 'approved'))
+          .groupBy(comments.authorId),
+      ]);
 
-  singer: protectedProcedure
-    .query(async () => {
-      const singers = await db.query.songs.findMany({
-        columns: {
-          singerId: true,
-          singerName: true,
-        },
-      });
+      const totals = new Map<string, number>();
+      for (const row of [...postRows, ...commentRows])
+        totals.set(row.authorId, (totals.get(row.authorId) ?? 0) + row.value);
 
-      const map = new Map<string, { singerName: string; count: number }>();
-      for (const singer of singers) {
-        if (!singer.singerId || !singer.singerName)
-          continue;
-        const count = map.get(singer.singerId)?.count ?? 0;
-        map.set(singer.singerId, { singerName: singer.singerName, count: count + 1 });
-      }
+      const top = Array.from(totals, ([userId, likeCount]) => ({ userId, likeCount }))
+        .toSorted((a, b) => b.likeCount - a.likeCount)
+        .slice(0, 20);
+      if (!top.length)
+        return [];
 
-      return Array.from(map, ([singerId, count]) => ({ singerId, ...count })).toSorted((a, b) => b.count - a.count);
+      const userRows = await db
+        .select({ id: users.id, uid: users.uid, name: users.name })
+        .from(users)
+        .where(inArray(users.id, top.map(row => row.userId)));
+      const userMap = new Map(userRows.map(row => [row.id, row]));
+
+      return top.map((row, index) => ({
+        rank: index + 1,
+        uid: userMap.get(row.userId)?.uid ?? 0,
+        name: userMap.get(row.userId)?.name ?? '',
+        likeCount: row.likeCount,
+      }));
     }),
 });

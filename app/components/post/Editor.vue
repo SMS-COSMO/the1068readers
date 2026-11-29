@@ -1,0 +1,161 @@
+<template>
+  <form
+    class="flex flex-col gap-6"
+    @submit="onSubmit"
+  >
+    <FormField v-slot="{ componentField }" name="title">
+      <FormItem>
+        <FormLabel>标题</FormLabel>
+        <FormControl>
+          <Input type="text" placeholder="书评标题" v-bind="componentField" />
+        </FormControl>
+        <FormMessage />
+      </FormItem>
+    </FormField>
+
+    <FormField v-slot="{ value, handleChange }" name="category">
+      <FormItem>
+        <FormLabel>分类</FormLabel>
+        <Select :model-value="value" @update:model-value="handleChange">
+          <SelectTrigger>
+            <SelectValue placeholder="选择分类" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="category in postCategories" :key="category" :value="category">
+              {{ category }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+        <FormMessage />
+      </FormItem>
+    </FormField>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col">
+          <Label>关联书籍</Label>
+          <span class="text-xs text-muted-foreground">至少一本，可以关联多本。</span>
+        </div>
+        <Button type="button" variant="outline" size="sm" class="gap-1" @click="addBook">
+          <Icon name="lucide:plus" size="14" />
+          添加书籍
+        </Button>
+      </div>
+
+      <div
+        v-for="(book, index) in values.book"
+        :key="index"
+        class="flex flex-col gap-3 rounded-lg border p-4"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-muted-foreground">书籍 {{ index + 1 }}</span>
+          <Button
+            v-if="values.book.length > 1"
+            type="button"
+            variant="ghost"
+            size="icon"
+            class="size-7"
+            @click="removeBook(index)"
+          >
+            <Icon name="lucide:trash-2" size="14" />
+          </Button>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-2">
+            <Label :for="`book-name-${index}`">书名</Label>
+            <Input :id="`book-name-${index}`" v-model="book.name" placeholder="书名" />
+          </div>
+          <div class="grid gap-2">
+            <Label :for="`book-author-${index}`">作者</Label>
+            <Input :id="`book-author-${index}`" v-model="book.author" placeholder="作者" />
+          </div>
+          <div class="grid gap-2">
+            <Label :for="`book-publisher-${index}`">出版社</Label>
+            <Input :id="`book-publisher-${index}`" v-model="book.publisher" placeholder="出版社" />
+          </div>
+          <div class="grid gap-2">
+            <Label :for="`book-isbn-${index}`">ISBN（可选）</Label>
+            <Input :id="`book-isbn-${index}`" v-model="book.isbn" placeholder="ISBN" />
+          </div>
+        </div>
+      </div>
+
+      <p v-if="bookError" class="text-sm text-destructive">
+        {{ bookError }}
+      </p>
+    </div>
+
+    <FormField v-slot="{ componentField }" name="content">
+      <FormItem>
+        <FormLabel>书评内容</FormLabel>
+        <FormControl>
+          <Textarea v-bind="componentField" placeholder="写下你的书评……" class="min-h-60" />
+        </FormControl>
+        <FormMessage />
+      </FormItem>
+    </FormField>
+
+    <Button type="submit" class="self-end" :disabled="submitting">
+      <Icon v-if="submitting" name="lucide:loader-circle" class="mr-2 animate-spin" />
+      {{ submitLabel }}
+    </Button>
+  </form>
+</template>
+
+<script setup lang="ts">
+import type { TPostForm } from '~~/constants/validation';
+import { postCategories } from '~~/constants';
+import { postFormSchema } from '~~/constants/validation';
+
+const props = defineProps<{
+  initialValue?: TPostForm;
+  submitting?: boolean;
+  submitLabel?: string;
+}>();
+
+const emit = defineEmits<{ (e: 'submit', value: TPostForm): void }>();
+
+function emptyBook() {
+  return { name: '', author: '', publisher: '', isbn: '' };
+}
+
+const initialValues: TPostForm = props.initialValue ?? {
+  title: '',
+  category: postCategories[0],
+  book: [emptyBook()],
+  content: '',
+};
+
+const { handleSubmit, values, errors } = useForm<TPostForm>({
+  validationSchema: toTypedSchema(postFormSchema),
+  initialValues,
+});
+
+function addBook() {
+  values.book.push(emptyBook());
+}
+
+function removeBook(index: number) {
+  values.book.splice(index, 1);
+}
+
+const bookError = computed(() => {
+  const error = errors.value.book;
+  if (!error)
+    return '';
+  return typeof error === 'string' ? error : '请完整填写书籍信息';
+});
+
+const onSubmit = handleSubmit((formValues) => {
+  emit('submit', {
+    ...formValues,
+    book: formValues.book.map(book => ({
+      name: book.name.trim(),
+      author: book.author.trim(),
+      publisher: book.publisher.trim(),
+      isbn: book.isbn?.trim() ?? '',
+    })),
+  });
+});
+</script>

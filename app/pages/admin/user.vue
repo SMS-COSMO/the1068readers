@@ -87,7 +87,7 @@ import {
 } from '@tanstack/vue-table';
 import TablePermission from '~/components/admin/user/TablePermission.vue';
 
-import HistorySheet from '~/components/song/HistorySheet.vue';
+import UserContentsSheet from '~/components/post/UserContentsSheet.vue';
 import Button from '~/components/ui/button/Button.vue';
 import { valueUpdater } from '~/lib/utils';
 
@@ -117,11 +117,14 @@ const columns: ColumnDef<a>[] = [
     cell: ({ row }) => row.getValue('name'),
   },
   {
-    accessorKey: 'songs',
-    header: '点歌记录',
+    id: 'contents',
+    header: '投稿',
     cell: ({ row }) => h(
-      HistorySheet,
-      { songs: row.original.songs },
+      UserContentsSheet,
+      {
+        posts: row.original.posts,
+        comments: row.original.comments,
+      },
     ),
   },
   {

@@ -1,0 +1,89 @@
+import type { TPostForm } from '~~/constants/validation';
+import { and, eq } from 'drizzle-orm';
+import { db } from '../db';
+import { postBooks, posts } from '../db/schema';
+
+/** 参与屏蔽词校验的全部文本 */
+export function postTextFields(input: TPostForm): string[] {
+  return [
+    input.title,
+    input.content,
+    ...input.book.flatMap(book => [book.name, book.author, book.publisher, book.isbn ?? '']),
+  ];
+}
+
+/**
+ * 创建一篇待审核书评，返回新书评编号。
+ * 书籍与书评在同一事务中写入，避免出现没有书籍的空书评。
+ */
+export async function createPost(authorId: string, input: TPostForm): Promise<number> {
+  return await db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(posts)
+      .values({
+        authorId,
+        title: input.title,
+        content: input.content,
+        category: input.category,
+      })
+      .returning({ id: posts.id });
+
+    if (!created)
+      throw new Error('Failed to create post');
+
+    await tx
+      .insert(postBooks)
+      .values(input.book.map((book, index) => ({
+        postId: created.id,
+        name: book.name,
+        author: book.author,
+        publisher: book.publisher,
+        isbn: book.isbn?.trim() || null,
+        position: index,
+      })));
+
+    return created.id;
+  });
+}
+
+/**
+ * 修改自己的书评。任何修改都会清空驳回理由并重新进入审核队列。
+ * 返回 false 表示书评不存在或不属于当前用户。
+ */
+export async function updatePost(authorId: string, id: number, input: TPostForm): Promise<boolean> {
+  const existing = await db.query.posts.findFirst({
+    where: and(eq(posts.id, id), eq(posts.authorId, authorId)),
+    columns: { id: true },
+  });
+  if (!existing)
+    return false;
+
+  await db.transaction(async (tx) => {
+    await tx
+      .update(posts)
+      .set({
+        title: input.title,
+        content: input.content,
+        category: input.category,
+        state: 'pending',
+        rejectMessage: null,
+        updatedAt: new Date(),
+      })
+      .where(eq(posts.id, id));
+
+    await tx.delete(postBooks).where(eq(postBooks.postId, id));
+
+    await tx
+      .insert(postBooks)
+      .values(input.book.map((book, index) => ({
+        postId: id,
+        name: book.name,
+        author: book.author,
+        publisher: book.publisher,
+        isbn: book.isbn?.trim() || null,
+        position: index,
+      })));
+  });
+
+  return true;
+}

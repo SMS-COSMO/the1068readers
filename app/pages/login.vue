@@ -11,7 +11,7 @@
                     登录
                   </h1>
                   <p class="text-balance text-muted-foreground">
-                    使用希悦账号登录 <span class="font-mono">the1068fm</span>
+                    使用希悦账号登录 <span class="font-mono">the1068readers</span>
                   </p>
                 </div>
                 <Tabs default-value="password">
@@ -98,7 +98,7 @@
               </div>
             </div>
             <div class="hidden items-center justify-center bg-muted md:flex">
-              <LogosThe1068fm class="w-[250px]" />
+              <LogosThe1068readers class="w-[250px]" />
             </div>
           </CardContent>
         </Card>
@@ -108,7 +108,53 @@
 </template>
 
 <script setup lang="ts">
+import type { RouterOutput } from '~~/types';
+import { apiAllowedOrigins } from '~~/constants';
+
 const { $trpc } = useNuxtApp();
+const route = useRoute();
+
+const redirect = computed(() => {
+  const value = route.query.redirect;
+  return typeof value === 'string' && value ? value : undefined;
+});
+
+const clientToken = useCookie('client_token', {
+  maxAge: 30 * 24 * 60 * 60,
+  sameSite: 'none',
+  secure: true,
+  path: '/',
+});
+
+/**
+ * 只允许跳回同源或预设的展示站，避免登录令牌被开放重定向带到任意站点。
+ */
+function resolveRedirect(token: string) {
+  if (!redirect.value)
+    return undefined;
+
+  const target = new URL(redirect.value, window.location.origin);
+  if (target.origin !== window.location.origin && !apiAllowedOrigins.includes(target.origin))
+    return undefined;
+
+  target.searchParams.set('token', token);
+  return target.toString();
+}
+
+function afterLogin(res: RouterOutput['user']['login']) {
+  useUserStore().login(res);
+  clientToken.value = res.accessToken;
+  toast.success('登录成功');
+
+  // 供对外展示站使用：登录后带 token 跳回来源站点
+  const target = resolveRedirect(res.accessToken);
+  if (target) {
+    navigateTo(target, { external: true });
+    return;
+  }
+
+  navigateTo('/');
+}
 
 const info = reactive({
   id: '',
@@ -117,11 +163,7 @@ const info = reactive({
 
 const { mutate: passwordLogin, isPending: passwordPending } = useMutation({
   mutationFn: $trpc.user.login.mutate,
-  onSuccess: (res) => {
-    useUserStore().login(res);
-    toast.success('登录成功');
-    navigateTo('/');
-  },
+  onSuccess: afterLogin,
   onError: err => useErrorHandler(err),
 });
 
@@ -163,11 +205,7 @@ async function generatePhoneCode() {
 
 const { mutate: phoneLoginMutation, isPending: phonePending } = useMutation({
   mutationFn: $trpc.user.phoneLogin.mutate,
-  onSuccess: (res) => {
-    useUserStore().login(res);
-    toast.success('登录成功');
-    navigateTo('/');
-  },
+  onSuccess: afterLogin,
   onError: err => useErrorHandler(err),
 });
 </script>

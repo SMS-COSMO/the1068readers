@@ -1,67 +1,47 @@
 <template>
   <div class="p-8">
-    <div class="grid gap-4 md:gap-8 lg:grid-cols-3">
-      <Card>
+    <div class="grid gap-4 md:gap-8 lg:grid-cols-4">
+      <Card v-for="stat in stats" :key="stat.label">
         <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle class="text-sm font-medium">
-            历史投稿数
+            {{ stat.label }}
           </CardTitle>
-          <Icon name="lucide:chart-no-axes-column" class="text-muted-foreground" />
+          <Icon :name="stat.icon" class="text-muted-foreground" />
         </CardHeader>
         <CardContent>
           <div class="text-2xl font-bold">
-            {{ data?.songCount }}
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle class="text-sm font-medium">
-            用户数
-          </CardTitle>
-          <Icon name="lucide:users" class="text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div class="text-2xl font-bold">
-            {{ data?.userCount }}
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle class="text-sm font-medium">
-            投稿状态
-          </CardTitle>
-          <Icon name="lucide:clock" class="text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div class="text-2xl font-bold">
-            <TimeAvailability class="px-0" />
+            {{ stat.value }}
           </div>
         </CardContent>
       </Card>
     </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2 rounded-lg border px-4 py-2">
+      <TimeAvailability />
+      <Button variant="outline" size="sm" class="ml-auto" @click="navigateTo('/admin/time')">
+        <Icon name="lucide:clock" class="mr-1" size="16" />
+        设置开放时间
+      </Button>
+    </div>
+
     <Card class="mt-8 h-max">
       <CardHeader>
-        <CardTitle>
-          投稿统计
-        </CardTitle>
+        <CardTitle>每日投稿</CardTitle>
+        <CardDescription>按书评与评论分别统计。</CardDescription>
       </CardHeader>
       <CardContent>
         <BarChart
-          v-if="data?.chart"
+          v-if="chartData.length"
           index="date"
-          :data="data.chart"
-          :categories="['approved', 'dropped', 'pending', 'rejected', 'used', 'ghost']"
+          :data="chartData"
+          :categories="['书评', '评论']"
           :rounded-corners="4"
         />
+        <p v-else class="py-10 text-center text-sm text-muted-foreground">
+          暂无投稿数据。
+        </p>
       </CardContent>
     </Card>
-
-    <!-- <Button class="mt-8" variant="outline" @click="getMissingSingerMetaMutation">
-      <Icon v-if="isPending" name="lucide:loader-circle" class="mr-2 animate-spin" />
-      获取缺失的歌手元数据
-    </Button> -->
   </div>
 </template>
 
@@ -69,28 +49,30 @@
 definePageMeta({
   layout: 'admin',
 });
-const userStore = useUserStore();
 
-const { $trpc } = useNuxtApp();
+const userStore = useUserStore();
 
 if (!userStore.permissions.includes('admin'))
   navigateTo('/');
+
+const { $trpc } = useNuxtApp();
 
 const { data, suspense } = useQuery({
   queryFn: () => $trpc.stats.dashboard.query(),
   queryKey: ['stats.dashboard'],
 });
-
 await suspense();
 
-// const { mutate: getMissingSingerMetaMutation, isPending } = useMutation({
-//   mutationFn: () => $trpc.song.getMissingSingerMeta.mutate(),
-//   onSuccess: () => {
-//     toast.success({
-//       title: '成功',
-//       description: '已成功获取缺失的歌手元数据',
-//     });
-//   },
-//   onError: err => useErrorHandler(err),
-// });
+const stats = computed(() => [
+  { label: '书评数', icon: 'lucide:book-open', value: data.value?.postCount ?? 0 },
+  { label: '评论数', icon: 'lucide:message-square', value: data.value?.commentCount ?? 0 },
+  { label: '用户数', icon: 'lucide:users', value: data.value?.userCount ?? 0 },
+  { label: '审核队列', icon: 'lucide:clipboard-list', value: data.value?.pendingCount ?? 0 },
+]);
+
+const chartData = computed(() => (data.value?.chart ?? []).map(row => ({
+  date: row.date,
+  书评: row.post,
+  评论: row.comment,
+})));
 </script>

@@ -1,0 +1,2107 @@
+{
+  "version": 1,
+  "created_at": "2026-11-28T14:13:33Z",
+  "updated_at": "2026-11-29T00:09:11Z",
+  "files": {
+    ".dockerignore": {
+      "role": "index",
+      "sha256": "1baa5168b7b54061f962b2c8c1e101d698aa9858b70701f5c21d54f20c22c2e5",
+      "size": 161,
+      "normalized_sha256": "2fedc517f03d3a3ebfe46dc075a03195bfd2dfa58b7e20ca6c5e71de4f7e87bb"
+    },
+    ".gitattributes": {
+      "role": "index",
+      "sha256": "21fa16a2122e2b0360b47502c577428b645437e08e9e87ffba661f84853cb476",
+      "size": 291,
+      "normalized_sha256": "21fa16a2122e2b0360b47502c577428b645437e08e9e87ffba661f84853cb476"
+    },
+    ".github/workflows/ci.yml": {
+      "role": "index",
+      "sha256": "02152ad608678e496bd7b0f94247c27178b4acb4ed8047c74f6a3ba60ab3329a",
+      "size": 889,
+      "normalized_sha256": "f429182ed47e8782728041cb978d4385c7df0ba6fa44cb49602cb882fd00ef8b"
+    },
+    ".github/workflows/fly.yml": {
+      "role": "index",
+      "sha256": "0107e6a022f15b357677f042dcca69bfe7558e9b3fc5f0f2ff72062b98cac64b",
+      "size": 317,
+      "normalized_sha256": "bf24555bf32f81e6ab835aca401ee7e740564fdd90b11cbf595a469da388334a"
+    },
+    ".github/workflows/release.yml": {
+      "role": "index",
+      "sha256": "34fddc099f696b7b1beb219f5e6b505482ad2ae73704a9ec57995343edf13607",
+      "size": 459,
+      "normalized_sha256": "b9fa76d95419f9bae2f4448a7afe0115046ddf88bd3d6f12ec4fa3e5001d0015"
+    },
+    ".gitignore": {
+      "role": "index",
+      "sha256": "58ba66ea96b42630f21aea19219aaccd5485987b35f146e9b846c981cc635c0e",
+      "size": 217,
+      "normalized_sha256": "730800e1bac6230e6fdd6476a28a38f95df38c798eb413b586e6bf6e34267c67"
+    },
+    ".vscode/settings.json": {
+      "role": "index",
+      "sha256": "d586dd3c1d475a644422c69c391aab9cc5c7d7d22f2f15b6bf697fc36ef4d601",
+      "size": 1254,
+      "normalized_sha256": "e6144660be0b65010135d1ba80ec6a556174fe751f1b8f4e84dbabdc00975e22"
+    },
+    "AGENTS.md": {
+      "role": "index",
+      "sha256": "2b68ccb1093baf736ab827f07547fa94e51afaf291241f067019ce953342d22d",
+      "size": 14341,
+      "normalized_sha256": "2b68ccb1093baf736ab827f07547fa94e51afaf291241f067019ce953342d22d"
+    },
+    "Dockerfile": {
+      "role": "index",
+      "sha256": "1bf5ed47f14d8941083e4bb541b75d15e3ba54851731883d301c93b3176e2df7",
+      "size": 866,
+      "normalized_sha256": "36a64d8d471dcfc7008b1fc689de3cc1a258fa79134dacdada0eb52ae33e1dcc"
+    },
+    "LICENSE": {
+      "role": "index",
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+      "size": 35823,
+      "normalized_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "README.md": {
+      "role": "index",
+      "sha256": "80d4616cdeb441751f3b2ea77b7724072b1c1dbf0cf2c568124e0a4934425832",
+      "size": 894,
+      "normalized_sha256": "c0cacaa98470cb39dfcae816f12de182ebf8ad2efacde53cffcec5f46e99f44c"
+    },
+    "aoci.code.txt": {
+      "role": "index",
+      "sha256": "3c4d25b4cf10bf866240fc50ef1947457911891f932b9d3578c70089b0529a38",
+      "size": 110212,
+      "normalized_sha256": "3c4d25b4cf10bf866240fc50ef1947457911891f932b9d3578c70089b0529a38"
+    },
+    "aoci.meta.txt": {
+      "role": "index",
+      "sha256": "5ccd06dd2198435423141174e4f3eaed7e7645644070e0b5cc2e20dbc889172a",
+      "size": 2187,
+      "normalized_sha256": "5ccd06dd2198435423141174e4f3eaed7e7645644070e0b5cc2e20dbc889172a"
+    },
+    "aoci.txt": {
+      "role": "index",
+      "sha256": "6f6b56b8d60d656f709b0eb347638e246e675f4e6851fa5a02470f59a6bfedf9",
+      "size": 509,
+      "normalized_sha256": "6f6b56b8d60d656f709b0eb347638e246e675f4e6851fa5a02470f59a6bfedf9"
+    },
+    "app/app.vue": {
+      "role": "index",
+      "sha256": "6ffde9fc860b6f2066455f3cdbdc5600ebfc0f7d7047a4b1ba59703067682e3a",
+      "size": 761,
+      "normalized_sha256": "f2df5803bd811f94e5420a2268eb84c445b4e7c42c04d274e4ae7da03d3a9550"
+    },
+    "app/assets/css/tailwind.css": {
+      "role": "index",
+      "sha256": "beabd53c6bb567c68c81cb188091f6b96da5a3a1ddcab7fe205b43142f68e913",
+      "size": 3192,
+      "normalized_sha256": "c921c32dc4bab10b87d78bfbbfe2b98f48f8ad283109c1727ee666dc25064aaf"
+    },
+    "app/components/DarkModeToggle.vue": {
+      "role": "index",
+      "sha256": "56688c5af66ae2c71d27e963300ac4181e1ac5d5cf4b31168332a40aedcab526",
+      "size": 535,
+      "normalized_sha256": "ace601857fa7c857416db83134460450ef4c9b55aad2c074a0e6f192124a665f"
+    },
+    "app/components/admin/post/CommentReview.vue": {
+      "role": "index",
+      "sha256": "2ed66712f933f2bfc34657fb6089e6095ebc0159422db49bc815e1d776cecde8",
+      "size": 2424,
+      "normalized_sha256": "2ed66712f933f2bfc34657fb6089e6095ebc0159422db49bc815e1d776cecde8"
+    },
+    "app/components/admin/post/Review.vue": {
+      "role": "index",
+      "sha256": "c7761f75d094696b00a49d89c81a97b26b6277002e5676ad2933de1c8be9d826",
+      "size": 1831,
+      "normalized_sha256": "c7761f75d094696b00a49d89c81a97b26b6277002e5676ad2933de1c8be9d826"
+    },
+    "app/components/admin/song/Review.vue": {
+      "role": "index",
+      "sha256": "bd7d9c4d328805e86d298b26e705f15d0c72b603c4134bca4a33c707033b9573",
+      "size": 3355,
+      "normalized_sha256": "e9615ba5881d9a5343dada35516e3b1581fe836fd1a34bbdaf2b68671f5ecf2e"
+    },
+    "app/components/admin/time/DayPicker.vue": {
+      "role": "index",
+      "sha256": "d81606123f2710843dbade3fff285af4cce07c262aa6a71b1b8a9d0574360642",
+      "size": 703,
+      "normalized_sha256": "5ba99708ab12f607e95af086555aaf65dae317384548aea3b0506942fff1531b"
+    },
+    "app/components/admin/time/TimeCard.vue": {
+      "role": "index",
+      "sha256": "a42a16260815cb478511489031028e80f6797c7a09f5af01f6b1d3b7013d5992",
+      "size": 2457,
+      "normalized_sha256": "6379e5f4b4c2df2780a776fc3e2e0b499286187852d38737c1d6325f2fa1849a"
+    },
+    "app/components/admin/time/TimeCreateForm.vue": {
+      "role": "index",
+      "sha256": "b1afdbe432a0b7a623a365bfc09276f311c9b9234d894ff11d6420f8ec64d65e",
+      "size": 5012,
+      "normalized_sha256": "5e02cddccbb4a769aafdad1b0a1d3dbe97cf7ccb12234be58d876d8c434e4b06"
+    },
+    "app/components/admin/time/TimeEditForm.vue": {
+      "role": "index",
+      "sha256": "dd6635930ae1076cbb79030a4e7727e239559c8cfe38b01a18805134b01ec70b",
+      "size": 5858,
+      "normalized_sha256": "a191d8197d246d817cc72fdbc68d5049fcb632e4cd5ce8f518d7bd1341befa22"
+    },
+    "app/components/admin/user/TablePermission.vue": {
+      "role": "index",
+      "sha256": "848c0942ad42320df49edfc8f0d072fef6a69c18c269cdc862f9f2d364ae2d71",
+      "size": 3068,
+      "normalized_sha256": "b434b8d804d353f634bd3170d94884bb97527205fbe664e3a83536ea4abd7667"
+    },
+    "app/components/home/AboutUs.vue": {
+      "role": "index",
+      "sha256": "352421da1c5d0fb8a222f9745127765c4c45c8a60f997a969a06030c9abbb5bf",
+      "size": 2609,
+      "normalized_sha256": "4ced9a9f23e109794069dc3d705330930215fb6eedcbc66420b49ec95671382a"
+    },
+    "app/components/home/Rule.vue": {
+      "role": "index",
+      "sha256": "e851a07290f193ab78194e260758680573e6236c4e3c53bf9543eeb6dae3bc3b",
+      "size": 1589,
+      "normalized_sha256": "46bf769d39bbc33a2beac06de0e70d12037e8f09c3aa8dbbb7753e91e83c32d5"
+    },
+    "app/components/logos/combined.vue": {
+      "role": "index",
+      "sha256": "1e1f4f30a6e2713f7d461c240e445a13afdfc2b76cbda69784922e83a221320a",
+      "size": 28680,
+      "normalized_sha256": "1e1f4f30a6e2713f7d461c240e445a13afdfc2b76cbda69784922e83a221320a"
+    },
+    "app/components/logos/cosmo.vue": {
+      "role": "index",
+      "sha256": "33f58c653b0190f9b21d80f52667003cfb928ef826a6e655a676bae93355750e",
+      "size": 106934,
+      "normalized_sha256": "8f3f90b9eb9e86fed39685e797c12792496bc1501cb1f3b622aa84651e23ff6e"
+    },
+    "app/components/logos/the1068fm.vue": {
+      "role": "index",
+      "sha256": "821aa3f584e8287c1f53e152e5856fc9928e6fe9a421774575f59a124ac5edce",
+      "size": 20149,
+      "normalized_sha256": "417332c4f50642ebed0b3b186e3d547229a02ee55cb87c697259b121719d6930"
+    },
+    "app/components/logos/the1068readers.vue": {
+      "role": "index",
+      "sha256": "4f6869a4637b6cca98e442e195e0107a8c313ec30f1b09d4518bdf5dfa58669f",
+      "size": 23154,
+      "normalized_sha256": "4f6869a4637b6cca98e442e195e0107a8c313ec30f1b09d4518bdf5dfa58669f"
+    },
+    "app/components/post/Editor.vue": {
+      "role": "index",
+      "sha256": "d93fd4d26e74a89b1a012a1e47a8c4b45e9ce6298cd8f6f48ee72ae4a578d12e",
+      "size": 4939,
+      "normalized_sha256": "d93fd4d26e74a89b1a012a1e47a8c4b45e9ce6298cd8f6f48ee72ae4a578d12e"
+    },
+    "app/components/post/State.vue": {
+      "role": "index",
+      "sha256": "138e5c75f774c2c1a585cef296a3bbbe67c0c721e47ba3358cbb12aaae8f0006",
+      "size": 1441,
+      "normalized_sha256": "138e5c75f774c2c1a585cef296a3bbbe67c0c721e47ba3358cbb12aaae8f0006"
+    },
+    "app/components/post/SubmissionCard.vue": {
+      "role": "index",
+      "sha256": "66f45b397eb99c33a9230d08f07e0885ef6c3993f87ec9c12883234113150238",
+      "size": 1608,
+      "normalized_sha256": "66f45b397eb99c33a9230d08f07e0885ef6c3993f87ec9c12883234113150238"
+    },
+    "app/components/post/UserContentsSheet.vue": {
+      "role": "index",
+      "sha256": "313dfb14ba2935b92ef9a0ae58c8ab49039d5ff9f0d8c74521120a663bf677a3",
+      "size": 2256,
+      "normalized_sha256": "313dfb14ba2935b92ef9a0ae58c8ab49039d5ff9f0d8c74521120a663bf677a3"
+    },
+    "app/components/post/View.vue": {
+      "role": "index",
+      "sha256": "69791393634bfc1bcd29160b1ff20bd54459d704919430acadbab473b8ff9811",
+      "size": 1286,
+      "normalized_sha256": "69791393634bfc1bcd29160b1ff20bd54459d704919430acadbab473b8ff9811"
+    },
+    "app/components/song/HistorySheet.vue": {
+      "role": "index",
+      "sha256": "66af10b71892030ec0cb8fba55a756b15577357a578205ff9ceb7213eda21609",
+      "size": 821,
+      "normalized_sha256": "2215ded5ee18a653aa006611362ace4c2c45c0f1c9a4c0bb4aa8db09f6872639"
+    },
+    "app/components/song/SongCard.vue": {
+      "role": "index",
+      "sha256": "3f775fcabcd7838a6fdbf3530138aaf5fdf1305d9c724f88435bb09e92f2fa2f",
+      "size": 6153,
+      "normalized_sha256": "fafdc416591c1f4074b9e250a2e1d87e9cdae4a9e1d52555601d960ee7d151d7"
+    },
+    "app/components/song/State.vue": {
+      "role": "index",
+      "sha256": "e979772e77b738f9441a8e46c99fbde2c542e1b9b25c44fdbb8572d8fa0451ac",
+      "size": 2105,
+      "normalized_sha256": "3243dab74ce59bb315e977e6c0b431b78c0b5d370687ac8f20774d3dd6391d4f"
+    },
+    "app/components/song/SubmitDialog.vue": {
+      "role": "index",
+      "sha256": "3213cfdeb2f18b44e187a64fa1509db9bb84308071cc28d5e08d1fea60258f72",
+      "size": 3791,
+      "normalized_sha256": "4d0b1b07b12d764f1561c04a4a1d11fea19de315f800977c3ac8ec8764d86ae4"
+    },
+    "app/components/time/Availability.vue": {
+      "role": "index",
+      "sha256": "b23cfb0b0325625aae79ff8503d8f6c78ae60592b510a9d3b8840eca6f6a3b98",
+      "size": 1984,
+      "normalized_sha256": "2e47c6a7b2b58217fb32b3a305d3bbde1bfff34416ccfa995f4693005b75e473"
+    },
+    "app/components/time/AvailabilityDialog.vue": {
+      "role": "index",
+      "sha256": "a9accd0d181dd5147ff614dbd87a51fbf39eb2b53cc3435f76e4678257ed991b",
+      "size": 1361,
+      "normalized_sha256": "5359aa2c35a050ef0368ae938147e6db4d90e9e2bcd59fd2930178bbbfdbeea4"
+    },
+    "app/components/ui/avatar/Avatar.vue": {
+      "role": "index",
+      "sha256": "95dca189825ecbd55a46f14fb789444cfe03391877d609c92520576d2e9dff78",
+      "size": 534,
+      "normalized_sha256": "20a0c52cf03a4c81dfcd3bb2b761140f129323ad2102c8528c1f8bc9b8e5f665"
+    },
+    "app/components/ui/avatar/AvatarFallback.vue": {
+      "role": "index",
+      "sha256": "ccb06ef42df5d55e083c5c47edfc0869cf117a9ebd00a8d0ce39303247a61274",
+      "size": 254,
+      "normalized_sha256": "0167eac91c8c09f0b6310f39e4214102a3b2a8a52ecef06efff43ddaf8eb88f7"
+    },
+    "app/components/ui/avatar/AvatarImage.vue": {
+      "role": "index",
+      "sha256": "de832126265d23c41e418b79d470b42a067ecdf76e4bd6c5a7eec41319ed0f1f",
+      "size": 244,
+      "normalized_sha256": "90e4d89a9bfe586777b081d33dd40839601478ef5ca87a47ff1346804c9ba211"
+    },
+    "app/components/ui/avatar/index.ts": {
+      "role": "index",
+      "sha256": "4fd493af33f57cfea376f2f85dcaf153de9db334a1e5cea2701748584897b433",
+      "size": 733,
+      "normalized_sha256": "8256c35e3d391a896160a537714b4b0c90743673f0f54fbb686d05c64fd04c05"
+    },
+    "app/components/ui/badge/Badge.vue": {
+      "role": "index",
+      "sha256": "2c566543c1787b40ef5395c51ffb21bd01e07b7d72612766dbc062db061d7d41",
+      "size": 392,
+      "normalized_sha256": "566a91d16f76f59452f1897be567eb8689475ed26acf7261149beaeba750fa2f"
+    },
+    "app/components/ui/badge/index.ts": {
+      "role": "index",
+      "sha256": "b0d3acc5323fd8aa6f623b0f6244eff5e493e7ad804ec65515587feba534d5e4",
+      "size": 910,
+      "normalized_sha256": "0bc449ca2d3e5d8d6ef5f3bc6a60d2e38632c359682305b6265e0abecb50a0ee"
+    },
+    "app/components/ui/breadcrumb/Breadcrumb.vue": {
+      "role": "index",
+      "sha256": "fb24f29d5eee2d85cb4f1f30f783ad20ca157bbc19d5d703166b8204eb838473",
+      "size": 257,
+      "normalized_sha256": "f56392b8f92151408601e51b2ab044e3543fdac7b9e568df269bbd7ee9461621"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbEllipsis.vue": {
+      "role": "index",
+      "sha256": "3efd3eb1599b6b0cd094f9d123694b9b3b5c7006ce02368d53bce67064c73441",
+      "size": 517,
+      "normalized_sha256": "5c4bf3331335240a80174b1264ef556b7f8cc007f9765f01eaddee2da56142dc"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbItem.vue": {
+      "role": "index",
+      "sha256": "35c90189decba103103263423586d135832df7855f911c4b2f0d869f9566a74e",
+      "size": 314,
+      "normalized_sha256": "f9e4ea376d354bd11f763efb1568d3eec89a92b312b691fcc6fd99301858bf85"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbLink.vue": {
+      "role": "index",
+      "sha256": "b61f30bce1386996f106a77f015264d5413a94bd5bacd7919c025e564b38c8ab",
+      "size": 477,
+      "normalized_sha256": "22df5992b0f39d446fa4da757d33f8a566ebc805649a472a21bd969c96506bf8"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbList.vue": {
+      "role": "index",
+      "sha256": "99060cccb72a3cc0d1becc9b4b2fc193c893a2cf726bb4cbc26b98ba2debf8e9",
+      "size": 370,
+      "normalized_sha256": "d89b59383a1cbda81486848b3d91bdf231ca17f3d396942ae8ebc9909915123c"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbPage.vue": {
+      "role": "index",
+      "sha256": "0685167fa0b118f860cb00bbea5ef6806d89fdd061d4a843464b1bd55d710dfe",
+      "size": 381,
+      "normalized_sha256": "f4cf678244872baeb916e7db828ee39503e87be32271c6a1b89ca0320edaa4ef"
+    },
+    "app/components/ui/breadcrumb/BreadcrumbSeparator.vue": {
+      "role": "index",
+      "sha256": "4dee0d1a489b7e8f270ea1ebaabd57fbdd8e803b3319f2bd7a52789f721e2740",
+      "size": 430,
+      "normalized_sha256": "f98f79eb5b5a84d8cfdc16e636d8c5decf473ba77389ce167361694d4b51147e"
+    },
+    "app/components/ui/breadcrumb/index.ts": {
+      "role": "index",
+      "sha256": "74c84f356f550892a622ead33081e73b6a2787ce6b65f81831b10a290acf7737",
+      "size": 472,
+      "normalized_sha256": "bb448c130c8135ae17044c1159030ead92937a0052355e6c82a9ae275baff03a"
+    },
+    "app/components/ui/button/Button.vue": {
+      "role": "index",
+      "sha256": "841099731935136d43669a0b7cc52e1e5fee6fed5067bcff199a3d27cf998b8b",
+      "size": 638,
+      "normalized_sha256": "76bcc53be76f06e153be601f868ec91b34862cf6f7a2fde074e6472236b8613f"
+    },
+    "app/components/ui/button/index.ts": {
+      "role": "index",
+      "sha256": "28f27372b259de9cbe45fac52a07160e397e4bb5c29aff37a8a7c1b0e7daed39",
+      "size": 1427,
+      "normalized_sha256": "b3132a84fe199343bd74e9431f4f5d506a7b95ae2a967153e39a97f738696d68"
+    },
+    "app/components/ui/calendar/Calendar.vue": {
+      "role": "index",
+      "sha256": "e8aa207b55e3b560690ebe7efff18a261645c760e5cd95bfbf75a62cbee3abce",
+      "size": 2037,
+      "normalized_sha256": "b3d79a1825d80c1ff80559185f975df149f3077365f31b96a75197e7c0a354d7"
+    },
+    "app/components/ui/calendar/CalendarCell.vue": {
+      "role": "index",
+      "sha256": "6e8d7c22f84ee259ef49f025da6d13826b6b30801d2c31fbd8b900bcc87ace63",
+      "size": 809,
+      "normalized_sha256": "3ee05862033ec00b04ef9487a3d6004a058c89cbacb8b44c193674cc95e7140e"
+    },
+    "app/components/ui/calendar/CalendarCellTrigger.vue": {
+      "role": "index",
+      "sha256": "d8494879808ed9b8c21070b878d5e2dfbd6a6dfc368f53797569bce0e0832c75",
+      "size": 1663,
+      "normalized_sha256": "a7994481d498db209a1332af70fdd454dac4a1ff9e1aa079c64157c80ac9191e"
+    },
+    "app/components/ui/calendar/CalendarGrid.vue": {
+      "role": "index",
+      "sha256": "56b1ed08d6a8bac05ca57b2a4b97a96cc92f8846cf6b1ccd45199c5bc6d7dac1",
+      "size": 641,
+      "normalized_sha256": "78dbf9854091fc761ec3b82bf7f745cdd8dfbf83485c0238cb69312ccc040ef3"
+    },
+    "app/components/ui/calendar/CalendarGridBody.vue": {
+      "role": "index",
+      "sha256": "1d0b589a9a9005446ffb4756256297bf1329e58f4e8516997663a469eeb83581",
+      "size": 264,
+      "normalized_sha256": "d6fc4d987d1a2e1d138fae508106a855bfcacfa014f345c2e95b80ce7d24a56b"
+    },
+    "app/components/ui/calendar/CalendarGridHead.vue": {
+      "role": "index",
+      "sha256": "c097000a927f6f0ffa1e4511fc773b11eca532facb39e93f73c591f99f9eae38",
+      "size": 345,
+      "normalized_sha256": "16ba202e5419ff52f703599d5c958d9896e5c92c8b727f0eb6e846d0d6ee507d"
+    },
+    "app/components/ui/calendar/CalendarGridRow.vue": {
+      "role": "index",
+      "sha256": "07e1b7700010aaa1232208841c6fe18216e5a4b665cb98babe1309a20e73566d",
+      "size": 614,
+      "normalized_sha256": "6ab37210db1b10badab9aca129d5ede859529f9e373d9da821f6f5f0c685fcf1"
+    },
+    "app/components/ui/calendar/CalendarHeadCell.vue": {
+      "role": "index",
+      "sha256": "e32daf981a2e68490766aee514c131fe8f82fff60f2b33447025443bc315b81c",
+      "size": 677,
+      "normalized_sha256": "91ed754e9b1132458431c6c65a80e80040065f9dc9beaa11b233eaf86b01dae1"
+    },
+    "app/components/ui/calendar/CalendarHeader.vue": {
+      "role": "index",
+      "sha256": "4a0bc4fe90d86c7ddc5dbf9734a97c4ff8ea91736bf646aed1695c72a9f6c0d2",
+      "size": 659,
+      "normalized_sha256": "c53c1dcc2163a33f69c5027a4823109f1225b645afa099be3e1a9832fe1bde12"
+    },
+    "app/components/ui/calendar/CalendarHeading.vue": {
+      "role": "index",
+      "sha256": "2e1c918355fd53a0bb9b9582aeb47f445858a1ad58f7bfb39e04f8a1c0cce334",
+      "size": 802,
+      "normalized_sha256": "7536548bf284ac5a7a51777bc933424b82b381191c0ad0d7b553b44178a173af"
+    },
+    "app/components/ui/calendar/CalendarNextButton.vue": {
+      "role": "index",
+      "sha256": "15601101f3cf19c0f0a580120cf372856d9382875cb1438ffea868ca879d9a19",
+      "size": 889,
+      "normalized_sha256": "78f65719aa502deab649807ece9eb3b67b46a89ec76d049e4ef4086405bb559b"
+    },
+    "app/components/ui/calendar/CalendarPrevButton.vue": {
+      "role": "index",
+      "sha256": "a2e2e8d44bf826a43a4596fac0a3e0c78e93bf8989f7a8e47857e47b5e568c1b",
+      "size": 887,
+      "normalized_sha256": "e69e6551b97b082685e1662ca30f6181810b9f6a74e614ef870a35bb183d8ee2"
+    },
+    "app/components/ui/calendar/index.ts": {
+      "role": "index",
+      "sha256": "8fd9fb175b3b23f4250028e6a0db845d8f7fe440f33a9fc4a4a2444b53ba76d9",
+      "size": 814,
+      "normalized_sha256": "70624343b76dbcf90261143c6ce1d33c4f5d21ffdc030a8e6700ceb1f33c931a"
+    },
+    "app/components/ui/card/Card.vue": {
+      "role": "index",
+      "sha256": "2af7c803128f83e4e8e3ef250440a902d264166885187d12e7f388b4a809f4b2",
+      "size": 379,
+      "normalized_sha256": "2016bac358afc52987f50cb7f00a50f84099aaebec54e2db282706fd85c13ee2"
+    },
+    "app/components/ui/card/CardContent.vue": {
+      "role": "index",
+      "sha256": "ef1b7293eeaddb93f32a655736725c5ac8caf0db91ca4f8fc5e338a3fa914564",
+      "size": 283,
+      "normalized_sha256": "7d87b20e633210cafe611ea3106b6b4d76153d241aa1d4dd6fecb8f6d945e98b"
+    },
+    "app/components/ui/card/CardDescription.vue": {
+      "role": "index",
+      "sha256": "f66c81810bf5a9ab71023d84b583baf5ab060ac569d4e6d4854b3a45471ed8c5",
+      "size": 300,
+      "normalized_sha256": "b6361366a7c80ed199fa2a27d947254e0626917b4e2d602579824b68c22c99bf"
+    },
+    "app/components/ui/card/CardFooter.vue": {
+      "role": "index",
+      "sha256": "47cbb56f88a6515f49192711df42b4e27fcce168a1a7cf19ac86fd610288a2fb",
+      "size": 301,
+      "normalized_sha256": "54a8396705feffa3b78e96e4396311968bc34ab456ee20157888f244bf505100"
+    },
+    "app/components/ui/card/CardHeader.vue": {
+      "role": "index",
+      "sha256": "2f9303fada67af2f7a2e06aa424fc80ffdff594ded14c19992d5680d63ae9ef9",
+      "size": 302,
+      "normalized_sha256": "b6eb93267eff514bb377f558a852945846cedda7ecb2826da263a41d65d7de11"
+    },
+    "app/components/ui/card/CardTitle.vue": {
+      "role": "index",
+      "sha256": "59923dfebd2c868448c56304a14d4877aaae0d0e48a337c9430314f4b6f2cc66",
+      "size": 337,
+      "normalized_sha256": "7a044f0ee1645c4abaec838799442deccf018812b83d543f8428bb44a7435873"
+    },
+    "app/components/ui/card/index.ts": {
+      "role": "index",
+      "sha256": "1545a46dfca54cc4d91b39ab815321b87f012c2f92231a94329a1d945a4cfe29",
+      "size": 346,
+      "normalized_sha256": "4d6e86a30ed25ac0d8459c67275bcef404525fd9229b086452537897eb67e274"
+    },
+    "app/components/ui/chart-bar/BarChart.vue": {
+      "role": "index",
+      "sha256": "959d0eae1bb3a02d318cc9a82f9056731fd3bb500c88c50b606c3c9aa4a23d0a",
+      "size": 3652,
+      "normalized_sha256": "7c0b05669424d0b57ad3d62d44930b3ab8848666829aa41e3188bbc4f9f6833d"
+    },
+    "app/components/ui/chart-bar/index.ts": {
+      "role": "index",
+      "sha256": "999ec3c9c5db47ec24c0593b9f2bc4cc50d00d78de0f08fab13b26a4b585d95c",
+      "size": 1552,
+      "normalized_sha256": "9457fb6de7016d93ac68127cb15431739a3149b955896181de6e602177a8bfdf"
+    },
+    "app/components/ui/chart/ChartCrosshair.vue": {
+      "role": "index",
+      "sha256": "ff746e125befba984719b465031cc1e91304850cc5acd0081832d3a0bc7fbb1a",
+      "size": 1391,
+      "normalized_sha256": "3cfac9dd8b4e39645f139abbff8292b92883e15a319e61d0976cc9a084b37e5c"
+    },
+    "app/components/ui/chart/ChartLegend.vue": {
+      "role": "index",
+      "sha256": "962321e77682f426bf5e1a867112d6a75b1c8f5e49b1645c5f9fe81504ce81c5",
+      "size": 1683,
+      "normalized_sha256": "d11e234a757fe04701d92f3ccde05c42e5bf03f7535143c0a0929d4b95e51ae5"
+    },
+    "app/components/ui/chart/ChartSingleTooltip.vue": {
+      "role": "index",
+      "sha256": "0a961940a7fa3cc003be07a122abca75cfde71504ad82edd786ff437bd0d5d70",
+      "size": 2117,
+      "normalized_sha256": "302581cb9bd2764aadde35dd89f4f6b471f869fad2f78ab0c46d7df6ada96965"
+    },
+    "app/components/ui/chart/ChartTooltip.vue": {
+      "role": "index",
+      "sha256": "f0836523adcbcc0c04ebe7c05cb0fae326c009d15f89c9f989b79db70049151d",
+      "size": 1141,
+      "normalized_sha256": "7579ec245d54d70ee2c95037048e3d884bf78996e189fd9ede5782da13a0349c"
+    },
+    "app/components/ui/chart/index.ts": {
+      "role": "index",
+      "sha256": "7800993aefeffc19ca7e35b10316937eff1214aff25ad532f4bdc6be11203c6d",
+      "size": 781,
+      "normalized_sha256": "2ce99525352b91f1d4de2298d1c4abf46c4fd6b871e07f8740d1a9052e78a808"
+    },
+    "app/components/ui/chart/interface.ts": {
+      "role": "index",
+      "sha256": "17beac2583d26cc448846f22d20c4c0573309e94a3af30bae205d5879b9db796",
+      "size": 1496,
+      "normalized_sha256": "d677ced07dab70a0da2270615ecf2b6f68116f60ca4d66dc70bf3612e01e68e3"
+    },
+    "app/components/ui/checkbox/Checkbox.vue": {
+      "role": "index",
+      "sha256": "c233514ef0ec225ddf87484985abea83f231a3a4a1f63d0fff9232ba884c539c",
+      "size": 1214,
+      "normalized_sha256": "f1291ca35a52a0a3b28d9ae577181230ab8b9ed0c7844b4cd96e00c44d46a823"
+    },
+    "app/components/ui/checkbox/index.ts": {
+      "role": "index",
+      "sha256": "5b63e8522e0ece0b10cad067759f9ba7a0c4e8fd2020e145de23f42b4af855c0",
+      "size": 54,
+      "normalized_sha256": "3f056ff60e08e880ac9c0c4eb79c5cfe1f51c08070a38f544ced63dcc42039a5"
+    },
+    "app/components/ui/collapsible/Collapsible.vue": {
+      "role": "index",
+      "sha256": "6205206d0678de4bbcd9891d7892e30213fda70dd89d49a93b1c33368731edda",
+      "size": 471,
+      "normalized_sha256": "c22b3e6a1cc50b615350d33347762b326c0331c9c410ea6be7df029b31fe08be"
+    },
+    "app/components/ui/collapsible/CollapsibleContent.vue": {
+      "role": "index",
+      "sha256": "17e4e69c9f244a9ba397a50ef1481b0126b2826aeeecabacc38cc7b9a3ae7116",
+      "size": 399,
+      "normalized_sha256": "80fa7f4db04d3fffe7ef15cd3969be96b31775b37d6de8a2fa3165e6d66fbb8c"
+    },
+    "app/components/ui/collapsible/CollapsibleTrigger.vue": {
+      "role": "index",
+      "sha256": "be4d2d0d311032957c90c69b1a97d249bb6ccdbe8698acc0121c7f69c635c8da",
+      "size": 274,
+      "normalized_sha256": "122fcd82352a74ae5c9cf609cf72c4341e1d0bce99ae548db3a6ecb059cd6c09"
+    },
+    "app/components/ui/collapsible/index.ts": {
+      "role": "index",
+      "sha256": "d19c872ca93d97bbeb65a94cee2d5d0845db73695de613d103e4e620ec27090b",
+      "size": 208,
+      "normalized_sha256": "87b267c0032c32a9f55cf75f189ecbb9215fcabebb930e4f5920902dbd545ed2"
+    },
+    "app/components/ui/command/Command.vue": {
+      "role": "index",
+      "sha256": "4479c71a736f03f7f99ffb677081c35a8fb05512a58e6409ff53389f02ead288",
+      "size": 2484,
+      "normalized_sha256": "79072fc0545dae40a2265d135cb7fee10e6b1f8092215ef85ebabd816b214559"
+    },
+    "app/components/ui/command/CommandDialog.vue": {
+      "role": "index",
+      "sha256": "e35e31dbed825ca82bca9e407c1d70010382256c2640555fb50959576493b640",
+      "size": 978,
+      "normalized_sha256": "1ea425a1fd7aa7ecf4e2ae576e4a748f9376591ef68a8db3690b99398d3374bb"
+    },
+    "app/components/ui/command/CommandEmpty.vue": {
+      "role": "index",
+      "sha256": "329f052c3f1310b88413ff35d8699a471edea60fcf98ac7ed23f4d4023312a35",
+      "size": 737,
+      "normalized_sha256": "536b9b65fb453e668daa1bec1684c013631d336b5de5459fb1898fc90b0a2819"
+    },
+    "app/components/ui/command/CommandGroup.vue": {
+      "role": "index",
+      "sha256": "4e6a4966e51aad420dce1537b167113c151b956f804caa14c83ac49a5da37d4e",
+      "size": 1475,
+      "normalized_sha256": "9f34781459c30fd02b1b6356c72f2617dd23bb8dc46e1ac8cea356ff1dceb4f6"
+    },
+    "app/components/ui/command/CommandInput.vue": {
+      "role": "index",
+      "sha256": "4186b4ad8c2b98f3ba2145610968c3250b685da88da4a154e355e8ecc062c4ed",
+      "size": 1111,
+      "normalized_sha256": "975739083aa226cf0bcd7765f8714836174d26366ee46aa8b99a6782d50c3ea7"
+    },
+    "app/components/ui/command/CommandItem.vue": {
+      "role": "index",
+      "sha256": "cb97a53162dc48ac4222aa1ba715d284f97873395b00259f05b000e131d753d7",
+      "size": 2351,
+      "normalized_sha256": "796fe1d00e369a306fd9e4117233f2ddab29e420e920d9f3825f43d45cbf4d92"
+    },
+    "app/components/ui/command/CommandList.vue": {
+      "role": "index",
+      "sha256": "92ff05053225c367b2430af2478243f3230dd10269d93da53db2a8c697d17dba",
+      "size": 713,
+      "normalized_sha256": "1766da7a3ce8dd67a606d1afb5170f7d249a68b5b8ca726a0dae79af467cd80f"
+    },
+    "app/components/ui/command/CommandSeparator.vue": {
+      "role": "index",
+      "sha256": "c640aa4acbb7ced6981050483aecbd6171bf386d3481eee6721a58f89fb3a0a7",
+      "size": 565,
+      "normalized_sha256": "06bea81836e6f0ebee6fd08e57e0cff3a0e90206af4708c6dc181e3e2004dc3e"
+    },
+    "app/components/ui/command/CommandShortcut.vue": {
+      "role": "index",
+      "sha256": "560eebc2a61c63d40e03e87e6858f119edebebfe910e0897b8d6a55fdfe2a12b",
+      "size": 330,
+      "normalized_sha256": "f0cbca3c7e67e6ede9114553b7979b13c3fcc2135f6c77302137e838269f6e28"
+    },
+    "app/components/ui/command/index.ts": {
+      "role": "index",
+      "sha256": "38bd6a38981fb8131e1c138fcdd7fd37829c00efc95b541c6457467f979670f5",
+      "size": 1042,
+      "normalized_sha256": "e8973b0af85455c3e1f2dbb4e4d32d5c2165a30aedd405611aee2c3bb03f32e0"
+    },
+    "app/components/ui/dialog/Dialog.vue": {
+      "role": "index",
+      "sha256": "c16524aa674bd2a6cc62d672935b5696c4afce4586e5747cdf9d1ea8429df790",
+      "size": 384,
+      "normalized_sha256": "d0b720747366c58b2cad653983355f3d389ee408b283b5ae4fe1b47c93b05dc5"
+    },
+    "app/components/ui/dialog/DialogClose.vue": {
+      "role": "index",
+      "sha256": "bc59f1dd1e2df5cae3df4760bdb98719e460a8ef1acd32962bf3a18c82c2664d",
+      "size": 239,
+      "normalized_sha256": "ebfbe9847612356f71cef3793546772da4342978e71fc1c515e578f0a8de0449"
+    },
+    "app/components/ui/dialog/DialogContent.vue": {
+      "role": "index",
+      "sha256": "0bf2f09e2dd270cb03187fee4ad6104fb5d2e7fcc0579681c90727316cf5bdfc",
+      "size": 1999,
+      "normalized_sha256": "c62bab119a3a8b8d653fac28ea18a81b20eb90fd31c757b13043684c08275bd8"
+    },
+    "app/components/ui/dialog/DialogDescription.vue": {
+      "role": "index",
+      "sha256": "b570d92b4994ac29373c7039da7a29211dbb0d09d74d9eeb0a8a9728404927ee",
+      "size": 663,
+      "normalized_sha256": "45989a30999985768e93e12ca7827dde67a80e11e2eb97446a90c719c77ad585"
+    },
+    "app/components/ui/dialog/DialogFooter.vue": {
+      "role": "index",
+      "sha256": "a7da21d8068d4de3cee68bccfd5e7b421e5e90c8d017ab44c7b0c2f8cbe91f1c",
+      "size": 381,
+      "normalized_sha256": "8a643794711a52d8ce8ed153f7a0215f3c6fe08012c23286753705c1a437b1e1"
+    },
+    "app/components/ui/dialog/DialogHeader.vue": {
+      "role": "index",
+      "sha256": "a5064fb813cf8f348671efe50a79f8ae9603e475861b2de20581440b24584f0a",
+      "size": 332,
+      "normalized_sha256": "a5edfefd817ae5ff130fbb7e1a843be2a034a61ba6848ad2519ec81f5f566455"
+    },
+    "app/components/ui/dialog/DialogScrollContent.vue": {
+      "role": "index",
+      "sha256": "d1f11c469b0b6f1ef576dcc3962188bb6a02fd5e444c658c2060c98d0fd29aa2",
+      "size": 1880,
+      "normalized_sha256": "8dd56f25ee354b20927fa570686502c9c3c7fac68cf3f51f71526ca0db76d42c"
+    },
+    "app/components/ui/dialog/DialogTitle.vue": {
+      "role": "index",
+      "sha256": "e1c38b34145b3e8de266d30bf20b4e4209e8eebf4b84a62e51f1c50ac9e8bda6",
+      "size": 695,
+      "normalized_sha256": "593582a7c4465df1e5029711fc12f843ed4458af548d0f9300bc98319e84d7b2"
+    },
+    "app/components/ui/dialog/DialogTrigger.vue": {
+      "role": "index",
+      "sha256": "eab944a7d2b8ae74e994070d96134c37deb90f9825f3de4f82a1db2657309953",
+      "size": 249,
+      "normalized_sha256": "dfb003cfee34db2a4da4896707135cec57cb2e2cfea18eb300d0127303a91730"
+    },
+    "app/components/ui/dialog/index.ts": {
+      "role": "index",
+      "sha256": "9f7a596d646bb792a822c5298a6b86555fb4af6a4e0823c6ccba5144e72e9aaa",
+      "size": 570,
+      "normalized_sha256": "01be5b04cff384e7013d9e358118599c659330039ebbb374696b3729a750776a"
+    },
+    "app/components/ui/drawer/Drawer.vue": {
+      "role": "index",
+      "sha256": "af30e724505d71ce4fb652e2af5f60d501c977161a3054852f43eaceca2f3760",
+      "size": 510,
+      "normalized_sha256": "97267c3a282c5c3f484f5d98cfb776124e5efb9a14835da12e0b71af7ce55f0c"
+    },
+    "app/components/ui/drawer/DrawerContent.vue": {
+      "role": "index",
+      "sha256": "8c8782c527541ad6cfe707dbf46c359e76b9e6fc8c3865704d4dae0fb213ac07",
+      "size": 941,
+      "normalized_sha256": "9d0d2810f60e0353480c885a72c364dee786bd607e2ab0bd6de806f60af04425"
+    },
+    "app/components/ui/drawer/DrawerDescription.vue": {
+      "role": "index",
+      "sha256": "d0d968a376df5cbf4e2b377904d58bc23382c8f4994bee44e5bf1948f895ffdb",
+      "size": 610,
+      "normalized_sha256": "cb3bade481e0cece42bbbcc2687f8beddc7220424ac5a8d20c8770097a52ef92"
+    },
+    "app/components/ui/drawer/DrawerFooter.vue": {
+      "role": "index",
+      "sha256": "06e7e80491916e9082c84b30025d083df43d85243efdbabc6a6df3738d3358a3",
+      "size": 314,
+      "normalized_sha256": "79d4f8d7e44af795b9a03a57bea92a76a09ea8ece0eb54d257ad368b1ded1fbc"
+    },
+    "app/components/ui/drawer/DrawerHeader.vue": {
+      "role": "index",
+      "sha256": "db6e56cddd55aa5b93b14c162f3ecedd1feafe615138d7c060d18de00e477e66",
+      "size": 324,
+      "normalized_sha256": "5d8a8f1e128b35e8c9493d80fb71050807453cbc4102e3965b7e2fa0e86d93e8"
+    },
+    "app/components/ui/drawer/DrawerOverlay.vue": {
+      "role": "index",
+      "sha256": "1a8d8e40a7857f62dc7ad42a7f19782d1dfcaca9512264128d1123cb2f57cffd",
+      "size": 558,
+      "normalized_sha256": "cfafaf12eac8914429dcb36fac0c0536950c58ee882e638de708090d6496c793"
+    },
+    "app/components/ui/drawer/DrawerTitle.vue": {
+      "role": "index",
+      "sha256": "4e9df3daf38774cf11193507cbe112197a61649dc747c961cb77702b14843431",
+      "size": 600,
+      "normalized_sha256": "fa5664305f0d9acc5989ad3c5ea2966f92519942be3fd846cda20c6e15e9f182"
+    },
+    "app/components/ui/drawer/index.ts": {
+      "role": "index",
+      "sha256": "90d16aa5cec280b13e0a6bdb43a8ed51403bb603c388f46d2eaa40e77eef9f60",
+      "size": 503,
+      "normalized_sha256": "936a4b3ce70da8b74ba8b37e21c0a93204f7c4612f2480f6a79f84b8e75a32e8"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenu.vue": {
+      "role": "index",
+      "sha256": "2b4f7ae282b914919c5cacc57b7b52515fb0c33846e614c58e40db4ed3b7721e",
+      "size": 426,
+      "normalized_sha256": "5a25f3684a3a3878b8309039f85b69ee71896692f804142eef987f6c4acf4ae7"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue": {
+      "role": "index",
+      "sha256": "3cafcc2e86cc660eebdf8608ce4e48aae83034236e7f0aa9f6814e22cb944dc1",
+      "size": 1308,
+      "normalized_sha256": "fdf4f50afb11ec86e8f730852f9de213e2b8619a3aff54ddec9df538f8bef8f0"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuContent.vue": {
+      "role": "index",
+      "sha256": "4a8ed0a51219db91b224091e67629e2e885a3793f5599469233b092486b14735",
+      "size": 1320,
+      "normalized_sha256": "b9ababb7949dbcbd45732dfbbd439e785e294cafe8f0bcf2269f2c1b1fe1dfd4"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuGroup.vue": {
+      "role": "index",
+      "sha256": "22df20bc995928419857f7c3c93c032e696a1ccf16bc1458c9dd81b4551e1681",
+      "size": 269,
+      "normalized_sha256": "2f4a9032793e8eebc32163c731300b1d2feac5c668332536a3acda2d0ff6bee7"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuItem.vue": {
+      "role": "index",
+      "sha256": "fd6e2eff27e81a7df3eec2ab1d573f643c89c5499136f4ad2088438b8b47e168",
+      "size": 954,
+      "normalized_sha256": "b7239b58e3cdcf387215a0e4f09fc1031da1710d8fd2c7fdc5dc368ae3f77b62"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuLabel.vue": {
+      "role": "index",
+      "sha256": "258928774980acc65b6e90479d7450b03e47994b74b24d3d1e4998de4d414487",
+      "size": 701,
+      "normalized_sha256": "1480c4200f4e9e00e1643afb3256ce42fa959674efb5495e9a40e23d50f318c3"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuRadioGroup.vue": {
+      "role": "index",
+      "sha256": "093d954edc4c2bbc2d05e0f67c1a9e9eec4a8cb9c7ccdc41d4b8d692b5e9ce63",
+      "size": 482,
+      "normalized_sha256": "fb345dbbbcc05cae01da16f0b11347a1c7698136c3a8cffd944ca674b01b6074"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuRadioItem.vue": {
+      "role": "index",
+      "sha256": "039fa885345715c46af02cd0295f8f6f9013806cd98fc1c99d2a18dde6ef7227",
+      "size": 1303,
+      "normalized_sha256": "5ae0c1612cbff48261129c80c4740dc1d1ec0dbf37a997feac9cbf5bcc0b7bef"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuSeparator.vue": {
+      "role": "index",
+      "sha256": "faf42a71486c589d667c0fed6e73816287aa800dff73a51fc8c1ea01ae8bb4b5",
+      "size": 561,
+      "normalized_sha256": "2c84b1e558748abc05bf512d70db606f89cea3afb35adcd0f47bbbe4e36d05f4"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuShortcut.vue": {
+      "role": "index",
+      "sha256": "2880150de8c5e37d7937ef8edfd54a8d2cbb9109f44464ea0a120d4902282b68",
+      "size": 319,
+      "normalized_sha256": "b4fb8d7b8315e19d5d848d1f4adaf41cdbf86b9e7fb8a3890fc36f7f554b72aa"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuSub.vue": {
+      "role": "index",
+      "sha256": "e297237425139eb8f0003ac930631deeb5e2c0f07da4f34b7baf0ccf240d1a9e",
+      "size": 433,
+      "normalized_sha256": "3b80dc9110b047e35f3781e99f694b2ba421d429f85d47b324a525843d928b67"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuSubContent.vue": {
+      "role": "index",
+      "sha256": "c32c1b2a323004ca366a374943d2e00d54af40f2fb3fda0665a299c71620cbc1",
+      "size": 1205,
+      "normalized_sha256": "9244433b4393f58a532406d8b3d9bd7cdcb238ec9f37bf6e4e1c63f91338d680"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuSubTrigger.vue": {
+      "role": "index",
+      "sha256": "e9fdf54791d00a9c28b2c50a1f3e8c998b5162d6105c9b0af3f9056c173725b0",
+      "size": 918,
+      "normalized_sha256": "a59568c82ddcfc804027065d5fbe1df57fd313bf1038860275248427369b8768"
+    },
+    "app/components/ui/dropdown-menu/DropdownMenuTrigger.vue": {
+      "role": "index",
+      "sha256": "79ceb6acdcac19869a11de517b58cbca0f09f1cd0f0f0e51a86cabe8c2fa9663",
+      "size": 375,
+      "normalized_sha256": "9f645faa9863b1676b4ff38db39c57ea000dbf6a924752df89bc76b7c8de0028"
+    },
+    "app/components/ui/dropdown-menu/index.ts": {
+      "role": "index",
+      "sha256": "282d94efc3cb317838be973335aa3a1412b4905bd2b6f749f9a860605c4ad539",
+      "size": 1114,
+      "normalized_sha256": "ac38993e66061ce6cbf4dc89abf6fa3bfc792c05c1ef00536a4ef2447eb352a2"
+    },
+    "app/components/ui/form/FormControl.vue": {
+      "role": "index",
+      "sha256": "da5ae4280bb9f3e7574c41c95c8c2421c99e3ab7f2f9c67e8317024df26a07aa",
+      "size": 414,
+      "normalized_sha256": "21a121ad476eb5d363f4a8a71d20b29805565405b9344d8141a9751294062cb0"
+    },
+    "app/components/ui/form/FormDescription.vue": {
+      "role": "index",
+      "sha256": "9ee414703dc370dd6538a93e351203c81d03f39d349d4d19375ab1c30bb13af9",
+      "size": 433,
+      "normalized_sha256": "8265ae681516349668a72f0da18f2a1f0705487fa21e320f826fce6996305f16"
+    },
+    "app/components/ui/form/FormItem.vue": {
+      "role": "index",
+      "sha256": "8723feb26eb55be6a51076b91e46ac2fc4049b15efaa83269b0e44d938d55bc9",
+      "size": 445,
+      "normalized_sha256": "6877927a55706d8a57400007fe4d390f3a846c3e9b1dea5dd6f3d5c52a158205"
+    },
+    "app/components/ui/form/FormLabel.vue": {
+      "role": "index",
+      "sha256": "3a37a7cc4df258d6e830e11010da83cc026a47166f28c94cffc36057760a58d6",
+      "size": 552,
+      "normalized_sha256": "d26e09603fbce207f03eab02289c107254fd26d0fad9ecd96e6f3e4593535808"
+    },
+    "app/components/ui/form/FormMessage.vue": {
+      "role": "index",
+      "sha256": "925294d908b99fa7383bb938aac2329bc4d320dcba3d909fc0dc4448ee0cf96d",
+      "size": 380,
+      "normalized_sha256": "b67ebff79d0932c0ce1f9e7c2d842fefc41726c92250d214af1777612e0ec178"
+    },
+    "app/components/ui/form/index.ts": {
+      "role": "index",
+      "sha256": "a14069f08ea69b143cf352f801e04404984f0d47f4349499842eadc32d9cb5b9",
+      "size": 444,
+      "normalized_sha256": "03ac7a674fca65b92fbd147822e7ffd96bd17749aedac76667cf911fb4b775e7"
+    },
+    "app/components/ui/form/injectionKeys.ts": {
+      "role": "index",
+      "sha256": "cea472ff1f848295e92613c8d457045b6ba9381eb0c9fdda6f8b9c3cd116ee24",
+      "size": 119,
+      "normalized_sha256": "fa1fd894a5ab01f2fe005781ea7b8bfd56a12ddda43f91075d629470d2cf87bc"
+    },
+    "app/components/ui/form/useFormField.ts": {
+      "role": "index",
+      "sha256": "2a7497c46e17144c858fd9ba1f0d988bdc76bb9338e58e39339fb6218e770ad3",
+      "size": 887,
+      "normalized_sha256": "9d60898cfc1d18af5915c44f50b404640d86a38f146c37a2545dec853763b682"
+    },
+    "app/components/ui/input/Input.vue": {
+      "role": "index",
+      "sha256": "db6249cb3f61e49b254a5d0a44c1d4261f424d667acf1a92ddb60a8ae6513d55",
+      "size": 925,
+      "normalized_sha256": "602abab6a8b4b67e25626021d0fdfe2217bdebde60cb53aecd3c3535aa294d45"
+    },
+    "app/components/ui/input/index.ts": {
+      "role": "index",
+      "sha256": "2f085b746bdd8d8271fbc20f241626ecd1198173af8b34d4385e29de59362654",
+      "size": 48,
+      "normalized_sha256": "09ebfb7b7805ec2c311ba2285b6f4ba2592f85244e1abe12c0dc2ac106c10318"
+    },
+    "app/components/ui/label/Label.vue": {
+      "role": "index",
+      "sha256": "8749522eefd6f017164e9d516b67f19a1fbb1d763308159e42cec1b554951c66",
+      "size": 631,
+      "normalized_sha256": "bfd7c2bcfb2f6e836af79283e9411cb1704196e6e6dd21c5f74f34b020a41259"
+    },
+    "app/components/ui/label/index.ts": {
+      "role": "index",
+      "sha256": "e21ac189b7e1fa5cc469c6e1624b74b585ff7453ee4e14ba34fc2af823f5d817",
+      "size": 48,
+      "normalized_sha256": "4f6cdf31660b5464e5f7f888727ad12d39190fb98f3d0ece46ac9f557ca08ef7"
+    },
+    "app/components/ui/number-field/NumberField.vue": {
+      "role": "index",
+      "sha256": "2f7bc50c23f020114d6540c4eadc422cb3a284494522f094da10be93d34ede87",
+      "size": 728,
+      "normalized_sha256": "096debe6b0a5a64b2020bad711b1426a576442166cfd5da742c380567067b0aa"
+    },
+    "app/components/ui/number-field/NumberFieldContent.vue": {
+      "role": "index",
+      "sha256": "86bba551739873553291fcf56ae1817d595130fba4c90d1650b7aaf2a1c9cecd",
+      "size": 393,
+      "normalized_sha256": "9ff90ef54cbdc78775f8682af6fa828b869d8d76e1c1b03098d66b2665834a26"
+    },
+    "app/components/ui/number-field/NumberFieldDecrement.vue": {
+      "role": "index",
+      "sha256": "a82510acf0867393c64d4910185ee2665cbe81317528dab88ea03206ebfb1933",
+      "size": 850,
+      "normalized_sha256": "334dd4e65e01f808e60f33f1097794a369da19a977648d86e56b9650c123d419"
+    },
+    "app/components/ui/number-field/NumberFieldIncrement.vue": {
+      "role": "index",
+      "sha256": "3eaa0dedda6aa1a488d55d18fe1ee053d3843fe95bf1919b57ab6918809f5124",
+      "size": 849,
+      "normalized_sha256": "6441942fefdd6616ca8a155b410e30d8c4723963eb4d110f4ee77f4a961296c3"
+    },
+    "app/components/ui/number-field/NumberFieldInput.vue": {
+      "role": "index",
+      "sha256": "9c1d8321b530c86326dbb61f63cd001036391f87df8a15e303b55afa188740aa",
+      "size": 609,
+      "normalized_sha256": "b96cc056d044f1b7b6ee7b255ab5535a443199ca72378e78a2e62da4e7a863ea"
+    },
+    "app/components/ui/number-field/index.ts": {
+      "role": "index",
+      "sha256": "c3fce9675a6f508fd2c3a5a6f55058d16ff4e922cafe52355b1e02ba9b3bd0c4",
+      "size": 360,
+      "normalized_sha256": "6398b8c78925863373a06fa9e42a239522704ef242f5ae0dbaff6113cd70424e"
+    },
+    "app/components/ui/pin-input/PinInput.vue": {
+      "role": "index",
+      "sha256": "06ca29b74a138fd034c72d44b1322734f012623e745c92705a9608436bc373aa",
+      "size": 740,
+      "normalized_sha256": "d50facad9164cde93fc660e3e2c05265189d5eb654d2cd4b5475cf365ba400dc"
+    },
+    "app/components/ui/pin-input/PinInputGroup.vue": {
+      "role": "index",
+      "sha256": "b06193b382d9b2e5c3e8615b39f2e636de66eeb531bfd51caa1026f2a98c9157",
+      "size": 591,
+      "normalized_sha256": "f8959cac7215ad4eb13440bce6823d34bac8b1df72f97c50c148a4db63e2e1e8"
+    },
+    "app/components/ui/pin-input/PinInputInput.vue": {
+      "role": "index",
+      "sha256": "aec2693bd3860c7767a7a0138d4f6d46f83b0583776d7ec304eee2864e190d4f",
+      "size": 807,
+      "normalized_sha256": "8e2c5ba0a4fff6a8888f5784fe9983ea1053cdd35ec878414768e7c432430d76"
+    },
+    "app/components/ui/pin-input/PinInputSeparator.vue": {
+      "role": "index",
+      "sha256": "63df95f335fcdc627d76463fffe25f8b84bca2b57b9726133ed5c6aa1814a67a",
+      "size": 383,
+      "normalized_sha256": "510eb21e7326ab0c9937187777dbdb41db415ce6c43aade204ee245ffaa71342"
+    },
+    "app/components/ui/pin-input/index.ts": {
+      "role": "index",
+      "sha256": "3c4e0ead53f819d8a34672bc4a8dd0af3ae2ff94007a5a823a31584e2a1cd442",
+      "size": 254,
+      "normalized_sha256": "cea33ce238385e23d2fe19b58183c5d0658d9a995d343bbcea355fe4d2beb274"
+    },
+    "app/components/ui/popover/Popover.vue": {
+      "role": "index",
+      "sha256": "bb8ea29b158f8ca58be2369400e9274877fd8f90dbbef73ba546fef24ae1ce57",
+      "size": 412,
+      "normalized_sha256": "6741f8643fc4b472f35a25f077069ea566b2b2dd4f871c2e914484eb54a3b387"
+    },
+    "app/components/ui/popover/PopoverContent.vue": {
+      "role": "index",
+      "sha256": "5d6b334e3a6ece9e9797b66cba9010fe2e2f0d732e7d8482059c0876b53e8a3b",
+      "size": 1402,
+      "normalized_sha256": "6f11c095ad975aac4d71634e93cf498e034edb1d267a20c5ad3007708b4dd4a6"
+    },
+    "app/components/ui/popover/PopoverTrigger.vue": {
+      "role": "index",
+      "sha256": "0484bb7509641efa5d950aa8084c7eb56ab5aa1262b368ba44a07a270259099f",
+      "size": 254,
+      "normalized_sha256": "60ee140ea4e82dff694998ff4e764805359c8922f2dba4e2d02c50eae0f759c9"
+    },
+    "app/components/ui/popover/index.ts": {
+      "role": "index",
+      "sha256": "9973b4a193e82d662b7d81f568ce1e79af8792933034613c10bb2364a6fab465",
+      "size": 225,
+      "normalized_sha256": "118007066f1340185eafc45103849dece36f7516129f9d231e059328b216fbe7"
+    },
+    "app/components/ui/range-calendar/RangeCalendar.vue": {
+      "role": "index",
+      "sha256": "0a6f4d37c8c48e06dc7df6d9b306fa6b49ed1f66fd8a31697b36f47fca123520",
+      "size": 2227,
+      "normalized_sha256": "08bb2761774b1b385dce12bc3c3ead20529174eb789ab12578f72d84cf544632"
+    },
+    "app/components/ui/range-calendar/RangeCalendarCell.vue": {
+      "role": "index",
+      "sha256": "909706b40acd3d76c2e563f3b98dae140826a8a9bb022bdafc6bdda57bccfb67",
+      "size": 1003,
+      "normalized_sha256": "8b0f25cefb98bf49d02a82f27fa1b1d51d2934633d1407f27dea5e57a02727f9"
+    },
+    "app/components/ui/range-calendar/RangeCalendarCellTrigger.vue": {
+      "role": "index",
+      "sha256": "4fa5148ce1e9be155cf575ed006c10c81a6f6a8173ef35e49764f270721caf18",
+      "size": 1975,
+      "normalized_sha256": "4845cab3e131438cfd7fe8bbe39186b36a491e3181f071163b3274aaeb93d5ef"
+    },
+    "app/components/ui/range-calendar/RangeCalendarGrid.vue": {
+      "role": "index",
+      "sha256": "3c4b6de8d258abd2009f68ee5d6501dbe5b997e09b23af3917aab52361545c3c",
+      "size": 666,
+      "normalized_sha256": "3955d8a550714fbc3ce5e550e96c5baa9eaf7f5debd2e924ea32494f6923b294"
+    },
+    "app/components/ui/range-calendar/RangeCalendarGridBody.vue": {
+      "role": "index",
+      "sha256": "3a386c3dc99fd329a3184457eaef165806f25989295bccc98d15825278d1c8db",
+      "size": 289,
+      "normalized_sha256": "7a3898df1c8fa7558b3af490b35e65ab83905e8c0fdbe7714a7b4a6194afaee4"
+    },
+    "app/components/ui/range-calendar/RangeCalendarGridHead.vue": {
+      "role": "index",
+      "sha256": "46340ace5820679aa65f2518774f028e6a6a4ac57a558b58d1ec4ac3fdc559a6",
+      "size": 289,
+      "normalized_sha256": "e5b8018a39e7fc91f0e27ee042d23ae1876bba461f5778bc0b18591f9128a5e9"
+    },
+    "app/components/ui/range-calendar/RangeCalendarGridRow.vue": {
+      "role": "index",
+      "sha256": "5967915afaccecc15820b1b9cd6132b5e975cac71feddec1a25d0138f17ac040",
+      "size": 639,
+      "normalized_sha256": "0b8af2de03e3a56731e84aaf1cf9900e28218ec047378081b8b3e70c72b1f7b3"
+    },
+    "app/components/ui/range-calendar/RangeCalendarHeadCell.vue": {
+      "role": "index",
+      "sha256": "c78692cfd7b283d3f0b41c4a0d39d64e4db7b6fa55d72c06a9be916624a2041b",
+      "size": 716,
+      "normalized_sha256": "290dc703694cdab5d0cce73137ed08dd3cca9ee90a7c2c31e76b4790c7b528c8"
+    },
+    "app/components/ui/range-calendar/RangeCalendarHeader.vue": {
+      "role": "index",
+      "sha256": "bcc55058b116b7938171012860d64b3b066b3b60a3ef7170fee883ec1dce6ae5",
+      "size": 684,
+      "normalized_sha256": "da453b07c0f20e88d7d841395f038051f036895045becb335aded709c2e6278e"
+    },
+    "app/components/ui/range-calendar/RangeCalendarHeading.vue": {
+      "role": "index",
+      "sha256": "c917a7c5e602449978ee27441b13dcef5c1489598db3b44d491fd35ee3b66b52",
+      "size": 827,
+      "normalized_sha256": "809a527d3934cdfd8c4b4cc77fbb82b2b43955427b334d725e8b27b26d7f848e"
+    },
+    "app/components/ui/range-calendar/RangeCalendarNextButton.vue": {
+      "role": "index",
+      "sha256": "bdafae5d19e0381eabcf2d7ffc192e041c2fb56e985d8c180bfd374a75a9dbec",
+      "size": 914,
+      "normalized_sha256": "07316f3b9e6211840e6abe5f34ffd7f670927c859ecc58b58fc66a7c1750dcac"
+    },
+    "app/components/ui/range-calendar/RangeCalendarPrevButton.vue": {
+      "role": "index",
+      "sha256": "d8a16cfbf9e93c0d63acee0f27ef22826588a4629159ba3126471c64540c3104",
+      "size": 912,
+      "normalized_sha256": "14c01065b0bcb019111229e1df442f7ee20e72c0ebcddad69e95e8a46b4bc924"
+    },
+    "app/components/ui/range-calendar/index.ts": {
+      "role": "index",
+      "sha256": "9f138598e67a9c3ca358dc58356998bb8d6f65ea7f74d4e3be90f5f0f4c7ed9a",
+      "size": 934,
+      "normalized_sha256": "969533de7d57a3bfbca8938f3343a66ed44500160e68c62c64b3ca55d430d936"
+    },
+    "app/components/ui/resizable/ResizableHandle.vue": {
+      "role": "index",
+      "sha256": "76fbf5b451c0d4b9131e03ae2bba135d58c7967570cd7b108af258563ed8bfb1",
+      "size": 1584,
+      "normalized_sha256": "23d12d4a4d5672ad7273a17abb5249ebea5c686d901853e825ce175cd7bec3f9"
+    },
+    "app/components/ui/resizable/ResizablePanelGroup.vue": {
+      "role": "index",
+      "sha256": "b403bc80eb46798dafabd461772114240b883c563f76f86e3b4cbe81c7d56838",
+      "size": 744,
+      "normalized_sha256": "879371c390598d86e83d5fda23380fd94bd27c99a77ecef8c5ac2bf3160a3f6e"
+    },
+    "app/components/ui/resizable/index.ts": {
+      "role": "index",
+      "sha256": "9b4f37faaabcb44edfc79c394664ba340f70ad8359bc43f4e2d6f1230e6fece6",
+      "size": 203,
+      "normalized_sha256": "3d27abd38273c96e3c31f86eb44b62d617441aca0be82e072e433ac642fd6a6d"
+    },
+    "app/components/ui/scroll-area/ScrollArea.vue": {
+      "role": "index",
+      "sha256": "eb74c4e400d5d4a97eb568acba7391d76f954d42d243318f34763328bc9f7343",
+      "size": 787,
+      "normalized_sha256": "9b3a9fae9b713784f4f5e5eba5f1c207e48abe3c3a9fa4269b7d5420817540a6"
+    },
+    "app/components/ui/scroll-area/ScrollBar.vue": {
+      "role": "index",
+      "sha256": "dacab17d3a774e0f52e6f4975ee1604fcb6f759eb02e60a16f885ff922842bdf",
+      "size": 965,
+      "normalized_sha256": "142ee1b9ae593d2e6ca1ed484008a5f82d5a90131746ccfcca86e13277ce6e00"
+    },
+    "app/components/ui/scroll-area/index.ts": {
+      "role": "index",
+      "sha256": "81d4bc76eae68e5e3dee66aabae9556e64800b5c5f949fe5cf21f18586d3efbc",
+      "size": 114,
+      "normalized_sha256": "af9d746be015cecb54269d2fd4951231d1bc5d8cd7c031c5b77d0e6767ad6ed9"
+    },
+    "app/components/ui/select/Select.vue": {
+      "role": "index",
+      "sha256": "8a16b294ef6fa82c4fdeb56e756bc6c51048db80678cc9c5dce4ed24ddc3d494",
+      "size": 405,
+      "normalized_sha256": "47106dc8c09a03b5975545109c099b83d7be1da40f77597d22572d836482fc7b"
+    },
+    "app/components/ui/select/SelectContent.vue": {
+      "role": "index",
+      "sha256": "71bfc4b982e9b6a61509d8245bca8eeb1f60dc08a38d2783da61b649073114d7",
+      "size": 1874,
+      "normalized_sha256": "9ed3c4dbaa9827647f8691a07c243562b49f29d70535c3c0f899598395486457"
+    },
+    "app/components/ui/select/SelectGroup.vue": {
+      "role": "index",
+      "sha256": "ec7b29cb9dfa0eed44645c56dee3634d9965833f02fb4529cc1aca9fc3c30d8a",
+      "size": 525,
+      "normalized_sha256": "c3e503d8c163289117454150f389bdf05fdf9a9311857612e0e7f9ab222efc0c"
+    },
+    "app/components/ui/select/SelectItem.vue": {
+      "role": "index",
+      "sha256": "4a0dd87e91609438a7a62d893eef70f8ac578aa7d84542bdc01f99c0e80f67e4",
+      "size": 1191,
+      "normalized_sha256": "7ad58d771b43decdeb13bfeb77cb30ea31662d1dccdb5c5c75738289c4fc1685"
+    },
+    "app/components/ui/select/SelectItemText.vue": {
+      "role": "index",
+      "sha256": "c88015c7af598e976ef762e429382935d4c01381d5331a9e052c5a27d6cc01eb",
+      "size": 254,
+      "normalized_sha256": "64247a09170778d3ae58eff2bdb79a247266d8c088ffabc0b4d0f939db7a67dc"
+    },
+    "app/components/ui/select/SelectLabel.vue": {
+      "role": "index",
+      "sha256": "7bae6fcef15f80621fcc83c087c49fe17113ef25df01033718c8e0c5fb890f6f",
+      "size": 401,
+      "normalized_sha256": "965e407c6aa631304414eeacc6c2e5d30973505c010072a3c5e642e34dee00fa"
+    },
+    "app/components/ui/select/SelectScrollDownButton.vue": {
+      "role": "index",
+      "sha256": "b30ab27a41e672501932a0b45414835f6524510c551454e495db9030796ff219",
+      "size": 778,
+      "normalized_sha256": "bf2cf79bf2b9636200bd7b3d493acfb057b9c53a64b30f8e0c33cf517c6427a3"
+    },
+    "app/components/ui/select/SelectScrollUpButton.vue": {
+      "role": "index",
+      "sha256": "e0190fcf239aa147ae14c93f8093309f432c4f1b14fac17b41c084b2e0cf2323",
+      "size": 764,
+      "normalized_sha256": "7b48811f3e399a606a1c76223c9c83c5e81863e32ab2be0cda95fffaafddc195"
+    },
+    "app/components/ui/select/SelectSeparator.vue": {
+      "role": "index",
+      "sha256": "0f571bd95846336c1598af7921f45a35149aa8efb5e7ff88573a4fd152170285",
+      "size": 525,
+      "normalized_sha256": "bc249ba047e8d3b30796b5f199fe6b54234e6992e5948a146abc34df98d1cf60"
+    },
+    "app/components/ui/select/SelectTrigger.vue": {
+      "role": "index",
+      "sha256": "94488ffef2f4daebc53b9bdb1e0e6ec410f084c29238ad98eaa38d206f24b030",
+      "size": 1125,
+      "normalized_sha256": "09aa1cd34f89302fdb7e38ff7c1cc37b161e1fc7c77d2b0665874338c9c4a514"
+    },
+    "app/components/ui/select/SelectValue.vue": {
+      "role": "index",
+      "sha256": "abd774c41677e2e509546d3729930feb70ba31f9b1d640c5260040b1eadefbf0",
+      "size": 239,
+      "normalized_sha256": "43228f0a7649067788ecfce22e66cc5760c99f51d67410f44694aa2f444c377e"
+    },
+    "app/components/ui/select/index.ts": {
+      "role": "index",
+      "sha256": "279460ba62805cdaefb92a1237e207baf7f8951a9f9fed59b1d486629d7c76ff",
+      "size": 710,
+      "normalized_sha256": "d4473646a10c1d549c6d2ac3ee1b4931bfbed093354ba5fe354db214e563196d"
+    },
+    "app/components/ui/separator/Separator.vue": {
+      "role": "index",
+      "sha256": "f2a2f12bbda354d6831ae10e9bf64e31c0265f6d05e632b7f6f417f9f7f11195",
+      "size": 1028,
+      "normalized_sha256": "3d50a30da178247a8bb2688727efc2c738476efad9b7fa07b26265aa0b387fad"
+    },
+    "app/components/ui/separator/index.ts": {
+      "role": "index",
+      "sha256": "11b131841b934432364006f198f9ddae36db5f72e34a1105a1f168a2c8c11c53",
+      "size": 56,
+      "normalized_sha256": "5e79dd5256c2212bb1fad479a2c967d5f29746e7f42a364a7fc2107373502cd6"
+    },
+    "app/components/ui/sheet/Sheet.vue": {
+      "role": "index",
+      "sha256": "c16524aa674bd2a6cc62d672935b5696c4afce4586e5747cdf9d1ea8429df790",
+      "size": 384,
+      "normalized_sha256": "d0b720747366c58b2cad653983355f3d389ee408b283b5ae4fe1b47c93b05dc5"
+    },
+    "app/components/ui/sheet/SheetClose.vue": {
+      "role": "index",
+      "sha256": "bc59f1dd1e2df5cae3df4760bdb98719e460a8ef1acd32962bf3a18c82c2664d",
+      "size": 239,
+      "normalized_sha256": "ebfbe9847612356f71cef3793546772da4342978e71fc1c515e578f0a8de0449"
+    },
+    "app/components/ui/sheet/SheetContent.vue": {
+      "role": "index",
+      "sha256": "59194c239958ccf0a7ba8ec20071fac2143eb2024b05faa3ff41dda876dcf17c",
+      "size": 1615,
+      "normalized_sha256": "989e16d1e0c6cd8b4ff60dac8ff53d3108045130df3f64c1e818535c1d7b66c8"
+    },
+    "app/components/ui/sheet/SheetDescription.vue": {
+      "role": "index",
+      "sha256": "35932d530941fb729a21d15562d501b4f5ae2ab1d688b02036175c13a1d62c34",
+      "size": 588,
+      "normalized_sha256": "e4bf10b1d4f74ca19cdd10b15f97b942e105d222e0f0bdd28c3f5793cdd3cb13"
+    },
+    "app/components/ui/sheet/SheetFooter.vue": {
+      "role": "index",
+      "sha256": "a7da21d8068d4de3cee68bccfd5e7b421e5e90c8d017ab44c7b0c2f8cbe91f1c",
+      "size": 381,
+      "normalized_sha256": "8a643794711a52d8ce8ed153f7a0215f3c6fe08012c23286753705c1a437b1e1"
+    },
+    "app/components/ui/sheet/SheetHeader.vue": {
+      "role": "index",
+      "sha256": "50d6a00d34aa73d77083a6e150c5dda4eb2f1df5d18325f337b322ce01b866d7",
+      "size": 340,
+      "normalized_sha256": "c0ca08f3976b628161f84db3a988b62f2368cea83ce806e9a635c4e7a8910633"
+    },
+    "app/components/ui/sheet/SheetTitle.vue": {
+      "role": "index",
+      "sha256": "a1a5268143e870551de5005efc17b6f86a38f07a63039f3066716bc578baf6c2",
+      "size": 566,
+      "normalized_sha256": "4c05a0f23ec61fd372d1956394cf4bede579392bb59c71f8e9cd7292b62fa5f3"
+    },
+    "app/components/ui/sheet/SheetTrigger.vue": {
+      "role": "index",
+      "sha256": "eab944a7d2b8ae74e994070d96134c37deb90f9825f3de4f82a1db2657309953",
+      "size": 249,
+      "normalized_sha256": "dfb003cfee34db2a4da4896707135cec57cb2e2cfea18eb300d0127303a91730"
+    },
+    "app/components/ui/sheet/index.ts": {
+      "role": "index",
+      "sha256": "807601b991286f9514d28aed15dcc261e68266a4e638b5f6f7387ffe30dc5c4e",
+      "size": 1527,
+      "normalized_sha256": "f0d6eb8e5a80213180fc1ddc8b6aa09e8d99b36c59872197191beda9d2dfb950"
+    },
+    "app/components/ui/sidebar/Sidebar.vue": {
+      "role": "index",
+      "sha256": "df91c9b673237d57ff95dc86ae2ce945052855e95e81e1832ae9efc0c784e1ba",
+      "size": 3094,
+      "normalized_sha256": "14d8be82724dc694a523e38e226e1c9cf2e6ab94b1fb266d12a910077715e4c8"
+    },
+    "app/components/ui/sidebar/SidebarContent.vue": {
+      "role": "index",
+      "sha256": "03ff1770dab3d7a394b154c60a334dab10be46968ad1a2258e8e4e6b0cf3254a",
+      "size": 406,
+      "normalized_sha256": "e4c53a5bd1a2be1e1cbb04474bf84d1a1249edf22d367d1928b866d16ad23311"
+    },
+    "app/components/ui/sidebar/SidebarFooter.vue": {
+      "role": "index",
+      "sha256": "182a3c45119b4ec2dcaca916e139facec67c366fff26d92918fecf153a19c3da",
+      "size": 334,
+      "normalized_sha256": "d0fa5e55d6c232100b53d2714934f0e3149666d11bceb7000b3b7477503bbdc8"
+    },
+    "app/components/ui/sidebar/SidebarGroup.vue": {
+      "role": "index",
+      "sha256": "b1ba988d4769685aa86f7b7d6db76dd559318b1f7fe851adbb7dc23040490300",
+      "size": 351,
+      "normalized_sha256": "fa35feaec014f5b89e0051904d58aa785f934593703e83ca6f0c777e6752eddc"
+    },
+    "app/components/ui/sidebar/SidebarGroupAction.vue": {
+      "role": "index",
+      "sha256": "028d41ef5dbdb8b099b82bc2530115e0581d8fc456a4bb221270806797053e2b",
+      "size": 874,
+      "normalized_sha256": "c358636d7df9b578cea32266768ccaa2f4e5a36cfce4ea23188ed295ff65447f"
+    },
+    "app/components/ui/sidebar/SidebarGroupContent.vue": {
+      "role": "index",
+      "sha256": "5662d583785a91d655655b71d99bd3ef685e9514a2722b1373e9441353a2708b",
+      "size": 332,
+      "normalized_sha256": "980a1eb50c2dbc85776523b7f5db496c4043c691bd5a37e2c3d2ef84142a35e6"
+    },
+    "app/components/ui/sidebar/SidebarGroupLabel.vue": {
+      "role": "index",
+      "sha256": "f8e2f1e1777d7ed232a30254c4a211ec3f6c1f422707eb6f151eb05f9f48177e",
+      "size": 795,
+      "normalized_sha256": "5993c1efb3806e944e849e4024570529a2bbee115512b387a3ecadd69dd4cc7c"
+    },
+    "app/components/ui/sidebar/SidebarHeader.vue": {
+      "role": "index",
+      "sha256": "5908cc8be61073aa761b90cee8e075d3836a5970f669a4b62541afbd70d37607",
+      "size": 334,
+      "normalized_sha256": "af744c9084361cb2c859d23c7db441069ea9c363edb1e481f35a21e546a478e6"
+    },
+    "app/components/ui/sidebar/SidebarInput.vue": {
+      "role": "index",
+      "sha256": "7b7276df09dd031b214bf105ed0cd0376e79df4e26ef28accc6be47db6e38054",
+      "size": 472,
+      "normalized_sha256": "06b5c727eea8cd8305c3d444c10690672e879e690510450496f8a2bec28edcf6"
+    },
+    "app/components/ui/sidebar/SidebarInset.vue": {
+      "role": "index",
+      "sha256": "57b3d61217ab1fb5945bbcfafcb33eba375e56ab49b83eca98c8cd317d956456",
+      "size": 640,
+      "normalized_sha256": "8b3771076191d65721df417bc37633518cd5ed7ed77ee4e4b922652020fd609a"
+    },
+    "app/components/ui/sidebar/SidebarMenu.vue": {
+      "role": "index",
+      "sha256": "41aec315d3c404dc2dea92dc7aca660e03fe61e998f0d3b4957e38bfef896484",
+      "size": 341,
+      "normalized_sha256": "da980e878fe037116bf660b29a51d2913c367aec47e53d94b7de11f6ec864c36"
+    },
+    "app/components/ui/sidebar/SidebarMenuAction.vue": {
+      "role": "index",
+      "sha256": "3670a3640b485e22abf217a6714deef0a1969658c8c32890e424d5faa7534259",
+      "size": 1335,
+      "normalized_sha256": "ba35d3d2c639d22929c1e27fa1330d925685784ca1fb4dc12dc3c64bce5d8dba"
+    },
+    "app/components/ui/sidebar/SidebarMenuBadge.vue": {
+      "role": "index",
+      "sha256": "e4a6db8c7d379c8e45173b9761674d7df50600a2ffc7997bc8769e596bba2dfd",
+      "size": 834,
+      "normalized_sha256": "1407b97e7a8442c6d921152ef6f074f1dea1b032ca6e16bea450500e7f902181"
+    },
+    "app/components/ui/sidebar/SidebarMenuButton.vue": {
+      "role": "index",
+      "sha256": "8f17a9405f1fe9e7e9fe66c06e1bb0fe409bdd19b40997ada20561cf40ab8373",
+      "size": 1333,
+      "normalized_sha256": "ae391ec62c99543a3ec5ded7ba67d9483e2a4efa17841b4aa4e41c1bf348177b"
+    },
+    "app/components/ui/sidebar/SidebarMenuButtonChild.vue": {
+      "role": "index",
+      "sha256": "c01c1b1e82e16d51a49d2590ac91df7a734eb425cced42c47f53df8538fd947d",
+      "size": 904,
+      "normalized_sha256": "c153e7a4effa4d7fee9a0c4408293716eaff2670131c576a79301e16d1a2effb"
+    },
+    "app/components/ui/sidebar/SidebarMenuItem.vue": {
+      "role": "index",
+      "sha256": "d40f71628c91862dbd463d9d04737fe7055a9a5f15b922e0a4e5c3094c10a412",
+      "size": 336,
+      "normalized_sha256": "c6bc5064b6748803cde661c2b0a461cadb40c5a69b0565dc5bc21fd0bee0fae7"
+    },
+    "app/components/ui/sidebar/SidebarMenuSkeleton.vue": {
+      "role": "index",
+      "sha256": "177ec0602140784ca10ce9427f918eb5399c65a0200265f3fbac6a5a548148e3",
+      "size": 806,
+      "normalized_sha256": "b45dd5e6a5a6ff2d140d97987d4b2b196da2e928adea64c5328db085895187a1"
+    },
+    "app/components/ui/sidebar/SidebarMenuSub.vue": {
+      "role": "index",
+      "sha256": "5e334b540f25d927a530fbf31553116b5e9cb19419b704b48bcc035d0bc4fbce",
+      "size": 476,
+      "normalized_sha256": "2d97b35f66aa5c0dafaf3ee6ce4d8105e21ae9d5d7c0b9b227f42b763cc0ce6c"
+    },
+    "app/components/ui/sidebar/SidebarMenuSubButton.vue": {
+      "role": "index",
+      "sha256": "94555976901cf2c740f5d33d60c01008da915962af59ae9c430d3210f4bab5f0",
+      "size": 1342,
+      "normalized_sha256": "c3ef2cac32392b87fb4f07fcdd7ede2b170a5686b16cd58c364e67bb5bf23e29"
+    },
+    "app/components/ui/sidebar/SidebarMenuSubItem.vue": {
+      "role": "index",
+      "sha256": "3aa1992892b00513567d13587592c8d38488ac5864a5b24208b0841c239cfc88",
+      "size": 97,
+      "normalized_sha256": "3c71dde82ca5b2d940abb90589b80a70a0ce1412dabf46878f8d1ee1905c0a94"
+    },
+    "app/components/ui/sidebar/SidebarProvider.vue": {
+      "role": "index",
+      "sha256": "26c0f756f7ea1cfcabe5b1619be9f38d3d9bae97b73c3fee6d6e78d8c3576f16",
+      "size": 2332,
+      "normalized_sha256": "f178759225367133653dcbae9c4671e9ae0e66942de98c1598866f47070ea57c"
+    },
+    "app/components/ui/sidebar/SidebarRail.vue": {
+      "role": "index",
+      "sha256": "195df07789861c3e6f4eb0867111efe120c44cecec697f66514759ba23bc80bc",
+      "size": 1277,
+      "normalized_sha256": "8fcdef4b43d3ee1e6c27aacf0881a6243a7a2b9c2f1be6dd7d6af4579bdf33bc"
+    },
+    "app/components/ui/sidebar/SidebarSeparator.vue": {
+      "role": "index",
+      "sha256": "5bb095391b4142eede0b9941354c44ee697592ee06d8b50cf001499f4a8f5f85",
+      "size": 410,
+      "normalized_sha256": "f7263ef1d69874f30d56196bef6e97cbacbce28f09c9629ba7408d9f10fcef6d"
+    },
+    "app/components/ui/sidebar/SidebarTrigger.vue": {
+      "role": "index",
+      "sha256": "74d6b19b1adca7131ed68aca0b087f7c3c7810dc53140ae38ee991873b756686",
+      "size": 619,
+      "normalized_sha256": "2755374bf5d2234141fdf39e2d755906b5bd98fc39cc0e16114b09081ecb3bf1"
+    },
+    "app/components/ui/sidebar/index.ts": {
+      "role": "index",
+      "sha256": "9d66d4f8c3aa7f4a85f94dc85850b705aea31372d570c3feb870ee3437814ba6",
+      "size": 3492,
+      "normalized_sha256": "9fd5ead66ece2b2d6d9f5f1eebb14171311adeaf75a92d7db47fb6f14e5be347"
+    },
+    "app/components/ui/sidebar/utils.ts": {
+      "role": "index",
+      "sha256": "525d6fbbbba3834418ab254e0c3e6517a59feca6a1cdc4f84df56492192ea0da",
+      "size": 685,
+      "normalized_sha256": "342ca83f85abee49648d07a127bb09805560dd1e9d27e52f621c6d45a6c514d8"
+    },
+    "app/components/ui/skeleton/Skeleton.vue": {
+      "role": "index",
+      "sha256": "97f3bd4aa13f27380dfb836dfa92cf1d1e3d8e07eb85f4840893db96f6e13342",
+      "size": 332,
+      "normalized_sha256": "42a8f599a636d16e4d36d376446b3caea8e0047d9257fed265a25a2c26f9100e"
+    },
+    "app/components/ui/skeleton/index.ts": {
+      "role": "index",
+      "sha256": "8e59ba9bd5576c165eab869991e64b57902ed0c73fae9a81142db6728d568358",
+      "size": 54,
+      "normalized_sha256": "63c46cdea19ddec2f05cca4e8c45d32e04b87a0ec5fdda7277fa6ab3b33051c2"
+    },
+    "app/components/ui/sonner/Sonner.vue": {
+      "role": "index",
+      "sha256": "00a3070ac459c1621773fe740124a3bf062488ffabe118fd3aef1676ece1e035",
+      "size": 714,
+      "normalized_sha256": "ce5501767f7e4d955eb8c804c936ca735d0848c9334c21bd6e1e61993dd7fd74"
+    },
+    "app/components/ui/sonner/index.ts": {
+      "role": "index",
+      "sha256": "b9106d6df039da7be999930ea08680cc438f8c9dd8a4cc1c7991c9e7184ff783",
+      "size": 51,
+      "normalized_sha256": "20a1e61ad0f608d033846b2ecd71646bb07d13aa0623ce727caef27bca806b8e"
+    },
+    "app/components/ui/switch/Switch.vue": {
+      "role": "index",
+      "sha256": "51e65f5285a4ebe9ccdf5b3c147f906dc8caa1d00a4b53902c5199abb395f54a",
+      "size": 1360,
+      "normalized_sha256": "0fdab02d6fceacd771e2170346d20114f81fbb29b8e966dfdc1c259638179b4e"
+    },
+    "app/components/ui/switch/index.ts": {
+      "role": "index",
+      "sha256": "0ac5e0df83144d1ccfffc5f978c16bd7c5a7f8d9ddbf064da60be77801e7bf11",
+      "size": 50,
+      "normalized_sha256": "f843de4ad2d45c1fa8ad92095adaf6f22faff340649b2da1dc61e61fe0e46b8e"
+    },
+    "app/components/ui/table/Table.vue": {
+      "role": "index",
+      "sha256": "324f28e41e629e1b95d1b48f6059df66bd7d56c64ee04246facde0a2e42ec66a",
+      "size": 371,
+      "normalized_sha256": "148edc84edc9637a6f1ceb62c7632a2f5636f47b94c9bb7a7b537e572c04e5fd"
+    },
+    "app/components/ui/table/TableBody.vue": {
+      "role": "index",
+      "sha256": "cad58e61ed441189b293ea5c7c2ab654cb1c8535231b456925e477daee28a0c1",
+      "size": 305,
+      "normalized_sha256": "e4e72c36296d3f11bc2c92a4a879f3284b3f688fc1b9675d99fa1184d20fa017"
+    },
+    "app/components/ui/table/TableCaption.vue": {
+      "role": "index",
+      "sha256": "dea04f3f264ad88c66baf9f635ce903da739761182b6466d66ab7fb4638935bf",
+      "size": 317,
+      "normalized_sha256": "fbf836c3a0325f3cc1b1b95a801607f115b0e5c54c832fd91c48de7dbd9f460b"
+    },
+    "app/components/ui/table/TableCell.vue": {
+      "role": "index",
+      "sha256": "7eeca2cd8a9125fb0d12deec88d91bacca9f1545944f8b9485874e0a8f78bb41",
+      "size": 406,
+      "normalized_sha256": "05be546aeccac75fbd80aeb055bcf84a22029a0a955709d750ae22984e58c0cc"
+    },
+    "app/components/ui/table/TableEmpty.vue": {
+      "role": "index",
+      "sha256": "77f9bd6e0af1f3a5ff88381951b9ab11809c9cbdbb617efe83f3d837c70af778",
+      "size": 810,
+      "normalized_sha256": "8ba8468f7d1a3fba13574f2f655f94e6a3efeadd07e8a5dd246411ed562f69b7"
+    },
+    "app/components/ui/table/TableFooter.vue": {
+      "role": "index",
+      "sha256": "6c3c95d0a2e6a5343d7815234fba08357f0ba6fdda7f7229e51a37e5e49cdebd",
+      "size": 334,
+      "normalized_sha256": "4bacbb2e590a02833371e95e3d1e60fd25a073cee64674f2cb08f112a93e9b2e"
+    },
+    "app/components/ui/table/TableHead.vue": {
+      "role": "index",
+      "sha256": "ab12eaa5c9e8bf8f3000a4faf27da662a03a3cbac222026ccf645cf08dfb1a65",
+      "size": 405,
+      "normalized_sha256": "9d006a16312866cb973aa6bd3864d16923170b66c02a3bbc3628b848ce31454f"
+    },
+    "app/components/ui/table/TableHeader.vue": {
+      "role": "index",
+      "sha256": "6f4e30d29252a130fb6249864aff2c557e12c0bd09ef0a077bf2aac652f841d9",
+      "size": 294,
+      "normalized_sha256": "bc813fc139902d67b5dee3191a70ba4a850aa802aa302328893bfe6805455928"
+    },
+    "app/components/ui/table/TableRow.vue": {
+      "role": "index",
+      "sha256": "aeedfc1d7f73c6b05431dfaca9a1594e1eb7d022338b87e8e404e69ed1db7820",
+      "size": 348,
+      "normalized_sha256": "06dd6cd40769b127564d11715cc1cd335520e3d398c13a78ca3de5473aa074b2"
+    },
+    "app/components/ui/table/index.ts": {
+      "role": "index",
+      "sha256": "7d93ea41f0c9a7a53c5cb141fc81409b997798f9bc94acd20a94eb3ba94826e3",
+      "size": 510,
+      "normalized_sha256": "3da973b51b2d27d9c878e764b811ee9e6881bf91bf4e75a31eaad15d58e7e409"
+    },
+    "app/components/ui/tabs/Tabs.vue": {
+      "role": "index",
+      "sha256": "aff086e34033595070002b81b992448dd3677e2ae590533ca6847eb9f18a3f5a",
+      "size": 391,
+      "normalized_sha256": "b4e2fc7535f514e82618ed61aaf9361242e85f21524fba5578cbba333afe2688"
+    },
+    "app/components/ui/tabs/TabsContent.vue": {
+      "role": "index",
+      "sha256": "3612ca3a2a79ce0c9387f4954b377cd567210772e35bc088587ce34b84ed9094",
+      "size": 656,
+      "normalized_sha256": "9c1b4ce322391ef5f54ece8bedfd9b122582dbbc02bdc8afe38f2265c6c7e4ad"
+    },
+    "app/components/ui/tabs/TabsList.vue": {
+      "role": "index",
+      "sha256": "25130de9310aa05e06aed965d073584914f3e5f0c313df6b22380b3180b7f78b",
+      "size": 621,
+      "normalized_sha256": "615f0a2e2f722e518017a85f4635b37ba625148efabbba7be61e4b62edbac65d"
+    },
+    "app/components/ui/tabs/TabsTrigger.vue": {
+      "role": "index",
+      "sha256": "a3f731c067541cea83960bc0be3b68514929339a3aeb89c83f193cb9eb232c16",
+      "size": 1052,
+      "normalized_sha256": "fe4c1660a7e7240c46289dfbb4c970c84e7256b627652529c83b05f276ab5366"
+    },
+    "app/components/ui/tabs/index.ts": {
+      "role": "index",
+      "sha256": "fde30a3d71bdaca78ee3f2d0d8d6d0818da4be67733425253b9cdd28d5ab2119",
+      "size": 220,
+      "normalized_sha256": "c738f08b19aabfa0fb029b7e7a57bdb37205f4aff16729e40e9e3d62029440e5"
+    },
+    "app/components/ui/tags-input/TagsInput.vue": {
+      "role": "index",
+      "sha256": "4488b744ca04bf418911ea4efe26669e6eb6d96134817da8c64dfd38b4bfceb2",
+      "size": 779,
+      "normalized_sha256": "17bb46db772fd099be224ac00f18c4fc0d3de070dbdbac15d16a887bf30f2980"
+    },
+    "app/components/ui/tags-input/TagsInputInput.vue": {
+      "role": "index",
+      "sha256": "a94ed728326127b35202ed7705bbca8fc74231cb4b45857bdd9d643c12ae6ce1",
+      "size": 633,
+      "normalized_sha256": "cdec42953d1be71d19377215045f2f1c9fa3ff501dbc373f463f7bab79e9f6da"
+    },
+    "app/components/ui/tags-input/TagsInputItem.vue": {
+      "role": "index",
+      "sha256": "c28374f917bc3320f986b9b4ef898645df4ad587533ff43b22f76378648d224b",
+      "size": 761,
+      "normalized_sha256": "69a9c7c8869f9f155b947f27eb9e8f699e91a404cf36f4d05b7b02b302053d72"
+    },
+    "app/components/ui/tags-input/TagsInputItemDelete.vue": {
+      "role": "index",
+      "sha256": "34ff301cedcace50bba200336a9ffdeac229b57d4c8c00bc48798db43fdfe8c2",
+      "size": 739,
+      "normalized_sha256": "4671ac84d5a04478b6790ad248e9664007bb064ba0898cc4eb01cb3f96596e83"
+    },
+    "app/components/ui/tags-input/TagsInputItemText.vue": {
+      "role": "index",
+      "sha256": "3a83ba2f5dbb82f660b17ddd0633fd6663eaf3b74c9aaaadeccff7d37a3294cb",
+      "size": 626,
+      "normalized_sha256": "a0f1c4c60617ea414690582d85b478d277c5035b0b88e42e988ce8ef9a779a2e"
+    },
+    "app/components/ui/tags-input/index.ts": {
+      "role": "index",
+      "sha256": "78d863c36eb20aa84260cf1803256aab04a1571818d414c3ce3bc19919d7bef4",
+      "size": 334,
+      "normalized_sha256": "a28a6156b7be7e1ebed3ef58454bea6e3fd222106afc4bc2003587231dcee95d"
+    },
+    "app/components/ui/textarea/Textarea.vue": {
+      "role": "index",
+      "sha256": "79666e667de6061a6ad46206967d9d0b65a7d47f94b5c8cbaf1cf70afa3ded05",
+      "size": 857,
+      "normalized_sha256": "5a1057d31249a820003584dc8da58d5452f7022a3bcf94d8650c7dfcb2e9c09d"
+    },
+    "app/components/ui/textarea/index.ts": {
+      "role": "index",
+      "sha256": "8d195d905f18d5e320d650a940f0f46689d18da85832dccbf00b7f809819d833",
+      "size": 54,
+      "normalized_sha256": "1b7316231e53ee33c5e1536c24066a28655b9ccfeac9ccba5ff90a531ba07cf6"
+    },
+    "app/components/ui/tooltip/Tooltip.vue": {
+      "role": "index",
+      "sha256": "f2c794bf9029e3ba9e1b624f733c3a33a04960f6ae0dd00629d95a58a44ef559",
+      "size": 391,
+      "normalized_sha256": "d026162634e53b3f44c9e07e2319552851b0c40a102ae7b1640687209bcb3344"
+    },
+    "app/components/ui/tooltip/TooltipContent.vue": {
+      "role": "index",
+      "sha256": "8cda3262c1c357e600c0f30c9758815265fcd44e5249db86d3174824d431c56f",
+      "size": 1222,
+      "normalized_sha256": "8bde903fe51a8a035cb6e790182c4873517dfff6cd69bdabd223a8f4009f6a2a"
+    },
+    "app/components/ui/tooltip/TooltipProvider.vue": {
+      "role": "index",
+      "sha256": "50d2ff38fc56a77dcddaeb340fbc96d2fa45d5678f30701334739c5326cd5d5f",
+      "size": 259,
+      "normalized_sha256": "05a12cbbd423983a8da34d4f281334aece46ef691b9f1135474d31ee69da4150"
+    },
+    "app/components/ui/tooltip/TooltipTrigger.vue": {
+      "role": "index",
+      "sha256": "27fee1d2244a3f52d8f605a73cef47ae1b58a1756ea29b98c3c9aaa0ee4059af",
+      "size": 254,
+      "normalized_sha256": "dea4f4b8f21ab6a332e4d277711097ec5e3f9bd768c922c17f5b65103cfb5ff2"
+    },
+    "app/components/ui/tooltip/index.ts": {
+      "role": "index",
+      "sha256": "9d39de2eaed9aaef2d3b8b8958328d42cbeac94bb2eb481f58dc6540fc405214",
+      "size": 252,
+      "normalized_sha256": "650df5228e6bb52079e32d0bd1ae35bbac004dfbd2dd8b562c2802025764839b"
+    },
+    "app/composables/useErrorHandler.ts": {
+      "role": "index",
+      "sha256": "f3755b289e6199298f1ed65909356aed1e1320306799427cd14274d751fa6227",
+      "size": 908,
+      "normalized_sha256": "e2da4437aa12cb0813bcebbe0fc45f46f704e236b2ee7b4133086cee648046fb"
+    },
+    "app/layouts/admin.vue": {
+      "role": "index",
+      "sha256": "f76029f7a5373fa7fd7d82a6aea317571e17a89324c22a38b988959bcf236924",
+      "size": 7021,
+      "normalized_sha256": "918ce733a03ba8e27edd30a1d8b896b2569fd96a5f1daf48cbd186f31a4146b0"
+    },
+    "app/lib/utils.ts": {
+      "role": "index",
+      "sha256": "8a3eea753dbe7bfe856bc9b87c463f86880f6d7e56adf145317bf2c8dba62e4d",
+      "size": 459,
+      "normalized_sha256": "e059fcd227ff3b0c8ba16910b037cefcf8da3abf824f00ad4824d89ba2232f57"
+    },
+    "app/middleware/auth.global.ts": {
+      "role": "index",
+      "sha256": "887f32fc41e006a633a3429fc6b552051a95f540a4934a8144d789911cac07c5",
+      "size": 221,
+      "normalized_sha256": "48018db05ab13b7076cd11467395e234d3fb3b85aac331cf04ded3ab49b15b2f"
+    },
+    "app/pages/admin/arrange.vue": {
+      "role": "index",
+      "sha256": "bbcee3e9a62fbf406516cc1b3e2d54fa2685c33c6f3f762576d44bda048d96c7",
+      "size": 5836,
+      "normalized_sha256": "7ed0c68edc9b45cde14a0ea8c7a4d91a8674709eaffe588e0c3e7bdd662dc11f"
+    },
+    "app/pages/admin/index.vue": {
+      "role": "index",
+      "sha256": "a75e0cc4e3d404e3d3655c7b88eee95904bbb26187bc2132cc6ef7854d1449db",
+      "size": 2362,
+      "normalized_sha256": "a75e0cc4e3d404e3d3655c7b88eee95904bbb26187bc2132cc6ef7854d1449db"
+    },
+    "app/pages/admin/review-comment.vue": {
+      "role": "index",
+      "sha256": "14df5210bfdabafe69463926e98e034f0ee1a8a490263f6b4d3516a58f3750ca",
+      "size": 2981,
+      "normalized_sha256": "14df5210bfdabafe69463926e98e034f0ee1a8a490263f6b4d3516a58f3750ca"
+    },
+    "app/pages/admin/review-post.vue": {
+      "role": "index",
+      "sha256": "b5d7b1f8f314034fae841e524f375913022cfe418ec3f08cccd8bf824a4f3be2",
+      "size": 2743,
+      "normalized_sha256": "b5d7b1f8f314034fae841e524f375913022cfe418ec3f08cccd8bf824a4f3be2"
+    },
+    "app/pages/admin/review.vue": {
+      "role": "index",
+      "sha256": "f419aa0eeadb199f78096236ce30f3db9e1bd5083492fe5810ed845c33478f86",
+      "size": 1871,
+      "normalized_sha256": "d1d38c471ba925bb1ff2105ded75bfe7712af886ca5918810897bfeb527c839e"
+    },
+    "app/pages/admin/songs.vue": {
+      "role": "index",
+      "sha256": "c3525f70de5a7edb6881fc6fff0a2e8661afea8a89119944ed3089a01f47d6ee",
+      "size": 4740,
+      "normalized_sha256": "7b606415405a2171af049f0b3e746af77bc4a398efe474005781695379437ced"
+    },
+    "app/pages/admin/time.vue": {
+      "role": "index",
+      "sha256": "e89718de967d9a8b7832757bb39d2423f7fb62528e95ca27fbd4698b691e71cf",
+      "size": 1978,
+      "normalized_sha256": "49ecfa2066b3f8bf75dd1f5b361e9c64109da9946e467b7fa5c02e3b84492d62"
+    },
+    "app/pages/admin/user.vue": {
+      "role": "index",
+      "sha256": "da53d0b57d649b01cb24030c412c24f9b118cd5b3d1881592aefcd082e29660b",
+      "size": 5298,
+      "normalized_sha256": "c0f655fef56d8c9270909188a0d8ca775f240c41e0fd6a8a6da9b613354e76ba"
+    },
+    "app/pages/admin/words.vue": {
+      "role": "index",
+      "sha256": "5e780a9c5c6efb5371ee82e5157cb2cae55da33f30e47c6ee11b9b7efb40b5cd",
+      "size": 1819,
+      "normalized_sha256": "22ba1be6a7fa2401cc88af7356caf9be95ab5179cc038e42ee943053c5bd08bc"
+    },
+    "app/pages/index.vue": {
+      "role": "index",
+      "sha256": "312d4b410a10be076725b81ebfb3d6c36dd5e8670a29514f3a28a39cee3b3114",
+      "size": 5759,
+      "normalized_sha256": "312d4b410a10be076725b81ebfb3d6c36dd5e8670a29514f3a28a39cee3b3114"
+    },
+    "app/pages/login.vue": {
+      "role": "index",
+      "sha256": "748a2c2abb7404d90d4e3ba56b830dd4f970fc875aa7eb96aca2f4abf98675b1",
+      "size": 7459,
+      "normalized_sha256": "91f9732f7301e6b0ee7910dc18bf72a1bcaa90dd4f4a5d67b3cb27353da3a03a"
+    },
+    "app/pages/post/[id].vue": {
+      "role": "index",
+      "sha256": "ec925e122d85d5ca2e9290de8473c9ef1473eb1d80d5e9d571bc8c1d27e5cc6c",
+      "size": 4067,
+      "normalized_sha256": "ec925e122d85d5ca2e9290de8473c9ef1473eb1d80d5e9d571bc8c1d27e5cc6c"
+    },
+    "app/pages/stats.vue": {
+      "role": "index",
+      "sha256": "664a33f7d9c7ad3db9547b390ede81d6e3815a506af9528449e14d9ad1ec4e3d",
+      "size": 2837,
+      "normalized_sha256": "664a33f7d9c7ad3db9547b390ede81d6e3815a506af9528449e14d9ad1ec4e3d"
+    },
+    "app/pages/submit.vue": {
+      "role": "index",
+      "sha256": "6a12b536abdc70e0ca96208adb2885787435bf8b453aa9a7ef5ad49c43e285e8",
+      "size": 2013,
+      "normalized_sha256": "6a12b536abdc70e0ca96208adb2885787435bf8b453aa9a7ef5ad49c43e285e8"
+    },
+    "app/plugins/trpc.ts": {
+      "role": "index",
+      "sha256": "b3f35e896496e1f6acf5c12873868cfb4fc2db778855df895114be6459a93dcc",
+      "size": 629,
+      "normalized_sha256": "cbb0da7702cdd93c17bd3ff8a44cfb8e81143c4e7808b5cd1c8a27dd5c743790"
+    },
+    "app/plugins/vue-query.ts": {
+      "role": "index",
+      "sha256": "fd70cd5023ecbb1cb07344e4a6742bdf5c299ca1c5ac75631db6e1c8bb36f302",
+      "size": 1039,
+      "normalized_sha256": "c5b4e7f801d7169dac7707e9f570f53809acda0a553c055d6c3cfba98928666d"
+    },
+    "app/stores/user.ts": {
+      "role": "index",
+      "sha256": "4c0cb3c004519bf9596fe30d70cecc17465cbc08b9d04d4bdbafa2692f127784",
+      "size": 1460,
+      "normalized_sha256": "781ca083feef8bc8fb6512baa09203e044a5a614b2280a7c1d6b6c87d24deeda"
+    },
+    "bun.lock": {
+      "role": "index",
+      "sha256": "7e061d9691fae74d415d1648423202810e2a78fdfc21a288303f869b0f2e7ad3",
+      "size": 629201,
+      "normalized_sha256": "9e680dc3e45568eac6c78a60b20e7789226ef796382839962564aedd8947e969"
+    },
+    "components.json": {
+      "role": "index",
+      "sha256": "d4d1bd733db21d573deefcf8ecdff9da57a8d15fa86e3cd858cdf35a973cfe53",
+      "size": 391,
+      "normalized_sha256": "af3a388db1ee58ba1bab92023cc4b6dfdd4bed14d7a1419f116e89284c87dcb6"
+    },
+    "constants/index.ts": {
+      "role": "index",
+      "sha256": "51abd902dd4b1af93ce66dd751a3afac2ee9f8c6a1016294492b7362af26824f",
+      "size": 1493,
+      "normalized_sha256": "51abd902dd4b1af93ce66dd751a3afac2ee9f8c6a1016294492b7362af26824f"
+    },
+    "constants/validation.ts": {
+      "role": "index",
+      "sha256": "58e33efbfb5e8c5914a6f03358674fa549357a4066a64fe8fec88b6b26df0cdf",
+      "size": 1195,
+      "normalized_sha256": "58e33efbfb5e8c5914a6f03358674fa549357a4066a64fe8fec88b6b26df0cdf"
+    },
+    "drizzle.config.ts": {
+      "role": "index",
+      "sha256": "54ccfea16998eea0839d8776442efb82cb3281d3cde473ef77bae31afa5c2c28",
+      "size": 282,
+      "normalized_sha256": "dfd8f4d7413d840cee119f5159f7eca0606a4942c00c7814fbe32f9f2028ecc6"
+    },
+    "eslint.config.js": {
+      "role": "index",
+      "sha256": "ace5cdd25fbad02b50a5166b471a05eaa79e49adfe46e0e3988aca22f2fcff8e",
+      "size": 814,
+      "normalized_sha256": "ce2f9bd10ae1ead06d3c48cf5ac72407af7569dbe9082d3d2b1559b186db9d8d"
+    },
+    "fly.toml": {
+      "role": "index",
+      "sha256": "03ef231fc5db374cd3a083dc50817462369dd62b09efea05480d65a829bb1d30",
+      "size": 546,
+      "normalized_sha256": "ee50dc4373edb55a8654ec87f8fd12b5f0c563cc428365fdfaa0db43c05a2864"
+    },
+    "nuxt.config.ts": {
+      "role": "index",
+      "sha256": "264551ab68328203a69f598ecdd5fffd93e71e9e048f8bdc2f2927919c73c77c",
+      "size": 1201,
+      "normalized_sha256": "a6e7f14c15a5d40bdd94583682046b62c50cca05f7010626959f5b473510dd37"
+    },
+    "package.json": {
+      "role": "index",
+      "sha256": "32fd9d84f2eae996b349f96d687af15d64bc924309937a824e6ba1a09eef1679",
+      "size": 2448,
+      "normalized_sha256": "8bf64aa0084e62a87e0d2bca4a6f83c85f65ebef8b924a71d0426006a949e199"
+    },
+    "pnpm-lock.yaml": {
+      "role": "observe",
+      "sha256": "295ce216b40798b22aa8b0e71a2184e0ea616f73bba74aa1f991933f44673e17",
+      "size": 550206,
+      "normalized_sha256": "21d50adc389f2d86e41f66883a0547ac1c2e2f8fef0bb6c71122f7e3387eb164"
+    },
+    "public/favicon.ico": {
+      "role": "index",
+      "sha256": "787eafbb663bc7769cd442f5ae825f7ca25c159c8abe992f64c61d61c8a3af36",
+      "size": 3168
+    },
+    "public/og-image.png": {
+      "role": "index",
+      "sha256": "8395d31a04f978de674fe3e82ab34d55d70f55d0380aec32268aee97aa002e56",
+      "size": 141779
+    },
+    "scripts/genKey.ts": {
+      "role": "index",
+      "sha256": "fff2b7747f13ccf9341bc377e78104f38bcfa9097940610c1c25123c4695c834",
+      "size": 877,
+      "normalized_sha256": "97bb4f0e9fc690ab055c5df5ae56ba21608813c81f14877fa13bf1d77d650581"
+    },
+    "scripts/reset.ts": {
+      "role": "index",
+      "sha256": "db9aaed4e7c00758b2be8e7146b8037cf91198fe7106548b5c60b280e382fc9d",
+      "size": 338,
+      "normalized_sha256": "08f41ade14fcdb53590763276238d33440ac9f17840aa4e5e7daa2cdd098f29b"
+    },
+    "scripts/seed.ts": {
+      "role": "index",
+      "sha256": "35e2047936314d87d3e5da53ee848a61620e8abbe210f3ca24a7d5a3c8a005d3",
+      "size": 287,
+      "normalized_sha256": "c0e25fa3458e357a6a8b7dc7ed1328889da86540b810facbf0ea4db10c753276"
+    },
+    "server/api/comment/[cid]/like.get.ts": {
+      "role": "index",
+      "sha256": "76977071f444f2823c4548b5e37164ab4458595fc40d4fa79bb8a5bb64ee283d",
+      "size": 863,
+      "normalized_sha256": "76977071f444f2823c4548b5e37164ab4458595fc40d4fa79bb8a5bb64ee283d"
+    },
+    "server/api/post/[pid].get.ts": {
+      "role": "index",
+      "sha256": "5f14b1c5eee44543226e2dbfd1b0f9d2cf269ee5eb9bc0e773655a23128c4968",
+      "size": 1094,
+      "normalized_sha256": "5f14b1c5eee44543226e2dbfd1b0f9d2cf269ee5eb9bc0e773655a23128c4968"
+    },
+    "server/api/post/[pid]/comment.post.ts": {
+      "role": "index",
+      "sha256": "c4d2348807d194733133a35a7739050e61b8099f4120217e4d4f03b851791128",
+      "size": 1756,
+      "normalized_sha256": "c4d2348807d194733133a35a7739050e61b8099f4120217e4d4f03b851791128"
+    },
+    "server/api/post/[pid]/like.get.ts": {
+      "role": "index",
+      "sha256": "4e5e7fc64fb967e0c8ae6676ca451015599880f39e2c2476dfb60550dfec27e1",
+      "size": 884,
+      "normalized_sha256": "4e5e7fc64fb967e0c8ae6676ca451015599880f39e2c2476dfb60550dfec27e1"
+    },
+    "server/api/post/latest.get.ts": {
+      "role": "index",
+      "sha256": "75ee08a3bb84c0c64a3524e5e3a91cfe870d67ce7976729f18aba86c547cbce9",
+      "size": 786,
+      "normalized_sha256": "75ee08a3bb84c0c64a3524e5e3a91cfe870d67ce7976729f18aba86c547cbce9"
+    },
+    "server/api/post/publish.post.ts": {
+      "role": "index",
+      "sha256": "ce1d922bf3ca2c677ad75c18491dc1026348af206370e1f0918138e946406fa7",
+      "size": 1435,
+      "normalized_sha256": "ce1d922bf3ca2c677ad75c18491dc1026348af206370e1f0918138e946406fa7"
+    },
+    "server/api/post/trending.get.ts": {
+      "role": "index",
+      "sha256": "79a715f3a985c0e496b3f98e320721e8f2f1f544283fcce41e3490b671d78c2e",
+      "size": 1414,
+      "normalized_sha256": "79a715f3a985c0e496b3f98e320721e8f2f1f544283fcce41e3490b671d78c2e"
+    },
+    "server/api/trpc/[trpc].ts": {
+      "role": "index",
+      "sha256": "d016bed41feed5ec89802f1cd9440f78384f96341f1772fadb238a600282600a",
+      "size": 262,
+      "normalized_sha256": "081d1f7c15958354eb258ba64f89436643dda33c7e271e67a34294c7c31f8bec"
+    },
+    "server/api/user/[uid].get.ts": {
+      "role": "index",
+      "sha256": "77aa34693955a561bc91274329d4d9283e8f8bf845e0e930663c0a830a921d9b",
+      "size": 2195,
+      "normalized_sha256": "77aa34693955a561bc91274329d4d9283e8f8bf845e0e930663c0a830a921d9b"
+    },
+    "server/api/user/[uid]/contents.get.ts": {
+      "role": "index",
+      "sha256": "e7f8fb5792712a5b9ef5afc71caa6ca1f849033ab7ced26fc80e78a6dbb0ae56",
+      "size": 2045,
+      "normalized_sha256": "e7f8fb5792712a5b9ef5afc71caa6ca1f849033ab7ced26fc80e78a6dbb0ae56"
+    },
+    "server/db/index.ts": {
+      "role": "index",
+      "sha256": "320f218ba2a35f0dc1195e36235927c54f101b02287bca1b9bcde05ef0f69759",
+      "size": 260,
+      "normalized_sha256": "97ed7edea533a71612232caecce78055a65c167b6973de676ce730c93df0be27"
+    },
+    "server/db/schema.ts": {
+      "role": "index",
+      "sha256": "506515ccf42fa8538eb53efe7c3f17b659bc46d050d521c2f03bf207d4d12da0",
+      "size": 5431,
+      "normalized_sha256": "506515ccf42fa8538eb53efe7c3f17b659bc46d050d521c2f03bf207d4d12da0"
+    },
+    "server/env.ts": {
+      "role": "index",
+      "sha256": "24094f8ef622769ddbb36b3c78d0c1faeef10d052cceb0752fbb84e5a06c0362",
+      "size": 1068,
+      "normalized_sha256": "6df8b48be21cb0164960b4d073b9f048f075f7fd39718cc2b046f637aedc9b3b"
+    },
+    "server/middleware/cors.ts": {
+      "role": "index",
+      "sha256": "b27263dd7f5fd13c9c60592f6e384e159a1fbded2f6f18fa616c20e8ed29a146",
+      "size": 954,
+      "normalized_sha256": "b27263dd7f5fd13c9c60592f6e384e159a1fbded2f6f18fa616c20e8ed29a146"
+    },
+    "server/trpc/context.ts": {
+      "role": "index",
+      "sha256": "64c985b97508f9f269564f55e97dd60f8d0b34184913e3e4a885f392ebb3dedf",
+      "size": 356,
+      "normalized_sha256": "7ef9f6c352a8ed71c44248d52fec61f484676b556bfcf1c1bb4303038f873377"
+    },
+    "server/trpc/routers/arrangements.ts": {
+      "role": "index",
+      "sha256": "df17e2329a2f657a8c238d10270408c6cd67ea73e35a66d34dc9968982d00dbe",
+      "size": 4721,
+      "normalized_sha256": "3684e67aafbc97df5cda5e6501f5380f67eaff34f7690c3d614175c2a13f5414"
+    },
+    "server/trpc/routers/index.ts": {
+      "role": "index",
+      "sha256": "3e2a890e358b4691c1bf5a8bfe8f2614c0ddb6e146afda99fe6ea6836694f637",
+      "size": 489,
+      "normalized_sha256": "3e2a890e358b4691c1bf5a8bfe8f2614c0ddb6e146afda99fe6ea6836694f637"
+    },
+    "server/trpc/routers/post.ts": {
+      "role": "index",
+      "sha256": "d61814f8421eaa832b503e04e4c737711856bf46b145a80591921ace07a69109",
+      "size": 7020,
+      "normalized_sha256": "d61814f8421eaa832b503e04e4c737711856bf46b145a80591921ace07a69109"
+    },
+    "server/trpc/routers/review.ts": {
+      "role": "index",
+      "sha256": "6d9fe920509c51edb94f6f8cfb744a0d9ae3040251f788d744a3a57150295818",
+      "size": 3158,
+      "normalized_sha256": "6d9fe920509c51edb94f6f8cfb744a0d9ae3040251f788d744a3a57150295818"
+    },
+    "server/trpc/routers/song.ts": {
+      "role": "index",
+      "sha256": "f4f772ddbdd2fa9736460cca00cb438c0599c8c0cf52f74f2cee667ef5914ccd",
+      "size": 7146,
+      "normalized_sha256": "402cff6ed93fe0ec64f3abe166521a9131dc0055dea3fdb626d47ddce0c9452e"
+    },
+    "server/trpc/routers/stats.ts": {
+      "role": "index",
+      "sha256": "c7cfc24df6d0598d79a04d153b44d87f88fa094c78db1559309a2a54a7e2e19b",
+      "size": 4329,
+      "normalized_sha256": "c7cfc24df6d0598d79a04d153b44d87f88fa094c78db1559309a2a54a7e2e19b"
+    },
+    "server/trpc/routers/time.ts": {
+      "role": "index",
+      "sha256": "db374ea71ea749b6beca9248eaf2b4f68e3cef6f39dcf18c984de4a4a0db6282",
+      "size": 2172,
+      "normalized_sha256": "db374ea71ea749b6beca9248eaf2b4f68e3cef6f39dcf18c984de4a4a0db6282"
+    },
+    "server/trpc/routers/user.ts": {
+      "role": "index",
+      "sha256": "75ed93080c13972853d508d16b50efc0b745388cbdb4b62e5855320b14d72fe6",
+      "size": 5528,
+      "normalized_sha256": "492ab2fa54c036ed887636ad4abe6883c9df89f39cbb741624f0980e8b9edfc2"
+    },
+    "server/trpc/routers/words.ts": {
+      "role": "index",
+      "sha256": "8c0a387eefd90b001cc519691b37857f66c8dbbcb77e2b8e6b7feca3c5483955",
+      "size": 1010,
+      "normalized_sha256": "eeaabd3e81603a95ac09bfc0f6dddb2e5598cd75459ec4339d1c6cc9814252b0"
+    },
+    "server/trpc/trpc.ts": {
+      "role": "index",
+      "sha256": "57e59e807cdd1a784e7f34a279bd26a03b84e4fe11866f667ad5dbdaa104ff69",
+      "size": 3565,
+      "normalized_sha256": "581108521053321a45eb54ea434b045cdf8645b1a012141ab2a5ef376f8a8d44"
+    },
+    "server/tsconfig.json": {
+      "role": "index",
+      "sha256": "bca72fdfeb5e429553ffed8911531c61bc669e0162710011d93fd1e11a75710a",
+      "size": 52,
+      "normalized_sha256": "148ee843731cf4d4f538a2b5b0a470a4a2759db95f85dec7b45e67d662d1e815"
+    },
+    "server/utils/api.ts": {
+      "role": "index",
+      "sha256": "cb9da416c2a909eb4a18863701d75fd1809e005491b998b566a944fa95a1d11f",
+      "size": 1667,
+      "normalized_sha256": "cb9da416c2a909eb4a18863701d75fd1809e005491b998b566a944fa95a1d11f"
+    },
+    "server/utils/auth.ts": {
+      "role": "index",
+      "sha256": "a964d72e028746b8d51b3f2dd27ee6ae5db05c65c32b83d0d92ec9b28bd678a2",
+      "size": 3838,
+      "normalized_sha256": "edf221096d1f57426148974bcfacf8cae3fc9001ba60dbbc375041407cc1cfaf"
+    },
+    "server/utils/content.ts": {
+      "role": "index",
+      "sha256": "594590f1907bdca5074a715b2345a4146380098bcc0519eb8b15b9884549189d",
+      "size": 7766,
+      "normalized_sha256": "594590f1907bdca5074a715b2345a4146380098bcc0519eb8b15b9884549189d"
+    },
+    "server/utils/moderation.ts": {
+      "role": "index",
+      "sha256": "a1add160fe41132fcd59ffc72a8bf02f97af9becff261e7a33c9625c7f01bc76",
+      "size": 791,
+      "normalized_sha256": "a1add160fe41132fcd59ffc72a8bf02f97af9becff261e7a33c9625c7f01bc76"
+    },
+    "server/utils/post-service.ts": {
+      "role": "index",
+      "sha256": "a641751e8f1ab29524e3fc35d9cbf99b4351ef0867523e9f764bc687e064f35b",
+      "size": 2446,
+      "normalized_sha256": "a641751e8f1ab29524e3fc35d9cbf99b4351ef0867523e9f764bc687e064f35b"
+    },
+    "server/utils/seiue.ts": {
+      "role": "index",
+      "sha256": "5ef2077374bd6cc6d876cb05db6054a7a2410a7f0ba8ecdff8f532e16dfc9bf7",
+      "size": 5661,
+      "normalized_sha256": "1ee9c01d4b24ca731776d375e413a9b635cf9f59f3de341a931dcbd962e09c9c"
+    },
+    "server/utils/shared.ts": {
+      "role": "index",
+      "sha256": "b3fc0216cd00c95357746b92dc2456238a863d5b876c8ff462927abb89d0dd32",
+      "size": 144,
+      "normalized_sha256": "e98c428a14822fefefd7ccca7b61d0b5614700a7ef93183e7e153da832daa073"
+    },
+    "server/utils/time-window.ts": {
+      "role": "index",
+      "sha256": "5f0c3f40f3e4a21455774539c7305b4f14e32314e3b6ccdf099b7e1bd90f1b23",
+      "size": 1480,
+      "normalized_sha256": "5f0c3f40f3e4a21455774539c7305b4f14e32314e3b6ccdf099b7e1bd90f1b23"
+    },
+    "tailwind.config.ts": {
+      "role": "index",
+      "sha256": "6256fa87f0524818db20c45c634c4b0a3e9f255f81cb912474c0fbabdb30c60e",
+      "size": 3408,
+      "normalized_sha256": "0babf13e991bdaa38212d9ad797c30dd226f1d10d6deb1304bbbaf5b8a452036"
+    },
+    "taze.config.ts": {
+      "role": "index",
+      "sha256": "f3f331e06dc699b8631c33fc2d75e299745600fd43fe9e5aa2823fe7e0778889",
+      "size": 298,
+      "normalized_sha256": "122d1194131a2bcb8560ba3ef131930a4e70d2dab78470d8cb3b06fa966549b8"
+    },
+    "tsconfig.json": {
+      "role": "index",
+      "sha256": "55fb992b3d3bcd249ae8d4bdf11c60a324ee1660da6af2fd626745e9b738c9b9",
+      "size": 98,
+      "normalized_sha256": "57328644b13e85d269305dc773428d4b95d1979a853310c565a913d60905deff"
+    },
+    "types/api.ts": {
+      "role": "index",
+      "sha256": "a425a7ac8c6489d5a6ef01d33a51f36ca4c6e203508dc1f966759bc14196c277",
+      "size": 1414,
+      "normalized_sha256": "a425a7ac8c6489d5a6ef01d33a51f36ca4c6e203508dc1f966759bc14196c277"
+    },
+    "types/index.ts": {
+      "role": "index",
+      "sha256": "33cf7f7e8a0ccce08470a1d881970d0ac2734b26a783072ab937258e29fd6ad4",
+      "size": 2521,
+      "normalized_sha256": "33cf7f7e8a0ccce08470a1d881970d0ac2734b26a783072ab937258e29fd6ad4"
+    }
+  },
+  "managed_scope": {
+    "version": "managed-scope-baseline/v1",
+    "policy_identity": "e0f548d87fe5462c412a1c54409871a60ddf2ae5c30609258ff8739fdfcc8e76",
+    "observe_change_policy": "review_required",
+    "budget_policy_identity": "15e9b37a6c57e9bf03c9df3d0d049eb5b9a7f5540f9d34960408114e2538a32d",
+    "budget_policy": {
+      "version": "cognition-budget-policy/v1",
+      "mode": "enforce",
+      "whole_index": {
+        "target_tokens": 200000,
+        "warning_tokens": 300000,
+        "max_tokens": 400000
+      },
+      "r": [
+        {
+          "min_c": 1,
+          "max_c": 4,
+          "target_tokens": 25,
+          "max_tokens": 50
+        },
+        {
+          "min_c": 5,
+          "max_c": 7,
+          "target_tokens": 45,
+          "max_tokens": 90
+        },
+        {
+          "min_c": 8,
+          "max_c": 8,
+          "target_tokens": 70,
+          "max_tokens": 140
+        },
+        {
+          "min_c": 9,
+          "max_c": 9,
+          "target_tokens": 90,
+          "max_tokens": 180
+        }
+      ],
+      "s": [
+        {
+          "min_c": 1,
+          "max_c": 4,
+          "target_tokens": 20,
+          "max_tokens": 40
+        },
+        {
+          "min_c": 5,
+          "max_c": 7,
+          "target_tokens": 40,
+          "max_tokens": 80
+        },
+        {
+          "min_c": 8,
+          "max_c": 8,
+          "target_tokens": 70,
+          "max_tokens": 140
+        },
+        {
+          "min_c": 9,
+          "max_c": 9,
+          "target_tokens": 100,
+          "max_tokens": 200
+        }
+      ]
+    },
+    "apply_authorization_mode": "auto"
+  }
+}

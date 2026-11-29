@@ -1,11 +1,18 @@
+import type { TPermission } from '~~/types';
 import { TRPCError } from '@trpc/server';
 import { desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { permissionNames } from '~~/constants';
 import { db } from '~~/server/db';
 import { users } from '~~/server/db/schema';
 import { env } from '~~/server/env';
 import { parseDuration } from '~~/server/utils/auth';
 import { adminProcedure, protectedProcedure, publicProcedure, requirePermission, router } from '../trpc';
+
+/** 过滤掉已下线（如原排歌权限）的历史权限值 */
+function sanitizePermissions(permissions: TPermission[]): TPermission[] {
+  return permissions.filter(permission => permissionNames.some(item => item.value === permission));
+}
 
 export const userRouter = router({
   login: publicProcedure
@@ -54,6 +61,7 @@ export const userRouter = router({
       const expiresAt = new Date(Date.now() + parseDuration(env.TOKEN_EXPIRATION_TIME));
       return {
         ...user,
+        permissions: sanitizePermissions(user.permissions),
         accessToken,
         expiresAt: expiresAt.toString(),
       };
@@ -117,6 +125,7 @@ export const userRouter = router({
 
       return {
         ...user,
+        permissions: sanitizePermissions(user.permissions),
         accessToken,
         expiresAt: expiresAt.toString(),
       };
@@ -128,32 +137,46 @@ export const userRouter = router({
   list: adminProcedure
     .use(requirePermission(['manageUser']))
     .query(async () => {
-      return await db.query.users.findMany({
+      const list = await db.query.users.findMany({
         orderBy: desc(users.createdAt),
         with: {
-          songs: {
+          posts: {
             columns: {
               id: true,
-              name: true,
-              creator: true,
-              message: true,
+              title: true,
+              category: true,
               state: true,
+              createdAt: true,
+            },
+          },
+          comments: {
+            columns: {
+              id: true,
+              postId: true,
+              content: true,
+              state: true,
+              createdAt: true,
             },
           },
         },
       });
+
+      return list.map(user => ({
+        ...user,
+        permissions: sanitizePermissions(user.permissions),
+      }));
     }),
 
   editPermission: adminProcedure
     .input(z.object({
       id: z.string(),
-      permissions: z.enum(['login', 'admin', 'review', 'arrange', 'manageUser', 'time', 'blockWords']).array(),
+      permissions: z.enum(['login', 'admin', 'review', 'manageUser', 'time', 'blockWords']).array(),
     }))
     .use(requirePermission(['manageUser']))
     .mutation(async ({ input }) => {
       await db
         .update(users)
-        .set({ permissions: input.permissions })
+        .set({ permissions: sanitizePermissions(input.permissions) })
         .where(eq(users.id, input.id));
     }),
 });

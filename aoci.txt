@@ -1,0 +1,7 @@
+#AOCI-ROOT-MANIFEST: 1
+#Format-Version: cognition-volumes/v1
+#Locale: zh-CN
+#Project: the1068fm 校园点歌系统：面向中学广播站的歌曲投稿、审核、排歌与歌单导出平台（Nuxt + tRPC + Drizzle）
+#Global-Invariants: 依赖安装与脚本统一使用 bun；对用户可见的界面文案统一为中文。
+#Volume: id=meta kind=meta path=aoci.meta.txt format=meta-v1 depends=- state=enabled
+#Volume: id=code kind=code path=aoci.code.txt format=object-fras-v2 depends=meta state=enabled

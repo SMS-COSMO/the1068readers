@@ -4,7 +4,7 @@
       <SidebarHeader class="h-16 border-b">
         <SidebarMenu>
           <SidebarMenuItem>
-            <LogosThe1068fm class="size-full cursor-pointer px-8" @click="navigateTo('/')" />
+            <LogosThe1068readers class="size-full cursor-pointer px-8" @click="navigateTo('/')" />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -16,31 +16,23 @@
               <NuxtLink to="/admin">
                 <SidebarMenuButton>
                   <Icon name="lucide:chart-no-axes-column" />
-                  <span>数据统计</span>
+                  <span>数据看板</span>
                 </SidebarMenuButton>
               </NuxtLink>
             </SidebarMenuItem>
-            <NuxtLink v-if="userStore.permissions.includes('review')" to="/admin/review">
+            <NuxtLink v-if="userStore.permissions.includes('review')" to="/admin/review-post">
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <Icon name="lucide:music-4" />
-                  <span>歌曲审核</span>
+                  <Icon name="lucide:book-open" />
+                  <span>书评审核</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </NuxtLink>
-            <NuxtLink v-if="userStore.permissions.includes('review')" to="/admin/songs">
+            <NuxtLink v-if="userStore.permissions.includes('review')" to="/admin/review-comment">
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <Icon name="lucide:list-music" />
-                  <span>全部歌曲</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </NuxtLink>
-            <NuxtLink v-if="userStore.permissions.includes('arrange')" to="/admin/arrange">
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Icon name="lucide:arrow-down-wide-narrow" />
-                  <span>排歌列表</span>
+                  <Icon name="lucide:message-square" />
+                  <span>评论审核</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </NuxtLink>

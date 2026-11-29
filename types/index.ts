@@ -4,16 +4,38 @@ import type { AppRouter } from '~~/server/trpc/routers';
 export type RouterOutput = inferRouterOutputs<AppRouter>;
 export type RouterInput = inferRouterInputs<AppRouter>;
 
-export type TPermission =
-  'login' | // login to home page
-  'admin' | // visit the admin page
-  'review' | // review songs
-  'arrange' | // arrange songs
-  'time' | // set opening time
-  'blockWords' | // manage block words
-  'manageUser'; // manage users (listing, banning, ...)
+// login: 登录站点；admin: 进入后台；review: 审核书评与评论；
+// time: 设置开放时间；blockWords: 管理屏蔽词；manageUser: 管理用户
+export type TPermission = 'login' | 'admin' | 'review' | 'time' | 'blockWords' | 'manageUser';
 
-export type TSongState = 'pending' | 'approved' | 'rejected' | 'used' | 'dropped' | 'ghost';
+export type TPostState = 'pending' | 'approved' | 'rejected';
+
+/** 首页数据看板中的一条书评投稿 */
+export interface TSubmissionPost {
+  type: 'post';
+  id: number;
+  title: string;
+  state: TPostState;
+  reason?: string | null;
+  time: number;
+  commentCount: number;
+  likeCount: number;
+}
+
+/** 首页数据看板中的一条评论投稿 */
+export interface TSubmissionComment {
+  type: 'comment';
+  id: number;
+  postId: number;
+  postTitle: string;
+  content: string;
+  state: TPostState;
+  reason?: string | null;
+  time: number;
+  likeCount: number;
+}
+
+export type TSubmission = TSubmissionPost | TSubmissionComment;
 
 // Seiue
 export interface TCredentials { schoolId: string; password: string };

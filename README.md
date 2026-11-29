@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-A simple yet powerful song request system
+A simple yet powerful book review system
 </p>
 
 <p align="center">

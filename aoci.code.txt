@@ -1,0 +1,466 @@
+#AOCI-CODE-VOLUME: 1
+
+===/<repository>/===
+.dockerignore[OV3T]: F:声明 Docker 构建上下文忽略清单，排除依赖、日志、本地环境变量与 drizzle 目录 | R:- | A:- | S:必须保留 !.env.example 的例外规则，否则示例环境变量无法进入构建上下文
+.gitattributes[OV7T]: F:统一仓库文本换行策略，强制所有文本文件以 LF 存储与检出 | R:- | A:- | S:AOCI 基线按原始字节校验，CRLF 差异会把整个工作树标记为 stale，不能删除该规则
+.gitignore[OV4T]: F:排除 Nuxt 构建产物、依赖、日志、本地环境文件与编辑器目录 | R:code:.dockerignore | A:- | S:.env.* 被整体忽略但 !.env.example 例外，新增环境变量示例必须写进该文件
+AGENTS.md[SG6S]: F:声明本仓库的 AOCI 认知使用与维护规则，约束模型建立、读取与增量维护索引的方式 | R:- | A:- | S:aoci:begin 与 aoci:end 之间的内容由工具维护，手工改写会破坏认知合同的绑定
+Dockerfile[OV7T]: F:构建并运行 Nuxt 服务镜像，用 Bun 安装依赖与打包，最终以 Node 启动构建产物 | R:- | A:暴露 3000 端口，入口 /app/server/index.mjs | S:构建阶段用 --frozen-lockfile 安装，改动依赖必须同步更新 bun.lock，否则镜像构建失败
+LICENSE[SZ5L]: F:声明项目以 GNU GPL v3 授权，规定复制、修改与分发条款 | R:code:README.md | A:- | S:强 copyleft 许可，分发衍生作品必须同样以 GPLv3 开源并提供对应源码
+README.md[SG4T]: F:项目门面说明，介绍书评系统定位、技术栈徽章、贡献者与许可证 | R:code:LICENSE | A:- | S:线上地址、仓库名与徽章链接属于对外身份，重命名仓库或迁移站点时需同步更新
+bun.lock[RV7L]: F:bun 生成的依赖锁文件：固定工作区直接与间接依赖的版本、来源、校验和与嵌套覆盖 | R:code:package.json, code:Dockerfile | A:workspaces 依赖清单、packages 解析表、嵌套版本覆盖 | S:只能由 bun install 重写，手改会让 Dockerfile 的 --frozen-lockfile 安装失败；workspaces 里记录的包名仍是 nuxt-app，与 package.json 的 the1068fm 不一致
+components.json[FV4T]: F:shadcn-vue 生成配置：声明 new-york 风格、zinc 基色、Tailwind 入口与组件、工具别名 | R:code:app/lib/utils.ts, code:nuxt.config.ts | A:style、tailwind.css、aliases.components、aliases.utils、iconLibrary | S:aliases.utils 指向 @/lib/utils，CLI 生成的组件会从这里取 cn；改别名后重生成组件会引用到不存在的路径
+drizzle.config.ts[PD5T]: F:drizzle-kit 配置：指定 PostgreSQL 方言、schema 路径与迁移输出目录，连接串取自 server/env | R:code:server/db/schema.ts, code:server/env.ts | A:out、schema、dialect、dbCredentials | S:DATABASE_URL 由 server/env 的 zod schema 强制校验，缺失或非法 URL 会直接 process.exit(1)，db:push 与 db:studio 都跑不起来
+eslint.config.js[XQ4T]: F:ESLint 扁平配置：基于 antfu 预设叠加 Tailwind 规则，并统一缩进、引号与分号风格 | R:code:package.json | A:antfu 预设、ignores、vue/block-order、tailwind 规则集 | S:ignores 排除 app/components/ui 与 public，shadcn 生成目录不参与 lint；vue/block-order 强制 template、script、style 顺序且违反即报错
+fly.toml[OV5T]: F:Fly.io 部署配置：声明应用名、香港主区、构建与环境变量、HTTP 服务端口与单机规格 | R:code:Dockerfile, code:.github/workflows/fly.yml | A:app、primary_region、http_service、vm、swap_size_mb | S:internal_port 与 env 的 PORT 都必须保持 3000，否则健康检查失败；force_https 强制跳转；min_machines_running 为 1 表示常驻一台不冷启动
+nuxt.config.ts[FV8T]: F:Nuxt 主配置：注册模块与自动导入、shadcn 组件目录、图标打包、颜色模式与 Nitro 构建选项 | R:code:package.json, code:components.json, code:constants/index.ts, code:tailwind.config.ts | A:modules、future.compatibilityVersion、imports.dirs、imports.presets、shadcn.componentDir、nitro | S:imports.dirs 只自动导入 types 与 constants，其他目录要显式 import；toast 与 useQuery、useMutation 由 presets 注入，缺失会报未定义；compatibilityVersion 4 决定源码放在 app/ 目录
+package.json[FV8T]: F:项目清单：声明包名与版本、Nuxt 构建与数据库脚本，以及运行与开发依赖 | R:code:bun.lock, code:nuxt.config.ts, code:drizzle.config.ts | A:scripts、dependencies、devDependencies | S:postinstall 跑 nuxt prepare，安装后必须成功否则类型与自动导入失效；db:seed 与 db:reset 用 bun 执行 scripts 下的 tsx 脚本；依赖版本变化必须重写 bun.lock
+tailwind.config.ts[FC6S]: F:定义 Tailwind 主题、暗色模式与插件 | R:- | A:- | S:content 为空数组，扫描范围由 Nuxt 的 Tailwind 模块注入；颜色全部走 CSS 变量，暗色模式用 class 且 safelist 保留 dark；动画依赖 tailwindcss-animate 与自定义 keyframes
+taze.config.ts[FV3T]: F:配置 taze 依赖升级行为 | R:- | A:- | S:mode major 且 write、install 全开，执行即改写 package.json
+tsconfig.json[FC3T]: F:继承 Nuxt 生成的 TS 配置 | R:code:server/tsconfig.json | A:- | S:依赖 nuxt prepare 生成的 .nuxt/tsconfig.json，缺失则别名失效
+
+===/<repository>/.github/workflows/===
+ci.yml[TQ5T]: F:在 push 与 pull_request 时用 Bun 安装依赖并并行执行 lint 与 typecheck | R:- | A:- | S:lint 以 --no-fix 运行所以 CI 不会自动修复风格问题；两条作业都用最新 Bun 安装且不冻结 lockfile
+fly.yml[OV4T]: F:push 时通过 flyctl 以远程构建方式把应用部署到 Fly.io | R:code:Dockerfile | A:- | S:依赖仓库密钥 FLY_API_TOKEN；--remote-only 表示镜像在 Fly 侧构建，本地不需要 Docker
+release.yml[OV4T]: F:推送 v* 标签时用 changelogithub 生成并发布 GitHub Release | R:- | A:- | S:需要 contents:write 权限与 fetch-depth:0 全量历史，否则变更日志不完整
+
+===/<repository>/.vscode/===
+settings.json[XQ3T]: F:统一编辑器与 ESLint 行为，关闭 Prettier 并在保存时自动修复 Lint 问题 | R:- | A:- | S:风格类规则只静默提示但仍会自动修复；格式化交给 ESLint，勿再启用 Prettier
+
+===/<repository>/app/===
+app.vue[EU6T]: F:Nuxt 根组件，挂载全局加载条、Toast、布局与页面并统一定义 the1068readers 书评站点 SEO 元信息 | R:- | A:NuxtLayout 与 NuxtPage 的全局挂载点 | S:列表过渡类名 list-move 等定义在此全局样式，删除会丢失所有列表的进出场动画；站点品牌名与 SEO 标题在此维护，改名需同步登录页与 AboutUs
+
+===/<repository>/app/assets/css/===
+tailwind.css[FU6S]: F:Tailwind 入口与 shadcn 风格设计令牌，为明暗两套主题提供 CSS 变量 | R:- | A:--background、--foreground、--primary、--border 等主题变量 | S:暗色主题靠 .dark 类覆盖同一组变量，组件硬编码颜色会绕过主题切换
+
+===/<repository>/app/components/===
+DarkModeToggle.vue[CU3T]: F:主题切换按钮，按当前颜色模式在明暗之间切换并显示对应图标 | R:- | A:- | S:只设置 colorMode.preference，主题持久化由 color-mode 模块负责
+
+===/<repository>/app/components/admin/time/===
+DayPicker.vue[DU3T]: F:开放时间表单里的日期步进控件，按加减按钮前后移动一天并显示星期 | R:- | A:接收 value 与 handleChange 两个 prop | S:原地 setDate 修改传入的 Date，父组件须传响应式对象才会刷新
+TimeCard.vue[DU5T]: F:管理端开放时间卡片，展示起止时间并按是否每周重复显示星期或日期 | R:- | A:- | S:开关提交的是取反后的 isActive，成功后必须同时失效 time.list 与 time.currently 两个缓存
+TimeCreateForm.vue[DU6S]: F:创建开放时间表单，用 zod 校验名称并提交 time.create | R:code:app/components/admin/time/DayPicker.vue | A:- | S:repeats 开关只切换 v-show 的两套时间控件，隐藏控件仍参与校验，两种模式下 startAt/endAt 的语义不同
+TimeEditForm.vue[DU6S]: F:编辑开放时间表单，可改名、切换启用与每周重复、修改起止时间或删除记录 | R:code:app/components/admin/time/TimeCreateForm.vue | A:- | S:删除不弹二次确认直接提交 time.remove；编辑用展开的 time 作初值并在提交时补上 id
+
+===/<repository>/app/components/admin/user/===
+TablePermission.vue[DI6S]: F:用户权限编辑弹窗，以开关列表增删权限并整体提交 user.editPermission | R:- | A:依赖 TPermission 类型与 constants 里的 permissionNames | S:勾选状态保存在本地副本数组，弹窗关闭即回滚为传入的 permissions，未点确认不生效
+
+===/<repository>/app/components/home/===
+AboutUs.vue[CU3T]: F:关于我们弹窗，介绍 the1068readers 书评系统与 COSMO 团队并提供微信、GitHub 等外链 | R:code:app/components/logos/the1068readers.vue, code:app/components/logos/cosmo.vue | A:- | S:包在 ClientOnly 中并以 fallback 渲染触发插槽，SSR 首屏不输出弹窗内容
+
+===/<repository>/app/components/logos/===
+combined.vue[CU4T]: F:组合品牌标识 SVG，the1068.readers 文字标识加叉号加读书月，明暗两套白/黑字，readers 段用渐变 | R:code:app/components/logos/the1068readers.vue | A:isDark | S:读书月 用 Noto Sans SC Bold（wght 700）转曲，字高 48、基线 63.87；叉号沿用旧组合标识路径并整体右移 166.84；viewBox 宽 712，换字需重算宽度
+cosmo.vue[CU2T]: F:COSMO 团队标识的静态 SVG 图形 | R:- | A:- | S:-
+the1068readers.vue[CU4T]: F:项目文字标识 SVG，暗色白字与亮色黑字两套，serif the1068 加渐变 sans readers，按 colorMode 切换 | R:code:app/components/logos/combined.vue | A:isDark、colorMode.preference | S:the1068 与句点沿用原标识路径不可改；readers 按 Montserrat ExtraBold 轮廓生成，x-height 37、基线 68、viewBox 宽 491，换字需重算宽度；combined.vue 复用同一 wordmark 并追加叉号与读书月
+
+===/<repository>/app/components/time/===
+Availability.vue[CB6T]: F:投稿状态指示器：isCard 为真时渲染渐变卡片、否则渲染圆点加文字行，用 time.currently 查询结果是否存在映射为开放或关闭 | R:- | A:props isCard、time.currently 查询、状态文案与配色映射表 | S:props 里声明的 showButton 从未被使用，形态只由 isCard 决定；state 运行时只有 can 与 cannot 两值，配色表中的 unknown 分支不可达
+AvailabilityDialog.vue[CB5T]: F:开放投稿时间段弹窗：在 ClientOnly 内用 Dialog 列出 time.listSafe 的全部时间段，按 repeats 分别格式化为每ddd HH:mm 或 YYYY/MM/DD HH:mm | R:- | A:依赖 time.listSafe 查询、getTimeDescription 格式化、ClientOnly 默认插槽兜底 | S:整个 Dialog 包在 ClientOnly 内，SSR 阶段只渲染默认插槽占位；格式固定 zh-CN locale，非重复时间段显示完整年月日
+
+===/<repository>/app/components/ui/avatar/===
+Avatar.vue[CG4T]: F:包装 reka-ui AvatarRoot，用 avatarVariant 合成尺寸与形状样式并合并外部 class，插槽放置 AvatarImage 与 AvatarFallback | R:code:app/components/ui/avatar/index.ts | A:props size 默认 sm、shape 默认 circle、class 透传 | S:自身不含图片与兜底逻辑，尺寸与形状类全部来自 index.ts 的 avatarVariant，改样式应改那里
+AvatarFallback.vue[CG3T]: F:原样透传 reka-ui AvatarFallback 的全部 props 与默认插槽，用作头像图片缺失或加载失败时的兜底内容容器 | R:code:app/components/ui/avatar/index.ts | A:AvatarFallbackProps 全量透传、默认插槽 | S:无自有样式与额外属性
+AvatarImage.vue[CG3T]: F:原样透传 reka-ui AvatarImage 的全部 props，并固定 h-full w-full object-cover 让图片裁切填满父容器 | R:code:app/components/ui/avatar/index.ts | A:AvatarImageProps 全量透传 | S:外部传入的 class 会与固定类合并而非替换
+index.ts[CG4T]: F:头像模块出口：导出 Avatar、AvatarFallback、AvatarImage，并用 cva 定义尺寸 sm/base/lg 与形状 circle/square 的 avatarVariant | R:code:app/components/ui/avatar/Avatar.vue,code:app/components/ui/avatar/AvatarFallback.vue,code:app/components/ui/avatar/AvatarImage.vue | A:avatarVariant、AvatarVariants、Avatar、AvatarImage、AvatarFallback | S:基础类已含 overflow-hidden 与 bg-secondary，尺寸分别对应 h-10、h-16、h-32，新增尺寸要同时改 size 变体与推导类型
+
+===/<repository>/app/components/ui/badge/===
+Badge.vue[CG4T]: F:徽标组件：用 div 承载 badgeVariants 的 variant 样式并合并外部 class，内容由默认插槽提供 | R:code:app/components/ui/badge/index.ts | A:props variant、class、默认插槽 | S:根元素是 div 而非 span，放进段落等行内上下文需自行保证块级语义
+index.ts[CG4T]: F:徽标模块出口：导出 Badge 与 badgeVariants，集中定义 default、secondary、destructive、outline 四种语义变体的类名 | R:code:app/components/ui/badge/Badge.vue | A:badgeVariants、BadgeVariants、defaultVariants 取 default、Badge | S:新增变体只需在 variants.variant 增加键，缺省值由 defaultVariants 决定，Badge 的 variant 类型随之推导
+
+===/<repository>/app/components/ui/breadcrumb/===
+Breadcrumb.vue[CG3T]: F:面包屑根：渲染 aria-label 为 breadcrumb 的 nav 容器并透传 class 与默认插槽 | R:code:app/components/ui/breadcrumb/index.ts | A:nav 导航语义、class 透传、默认插槽 | S:仅提供容器语义，不含分隔与布局，子项需自行组合
+BreadcrumbEllipsis.vue[CG3T]: F:折叠省略号占位：渲染 role=presentation 的固定尺寸 span，默认显示 MoreHorizontal 图标并用 sr-only 文本说明 More | R:code:app/components/ui/breadcrumb/index.ts | A:可选插槽替换图标、class 合并、sr-only 文本 | S:纯视觉占位，无折叠交互
+BreadcrumbItem.vue[CG3T]: F:面包屑条目容器：渲染 li 并附加 inline-flex 对齐与间距类，内容由默认插槽提供 | R:code:app/components/ui/breadcrumb/index.ts | A:class 合并、默认插槽 | S:须置于 BreadcrumbList 的 ol 内
+BreadcrumbLink.vue[CG3T]: F:面包屑链接：用 reka-ui Primitive 以 a 标签渲染并透传 as 与 asChild，默认带 hover 文字色过渡 | R:code:app/components/ui/breadcrumb/index.ts | A:as 默认 a、asChild、class、默认插槽 | S:用 NuxtLink 跳转应按 asChild 方式传入
+BreadcrumbList.vue[CG3T]: F:面包屑列表：以 ol 渲染可换行的横向列表并合并间距与文字样式类，插槽放各个条目 | R:code:app/components/ui/breadcrumb/index.ts | A:class 合并、默认插槽 | S:条目多时靠 flex-wrap 换行，sm 断点调整间距
+BreadcrumbPage.vue[CG3T]: F:当前页面项：用带 aria-current=page 的 span 表示末级不可点击项，并以加粗前景色区别于链接项 | R:code:app/components/ui/breadcrumb/index.ts | A:aria-current=page、aria-disabled、class 合并 | S:仍带 role=link 但无跳转行为
+BreadcrumbSeparator.vue[CG3T]: F:分隔符：渲染 role=presentation 的 li，默认插入 ChevronRight 图标并支持插槽替换 | R:code:app/components/ui/breadcrumb/index.ts | A:默认插槽替换图标、class 合并、图标尺寸选择器 | S:需与条目一样位于 ol 内，图标尺寸只对直接子 svg 生效
+index.ts[CG4T]: F:面包屑模块出口：一次性导出 Breadcrumb 与 Ellipsis、Item、Link、List、Page、Separator 共七个组件 | R:code:app/components/ui/breadcrumb/Breadcrumb.vue,code:app/components/ui/breadcrumb/BreadcrumbList.vue | A:Breadcrumb、BreadcrumbList、BreadcrumbItem、BreadcrumbLink、BreadcrumbPage、BreadcrumbSeparator | S:子组件必须按 List 包 Item、Item 内放 Link 或 Page 的层级组合，否则 ol 与 li 语义及间距失效
+
+===/<repository>/app/components/ui/button/===
+Button.vue[CG7T]: F:按钮组件：以 reka-ui Primitive 渲染，合并 buttonVariants 的 variant 与 size 类以及外部 class，默认渲染为 button 标签 | R:code:app/components/ui/button/index.ts | A:as 默认 button、asChild、variant、size、class、默认插槽 | S:图标尺寸与禁用外观由基础类统一控制，子元素不要自带尺寸；使用 asChild 时属性必须落在唯一子元素上
+index.ts[CG7T]: F:按钮模块出口：导出 Button 与 buttonVariants，定义 default、destructive、outline、secondary、ghost、link 六种变体与五种尺寸的类组合 | R:code:app/components/ui/button/Button.vue,code:app/components/ui/calendar/CalendarCellTrigger.vue | A:buttonVariants、ButtonVariants、defaultVariants、Button | S:日历单元格触发器直接复用这里的 ghost 变体，改动尺寸或间距会连带改变日历外观
+
+===/<repository>/app/components/ui/calendar/===
+Calendar.vue[CG6T]: F:日历组合根：包装 reka-ui CalendarRoot，用其 grid 与 weekDays 插槽数据渲染表头与行，并透传全部 props 与 emits | R:code:app/components/ui/calendar/CalendarCell.vue,code:app/components/ui/calendar/CalendarCellTrigger.vue,code:app/components/ui/calendar/CalendarGrid.vue | A:CalendarRoot props 与 emits 透传、grid、weekDays、class 合并 | S:月份数量、locale 与翻页行为全部由 CalendarRoot 属性决定，本文件只负责布局；每个月份各渲染一个 CalendarGrid，sm 断点以上改为横向排列
+CalendarCell.vue[CG4T]: F:日历单元格：包装 reka-ui CalendarCell，为含选中标记的单元格加圆角与 accent 背景，并透传 props | R:code:app/components/ui/calendar/CalendarCellTrigger.vue | A:props 透传、class 合并、选中态背景 | S:选中背景由 has 选择器跟随子触发器的 data-selected 驱动，单元格自身不持状态
+CalendarCellTrigger.vue[CG5T]: F:日期按钮：复用 buttonVariants 的 ghost 样式并叠加 data 属性选择器，呈现今天、选中、禁用、不可用与非本月五类状态 | R:code:app/components/ui/button/index.ts | A:ghost 变体基础样式、data-selected 与 data-today 等状态选择器、class 合并 | S:视觉状态完全依赖 reka-ui 写入的 data 属性，替换为普通按钮会丢失选中与今天高亮；h-8 与 w-8 会覆盖 ghost 变体的尺寸
+CalendarGrid.vue[CG3T]: F:日历网格：包装 reka-ui CalendarGrid 并附加 w-full 与 border-collapse 类，透传 props 与插槽 | R:code:app/components/ui/calendar/CalendarGridRow.vue | A:props 透传、class 合并 | S:仅表格容器，行列由 Head 与 Body 组装
+CalendarGridBody.vue[CG3T]: F:日历网格主体：原样透传 reka-ui CalendarGridBody 的 props 与默认插槽 | R:code:app/components/ui/calendar/CalendarGridRow.vue | A:CalendarGridBodyProps 全量透传 | S:无自有样式与属性
+CalendarGridHead.vue[CG3T]: F:日历网格表头：透传 reka-ui CalendarGridHead 的 props 并承接星期标签行 | R:code:app/components/ui/calendar/CalendarGridRow.vue | A:CalendarGridHeadProps 全量透传、class 合并 | S:星期名称来自 Calendar 的 weekDays 数据，本组件不生成标签
+CalendarGridRow.vue[CG3T]: F:日历网格行：以 flex 布局包装 reka-ui CalendarGridRow 并透传 props 与 class | R:code:app/components/ui/calendar/CalendarGrid.vue | A:props 透传、class 合并 | S:列宽由单元格决定，flex 不带等分约束
+CalendarHeadCell.vue[CU3T]: F:包装 reka-ui CalendarHeadCell 的日历星期表头单元格，内建 w-8 圆角小字弱化样式并透传其余属性与插槽 | R:code:app/components/ui/calendar/index.ts | A:class、默认插槽、CalendarHeadCellProps | S:class 从转发属性中剥离后单独拼接，避免与内建样式重复传入
+CalendarHeader.vue[CU3T]: F:日历头部容器，用 flex 把月份标题与前后翻页按钮分列两端，并透传 reka-ui CalendarHeader 属性 | R:code:app/components/ui/calendar/index.ts | A:class、默认插槽、CalendarHeaderProps | S:采用 relative 定位且只有 pt-1 上内边距，子元素定位依赖该容器
+CalendarHeading.vue[CU3T]: F:日历当前月份标题，默认渲染 reka-ui 的 headingValue，并通过具名作用域插槽允许完全自定义文案 | R:code:app/components/ui/calendar/index.ts | A:class、headingValue 作用域插槽、CalendarHeadingProps | S:插槽参数类型固定为 headingValue 字符串，自定义标题必须经 v-slot 取到
+CalendarNextButton.vue[CU3T]: F:日历向前翻页按钮，套用 button 的 outline 变体并默认渲染 ChevronRight 图标，可用插槽整体替换图标 | R:code:app/components/ui/calendar/index.ts | A:class、默认插槽、CalendarNextProps | S:插槽会整体替换图标节点，替换后不再带默认的 h-4 w-4 尺寸
+CalendarPrevButton.vue[CU3T]: F:日历向后翻页按钮，套用 button 的 outline 变体并默认渲染 ChevronLeft 图标，可用插槽整体替换图标 | R:code:app/components/ui/calendar/index.ts | A:class、默认插槽、CalendarPrevProps | S:样式字符串与 NextButton 逐字重复，改按钮外观需同时改两个文件
+index.ts[CU2T]: F:日历目录的桶文件，集中再导出 Calendar 系列 12 个组件，供统一从组件库路径导入 | R:- | A:Calendar、CalendarCell、CalendarCellTrigger、CalendarGrid、CalendarGridBody、CalendarHeader | S:只做再导出不含实现，改动导出名会直接打断使用方的具名导入
+
+===/<repository>/app/components/ui/card/===
+Card.vue[CU3T]: F:卡片外壳，渲染带圆角、细边框、卡片色背景与阴影的 div，并承载各分区子组件 | R:- | A:class、默认插槽 | S:边框、背景与阴影只在此设置，分区组件不再重复这些外观
+CardContent.vue[CU2T]: F:卡片正文区，提供水平内边距且顶部内边距为零的内容容器 | R:- | A:class、默认插槽 | S:顶部 pt-0 依赖上方 Header 的内边距，单独使用会贴边
+CardDescription.vue[CU2T]: F:卡片描述文字，以小号弱化前景色渲染 p 段落 | R:- | A:class、默认插槽 | S:用 p 元素而非 div，受外层段落样式与语义影响
+CardFooter.vue[CU2T]: F:卡片页脚，横向居中对齐操作元素并保持与正文相同的水平内边距 | R:- | A:class、默认插槽 | S:同样用 pt-0，缺少上方内容时会丢失顶部留白
+CardHeader.vue[CU2T]: F:卡片头部，纵向堆叠标题与描述并统一设置卡片内边距与行间距 | R:- | A:class、默认插槽 | S:内边距由本组件提供，正文与页脚因此用 pt-0 避免双倍留白
+CardTitle.vue[CU2T]: F:卡片标题，渲染 h3 并应用加粗、紧凑行高与字距 | R:- | A:class、默认插槽 | S:语义标签固定为 h3，页面标题层级因此整体下移一级
+index.ts[CU2T]: F:卡片目录桶文件，再导出外壳与 Header、Title、Description、Content、Footer 五个分区组件 | R:- | A:Card、CardContent、CardDescription、CardFooter、CardHeader、CardTitle | S:无默认导出，只支持具名导入，故必须从桶文件按名取用
+
+===/<repository>/app/components/ui/chart-bar/===
+BarChart.vue[CU4S]: F:基于 unovis 的柱状图组件，把 categories 各列数据按 grouped 或 stacked 形态绘制，并用图例选中状态控制其余柱形的透明度 | R:code:app/components/ui/chart/index.ts,code:app/components/ui/chart-bar/index.ts | A:type、roundedCorners、customTooltip、filterOpacity、legendItemClick、默认插槽 | S:X 轴刻度与 tooltip 标题都取自 index 键且该键会从 tooltip 明细中剔除；图例筛选只降低非选中柱的透明度不隐藏数据；容器高度固定 400px 且挂载前为 auto
+index.ts[FU4T]: F:柱状图入口，导出 BarChart 并声明图表 props 契约，含数据、类别、索引、颜色、格式化函数与各显示开关 | R:code:app/components/ui/chart-bar/BarChart.vue,code:app/components/ui/chart/interface.ts | A:BarChart、BaseChartProps、data、categories、index、showTooltip | S:本文件的 BaseChartProps 与 chart/interface.ts 的同名接口重复，BarChart 用的是这份，只改 interface.ts 不会影响柱状图
+
+===/<repository>/app/components/ui/chart/===
+ChartCrosshair.vue[CU4T]: F:十字准线悬停提示层，用 WeakMap 缓存每个数据点已渲染的 tooltip HTML，并组合 VisCrosshair 与 VisTooltip 显示 | R:code:app/components/ui/chart/ChartTooltip.vue | A:colors、index、items、customTooltip | S:从自身桶文件 '.' 导入 ChartTooltip，形成 index 与组件的循环引用；标题取 d[index] 且该键不出现在明细中；缓存键是数据对象，值变更后不会刷新
+ChartLegend.vue[CU3T]: F:图表图例，包装 VisBulletLegend 并在挂载后为图例项注入 ghost 按钮样式；点击即单选过滤其余类别，再点已选项重置 | R:code:app/components/ui/chart-bar/BarChart.vue | A:items、legendItemClick 事件、update:items 事件 | S:点击语义是单选：选中一项即把其余项置为 inactive，不支持多选
+ChartSingleTooltip.vue[CU4T]: F:单系列图表的提示层，按 selector 绑定 unovis 触发器，并用 WeakMap 缓存渲染后的 tooltip HTML | R:code:app/components/ui/chart/ChartTooltip.vue | A:selector、index、items、valueFormatter、customTooltip | S:从自身桶文件 '.' 导入 ChartTooltip，形成 index 与组件的循环引用；未命中 index 分支时改读 d.data 并用元素的 fill 作为颜色；缓存键为数据对象，值变更不刷新
+ChartTooltip.vue[CU2T]: F:图表默认提示卡片，用 Card 及分区组件渲染标题与各序列的名称、颜色圆点与数值 | R:code:app/components/ui/card/index.ts | A:title、data | S:圆点用内联 svg path 绘制而非色块，颜色直接取 data 中的 color
+index.ts[CU4T]: F:图表目录桶文件，再导出十字准线、图例与提示组件，并提供按数量生成主辅色递减透明度的 defaultColors | R:code:app/components/ui/chart-bar/BarChart.vue | A:ChartCrosshair、ChartLegend、ChartSingleTooltip、ChartTooltip、defaultColors、BaseChartProps | S:defaultColors 把数量按主色（含余数）与辅色均分，透明度按序号从 1 递减；--vis-primary-color 跟随主题 --primary，而 --vis-secondary-color 在 tailwind.css 中是写死的色值，副色不随主题变化
+interface.ts[FU4T]: F:图表基础 props 类型，声明数据、类别、索引、颜色、间距、坐标轴格式化函数与各显示开关，并以注释标注默认值 | R:code:app/components/ui/chart-bar/index.ts | A:BaseChartProps、data、categories、index、colors、xFormatter | S:内容与 chart-bar/index.ts 的同名接口重复，BarChart 导入的是后者，改此处不会影响现有柱状图渲染
+
+===/<repository>/app/components/ui/checkbox/===
+Checkbox.vue[CU3T]: F:复选框，包装 reka-ui 的 CheckboxRoot 与 CheckboxIndicator，内建选中态主色填充与勾选图标，指示器可插槽替换 | R:- | A:class、默认插槽、CheckboxRootEmits | S:选中态样式由 data-[state=checked] 变体驱动，自定义样式需保留该选择器
+index.ts[CU1T]: F:复选框目录桶文件，仅导出 Checkbox 一个组件 | R:code:app/components/ui/checkbox/Checkbox.vue | A:Checkbox | S:只有具名导出，没有 default 导出
+
+===/<repository>/app/components/ui/collapsible/===
+Collapsible.vue[CU3T]: F:可折叠区域根组件，包装 reka-ui CollapsibleRoot，并把 open 状态经作用域插槽交给子内容 | R:- | A:CollapsibleRootProps、open 作用域插槽 | S:不自行管理展开状态，open 与 defaultOpen 原样透传给 reka-ui
+CollapsibleContent.vue[CU2T]: F:折叠内容容器，透传 reka-ui 属性并附加 overflow-hidden 与展开收起的高度动画类 | R:- | A:CollapsibleContentProps、默认插槽 | S:动画类依赖 tailwind.config.ts 的 collapsible 关键帧，缺失则无过渡
+CollapsibleTrigger.vue[CU2T]: F:折叠触发器，把点击与键盘交互属性原样透传给 reka-ui CollapsibleTrigger | R:- | A:CollapsibleTriggerProps、默认插槽 | S:组件不渲染任何按钮样式，外观完全由使用方传入的内容决定
+index.ts[CU3T]: F:折叠面板三件套的 barrel 出口 | R:- | A:导出 Collapsible、CollapsibleContent、CollapsibleTrigger | S:-
+
+===/<repository>/app/components/ui/command/===
+Command.vue[CU5T]: F:命令面板根组件，用 reka-ui Listbox 承载条目注册与关键词过滤状态 | R:code:app/components/ui/command/index.ts | A:props 透传 ListboxRoot；modelValue 默认空串 | S:搜索为空时把可见数重置为全部条目；新条目必须在挂载时写入 allItems 并挂到分组，否则过滤与空态判断失效
+CommandDialog.vue[CU3T]: F:把命令面板包进 Dialog 的弹层组合 | R:code:app/components/ui/dialog/DialogContent.vue, code:app/components/ui/command/Command.vue | A:props 与 emits 透传 DialogRoot | S:子部件间距与图标尺寸靠 cmdk-* 选择器补齐，改动内部结构需同步这些选择器
+CommandEmpty.vue[CU3T]: F:命令面板的无结果占位，仅在搜索词存在且可见条目为 0 时渲染 | R:code:app/components/ui/command/index.ts | A:透传 Primitive 的 class 与属性 | S:空搜索时不渲染，因此不能把它当作空数据占位
+CommandGroup.vue[CU3T]: F:带标题的命令条目分组，按过滤结果显示或隐藏 | R:code:app/components/ui/command/index.ts | A:props 含 heading 与 ListboxGroup 属性 | S:用 hidden 隐藏而非卸载，搜索时子项仍保持注册状态
+CommandInput.vue[CU4T]: F:命令面板搜索框，把输入直接绑定到全局过滤状态 | R:code:app/components/ui/command/index.ts | A:透传 ListboxFilter；attrs 落到输入元素 | S:直接 v-model 到 filterState.search，输入即触发全局过滤，无需额外事件
+CommandItem.vue[CU4T]: F:可选中命令条目，注册文本用于过滤并在选中后清空搜索 | R:code:app/components/ui/command/index.ts | A:props 与 emits 透传 ListboxItem | S:挂载时把 textContent 写入 allItems，文本即过滤依据；无文本时退回 value，因此条目必须给出其中之一
+CommandList.vue[CU3T]: F:命令列表滚动容器 | R:- | A:透传 ListboxContent 属性 | S:固定 max-h 300px 内部滚动，长列表不会撑高弹层
+CommandSeparator.vue[CU2T]: F:命令面板条目分隔线 | R:- | A:- | S:-
+CommandShortcut.vue[CU2T]: F:条目右侧快捷键提示文本 | R:- | A:- | S:-
+index.ts[CU4T]: F:命令面板 barrel，并定义 Command 与 CommandGroup 两组上下文 | R:- | A:导出 useCommand 与 provideCommandContext；导出 useCommandGroup 与 provideCommandGroupContext | S:两组上下文只能在 Command 与 CommandGroup 的 setup 内取用，脱离组件树调用得到 undefined
+
+===/<repository>/app/components/ui/dialog/===
+Dialog.vue[CU3T]: F:对话框根组件，转发 reka-ui DialogRoot 的受控状态 | R:- | A:props 与 emits 透传 DialogRoot | S:显隐完全由外部 v-model:open 驱动，组件自身不保留打开状态
+DialogClose.vue[CU2T]: F:关闭对话框的触发包装 | R:- | A:透传 DialogCloseProps | S:-
+DialogContent.vue[CU4T]: F:对话框内容层，含全屏遮罩与右上角关闭按钮 | R:- | A:透传 DialogContentProps 并接收 class 覆盖 | S:已内置遮罩与关闭按钮，业务弹窗不要再包一层 Overlay，否则出现双遮罩
+DialogDescription.vue[CU2T]: F:对话框描述文本 | R:- | A:透传 DialogDescriptionProps | S:-
+DialogFooter.vue[CU2T]: F:对话框底部操作区 | R:- | A:接收 class | S:-
+DialogHeader.vue[CU2T]: F:对话框标题区容器 | R:- | A:接收 class | S:-
+DialogScrollContent.vue[CU3T]: F:可滚动的对话框内容层，用于长内容弹窗 | R:code:app/components/ui/dialog/DialogContent.vue | A:透传 DialogContentProps 并接收 class | S:点击落在滚动条上会被判定为外部点击并阻止关闭
+DialogTitle.vue[CU2T]: F:对话框标题文本 | R:- | A:透传 DialogTitleProps | S:-
+DialogTrigger.vue[CU2T]: F:打开对话框的触发包装 | R:- | A:透传 DialogTriggerProps | S:-
+index.ts[CU3T]: F:对话框组件组 barrel 出口 | R:- | A:导出 Dialog 系列全部组件 | S:DialogScrollContent 与 DialogContent 互斥，按内容高度二选一
+
+===/<repository>/app/components/ui/drawer/===
+Drawer.vue[CU3T]: F:抽屉根组件，基于 vaul-vue 转发受控状态 | R:- | A:props 与 emits 透传 DrawerRoot | S:shouldScaleBackground 默认 true，fadeFromIndex 被剔除
+DrawerContent.vue[CU3T]: F:抽屉内容层，附带遮罩与顶部拖拽把手 | R:code:app/components/ui/drawer/DrawerOverlay.vue | A:透传 DialogContentProps 并接收 class | S:依赖同目录 DrawerOverlay，单独复制本组件必须一并带上 Overlay
+DrawerDescription.vue[CU2T]: F:抽屉描述文本 | R:- | A:透传 DrawerDescriptionProps | S:-
+DrawerFooter.vue[CU2T]: F:抽屉底部操作区 | R:- | A:接收 class | S:-
+DrawerHeader.vue[CG3T]: F:抽屉头部容器：用 div 包裹抽屉标题与描述，提供内边距与网格间距，移动端居中对齐、sm 断点起左对齐 | R:code:app/components/ui/drawer/index.ts | A:class 合并、默认插槽 | S:自身不含边框与背景，视觉全部由父级 DrawerContent 提供
+DrawerOverlay.vue[CG4T]: F:抽屉遮罩：包装 vaul-vue 的 DrawerOverlay，渲染全屏半透明黑底并合并外部 class，其余 props 原样转发 | R:code:app/components/ui/drawer/index.ts,code:app/components/ui/drawer/DrawerContent.vue | A:class 合并、DialogOverlayProps 透传 | S:已被 DrawerContent 内部渲染，业务中再手动放置会叠加一层遮罩；z-50 与 bg-black/80 只能靠 class 覆盖
+DrawerTitle.vue[CG3T]: F:抽屉标题：包装 vaul-vue 的 DrawerTitle，套用大号加粗紧凑行高样式并合并外部 class，内容由默认插槽提供 | R:code:app/components/ui/drawer/index.ts | A:class 合并、DrawerTitleProps 透传、默认插槽 | S:标题取自 vaul-vue，抽屉里不要换成 reka-ui 的 DialogTitle
+index.ts[CG4T]: F:抽屉模块出口：再导出 Drawer 与 Content、Description、Footer、Header、Overlay、Title 六个部件，并把 Close、Portal、Trigger 直接从 vaul-vue 转出 | R:code:app/components/ui/drawer/Drawer.vue,code:app/components/ui/drawer/DrawerContent.vue | A:Drawer、DrawerContent、DrawerOverlay、DrawerHeader、DrawerTitle、DrawerClose | S:根组件 Drawer 默认开启 shouldScaleBackground 且屏蔽 fadeFromIndex；Close、Portal、Trigger 未经本模块包装
+
+===/<repository>/app/components/ui/dropdown-menu/===
+DropdownMenu.vue[CG4T]: F:下拉菜单根：包装 reka-ui DropdownMenuRoot，用 useForwardPropsEmits 转发全部 props 与 emits，插槽内放触发器与内容 | R:code:app/components/ui/dropdown-menu/index.ts | A:DropdownMenuRootProps 透传、DropdownMenuRootEmits 转发、默认插槽 | S:只提供菜单状态上下文，自身不渲染可见元素，open 与 modal 等状态完全由根属性控制
+DropdownMenuCheckboxItem.vue[CG3T]: F:复选菜单项：包装 reka-ui DropdownMenuCheckboxItem，在左侧固定位置用 Check 图标指示选中态并合并外部 class | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、DropdownMenuCheckboxItemProps 与 Emits 转发、默认插槽 | S:选中图标位置由 pl-8 预留，去掉该内边距会让图标与文字重叠
+DropdownMenuContent.vue[CG4T]: F:菜单内容面板：在 DropdownMenuPortal 内渲染 reka-ui DropdownMenuContent，默认 sideOffset 为 4 并套用弹层外观与开合动画类 | R:code:app/components/ui/dropdown-menu/index.ts | A:sideOffset 默认 4、class 合并、DropdownMenuContentProps 与 Emits 转发、默认插槽 | S:内容被 Portal 到 body，父级 overflow 与定位不影响它；动画类依赖 reka 写入的 data-state 与 data-side
+DropdownMenuGroup.vue[CG2T]: F:菜单分组：原样包装 reka-ui DropdownMenuGroup 并透传全部 props，把多个菜单项归入同一语义分组 | R:code:app/components/ui/dropdown-menu/index.ts | A:DropdownMenuGroupProps 透传、默认插槽 | S:分组本身不带间距或分隔样式，视觉分组需另配 Label 与 Separator
+DropdownMenuItem.vue[CG4T]: F:菜单项：包装 reka-ui DropdownMenuItem 并叠加聚焦、禁用与图标尺寸样式，可用 inset 把左侧内边距加宽到 pl-8 | R:code:app/components/ui/dropdown-menu/index.ts | A:inset 默认 false、class 合并、DropdownMenuItemProps 透传、默认插槽 | S:inset 只把左侧内边距改为 pl-8，不会自动对齐复选与单选图标；子级 svg 尺寸被选择器强制为 size-4
+DropdownMenuLabel.vue[CG2T]: F:菜单分组标题：包装 reka-ui DropdownMenuLabel，以加粗小字渲染并支持 inset 加宽左侧内边距，内容由默认插槽提供 | R:code:app/components/ui/dropdown-menu/index.ts | A:inset 默认 false、class 合并、DropdownMenuLabelProps 透传、默认插槽 | S:inset 与 DropdownMenuItem 同名属性一致，用于把标签与带图标的项左对齐
+DropdownMenuRadioGroup.vue[CG2T]: F:单选菜单分组：包装 reka-ui DropdownMenuRadioGroup，转发 props 与更新事件，让组内单选项共享同一选中值 | R:code:app/components/ui/dropdown-menu/index.ts | A:DropdownMenuRadioGroupProps 与 Emits 转发、默认插槽 | S:组内单选项必须置于本组件内才能共享同一选中值
+DropdownMenuRadioItem.vue[CG3T]: F:单选菜单项：包装 reka-ui DropdownMenuRadioItem，左侧用实心圆点指示选中态并合并聚焦、禁用样式 | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、DropdownMenuRadioItemProps 与 Emits 转发、默认插槽 | S:选中圆点由 DropdownMenuItemIndicator 控制显隐，插槽里不要自绘选中标记
+DropdownMenuSeparator.vue[CG2T]: F:菜单分隔线：包装 reka-ui DropdownMenuSeparator，渲染 1px 高的 muted 背景线并用负外边距贴合面板内边距 | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、DropdownMenuSeparatorProps 透传 | S:-mx-1 抵消内容面板的 p-1 内边距，改面板内边距时须同步调整
+DropdownMenuShortcut.vue[CG2T]: F:快捷键提示：渲染右对齐的 span，用更小字号与弱化透明度显示快捷键文本，内容由默认插槽提供 | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、默认插槽 | S:纯展示文本，不绑定任何按键行为
+DropdownMenuSub.vue[CG2T]: F:子菜单根：包装 reka-ui DropdownMenuSub 并转发 props 与 emits，为子菜单提供独立的开合状态 | R:code:app/components/ui/dropdown-menu/index.ts | A:DropdownMenuSubProps 与 Emits 转发、默认插槽 | S:子菜单需要 SubTrigger 打开并由 SubContent 承载内容，单独使用不可见
+DropdownMenuSubContent.vue[CG3T]: F:子菜单面板：渲染 reka-ui DropdownMenuSubContent，套用与主菜单一致的弹层外观、阴影与方向动画类 | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、DropdownMenuSubContentProps 与 Emits 转发、默认插槽 | S:样式与 DropdownMenuContent 几乎逐字重复，只是阴影为 shadow-lg
+DropdownMenuSubTrigger.vue[CG3T]: F:子菜单触发器：包装 reka-ui DropdownMenuSubTrigger，在插槽后固定追加右向箭头图标并透传 props | R:code:app/components/ui/dropdown-menu/index.ts | A:class 合并、DropdownMenuSubTriggerProps 透传、默认插槽 | S:右向箭头由本文件固定追加并带 ml-auto，插槽再放图标会挤占同一行右侧
+DropdownMenuTrigger.vue[CG4T]: F:菜单触发器：包装 reka-ui DropdownMenuTrigger 并固定去掉焦点外框，其余属性经 useForwardProps 原样转发 | R:code:app/components/ui/dropdown-menu/index.ts | A:class 固定 outline-none、DropdownMenuTriggerProps 透传、默认插槽 | S:固定 outline-none 后不再有可见焦点框，键盘可达性需由触发元素自身提供
+index.ts[CG4T]: F:下拉菜单模块出口：再导出根、触发器与内容等 14 个部件，只把 DropdownMenuPortal 直接从 reka-ui 转出 | R:code:app/components/ui/dropdown-menu/DropdownMenu.vue,code:app/components/ui/dropdown-menu/DropdownMenuContent.vue | A:DropdownMenu、DropdownMenuTrigger、DropdownMenuContent、DropdownMenuItem、DropdownMenuSub、DropdownMenuPortal | S:Portal 直接来自 reka-ui 未做样式包装；全部部件均为具名导出，没有默认导出
+
+===/<repository>/app/components/ui/form/===
+FormControl.vue[CG5T]: F:表单控件包装：用 reka-ui Slot 把 formItemId 与按错误态拼接的 aria-describedby、aria-invalid 注入唯一子元素 | R:code:app/components/ui/form/useFormField.ts,code:app/components/ui/form/FormItem.vue | A:id=formItemId、aria-invalid 跟随 error、aria-describedby 条件拼接、默认插槽 | S:无错误时 aria-describedby 只含描述 id，有错误才追加消息 id；缺 FormField 上下文时 useFormField 直接抛错
+FormDescription.vue[CG3T]: F:表单字段描述：渲染带 formDescriptionId 的 p 段落，用弱化小字呈现辅助说明，内容由默认插槽提供 | R:code:app/components/ui/form/useFormField.ts | A:id=formDescriptionId、class 合并、默认插槽 | S:id 被 FormControl 的 aria-describedby 引用，改名即断开关联
+FormItem.vue[CG5T]: F:表单字段容器：用 reka-ui useId 生成唯一 id 并经 FORM_ITEM_INJECTION_KEY 提供给子级，外层是 space-y-2 的 div | R:code:app/components/ui/form/injectionKeys.ts,code:app/components/ui/form/useFormField.ts | A:提供 formItem id、class 合并、默认插槽 | S:该 id 派生出 -form-item 与描述、消息三个 id，一个 FormItem 内只应放一个 FormControl，且必须位于 vee-validate 的 FormField 内
+FormLabel.vue[CG4T]: F:表单标签：包装 label 模块的 Label，用 formItemId 绑定 for，并在字段有错误时切换为破坏色文字 | R:code:app/components/ui/form/useFormField.ts,code:app/components/ui/label/Label.vue | A:for 绑定 formItemId、error 时加 text-destructive、LabelProps 透传、默认插槽 | S:for 指向 FormItem 生成的 id 而非控件自身 id，控件须由 FormControl 包裹才对得上
+FormMessage.vue[CG4T]: F:表单错误消息：用 vee-validate 的 ErrorMessage 以 p 渲染当前字段的校验错误，并挂上 formMessageId 供 aria-describedby 引用 | R:code:app/components/ui/form/useFormField.ts | A:name 取自 useFormField、id=formMessageId、as=p、破坏色小字样式 | S:错误文案完全来自 vee-validate 校验结果，本组件无默认文案；name 经 toValue 解包可传 ref 或 getter
+index.ts[CU5T]: F:表单模块出口：导出 FormControl、FormDescription、FormItem、FormLabel、FormMessage 与注入键，并把 vee-validate 的 Field、FieldArray、Form 改名为 FormField、FormFieldArray、Form 再导出。 | R:code:app/components/ui/form/FormItem.vue,code:app/components/ui/form/injectionKeys.ts,code:app/components/ui/form/useFormField.ts | A:FormField、FormFieldArray、Form、FormControl、FormItem、FORM_ITEM_INJECTION_KEY | S:Form 与 FormField 来自 vee-validate 而非本目录；本目录只包装 UI 部件，字段状态依赖 FormField 提供的校验上下文。
+injectionKeys.ts[CU3T]: F:定义表单字段的 Vue 注入键 FORM_ITEM_INJECTION_KEY，类型标注为 InjectionKey<string>，用于 FormItem 向子组件传递字段 id。 | R:code:app/components/ui/form/FormItem.vue,code:app/components/ui/form/useFormField.ts | A:FORM_ITEM_INJECTION_KEY、InjectionKey<string> | S:值是 Symbol()，必须引用同一导出常量才能命中 provide/inject。
+useFormField.ts[CU5T]: F:组合式函数：从 vee-validate 的 FieldContextKey 与本目录注入键取当前字段，返回 id、name、三个派生 id 与 valid、isDirty、isTouched、error 状态。 | R:code:app/components/ui/form/injectionKeys.ts,code:app/components/ui/form/FormItem.vue | A:useFormField、id、name、formItemId、formDescriptionId、formMessageId | S:在 FormField 之外调用会抛错；id 取自 FormItem 注入，未包 FormItem 时派生 id 会变成 undefined-form-item 这类值。
+
+===/<repository>/app/components/ui/input/===
+Input.vue[CU4T]: F:原生 input 封装：用 useVModel 以 passive 模式双向绑定 modelValue，合并外部 class 与固定的输入框基础样式类。 | R:code:app/components/ui/input/index.ts | A:modelValue、defaultValue、update:modelValue、class | S:passive 模式下未传 modelValue 时组件内部自行持有状态并仍 emit；defaultValue 只在该非受控场景生效。
+index.ts[CU1T]: F:输入框目录桶文件，仅导出 Input 一个组件。 | R:code:app/components/ui/input/Input.vue | A:Input | S:仅具名导出，无 default；样式与行为都在 Input.vue 内。
+
+===/<repository>/app/components/ui/label/===
+Label.vue[CU4T]: F:表单标签：包装 reka-ui Label，剥离 class 后转发其余 props，并用 text-sm、font-medium 与 peer-disabled 类统一标签外观。 | R:code:app/components/ui/label/index.ts | A:LabelProps 透传、class、默认插槽 | S:peer-disabled 样式依赖同级控件带 disabled 状态；class 被剥离后单独拼接，不会重复传入。
+index.ts[CU1T]: F:标签目录桶文件，仅导出 Label 一个组件。 | R:code:app/components/ui/label/Label.vue | A:Label | S:仅具名导出，无 default。
+
+===/<repository>/app/components/ui/number-field/===
+NumberField.vue[CU5T]: F:数字输入根组件：转发 reka-ui NumberFieldRoot 的全部 props 与 emits，并用 grid gap-1.5 作默认布局容器。 | R:code:app/components/ui/number-field/index.ts | A:NumberFieldRootProps、NumberFieldRootEmits、class、默认插槽 | S:数值、步进与范围行为全由 reka-ui 根组件决定；Content、Input 与增减按钮必须放进默认插槽才共享上下文。
+NumberFieldContent.vue[CU4T]: F:数字输入的内容容器：relative 定位包裹输入框与左右加减按钮，并按子部件是否带 data-slot 自动补左右内边距。 | R:code:app/components/ui/number-field/NumberFieldIncrement.vue,code:app/components/ui/number-field/NumberFieldDecrement.vue | A:class、默认插槽 | S:左右内边距靠 :has([data-slot=increment/decrement]) 检测，替换或改名子部件会失去留白。
+NumberFieldDecrement.vue[CU3T]: F:减号按钮：包装 reka-ui NumberFieldDecrement，绝对定位在内容容器左侧，默认渲染 Minus 图标并允许插槽替换。 | R:code:app/components/ui/number-field/NumberFieldContent.vue | A:NumberFieldDecrementProps、class、默认插槽 | S:须置于 NumberFieldContent 的 relative 容器内，否则定位错位。
+NumberFieldIncrement.vue[CU3T]: F:加号按钮：包装 reka-ui NumberFieldIncrement，绝对定位在内容容器右侧，默认渲染 Plus 图标并允许插槽替换。 | R:code:app/components/ui/number-field/NumberFieldContent.vue | A:NumberFieldIncrementProps、class、默认插槽 | S:须置于 NumberFieldContent 的 relative 容器内，否则定位错位。
+NumberFieldInput.vue[CU3T]: F:数字输入框：包装 reka-ui NumberFieldInput，附加居中、h-9 与聚焦环样式，并打上 data-slot=input 标记。 | R:code:app/components/ui/number-field/NumberFieldContent.vue | A:class、data-slot=input | S:data-slot=input 供 NumberFieldContent 计算左右留白。
+index.ts[CU4T]: F:数字输入模块出口：导出 NumberField 根与 Content、Input、Increment、Decrement 五个部件。 | R:code:app/components/ui/number-field/NumberField.vue,code:app/components/ui/number-field/NumberFieldContent.vue | A:NumberField、NumberFieldContent、NumberFieldInput、NumberFieldIncrement、NumberFieldDecrement | S:部件须组合使用：Content 提供定位容器，Input 与增减按钮置于其内才生效；本文件不定义样式变体。
+
+===/<repository>/app/components/ui/pin-input/===
+PinInput.vue[CU5T]: F:PIN 输入根组件：转发 reka-ui PinInputRoot 的 props 与 emits，把 modelValue 默认规范为空数组，并用 flex gap-2 排列输入位。 | R:code:app/components/ui/pin-input/index.ts | A:modelValue 默认 []、PinInputRootProps、PinInputRootEmits、class、默认插槽 | S:未传 modelValue 时默认为空数组；输入位数量由子 PinInputInput 的个数决定，根组件不限制长度。
+PinInputGroup.vue[CU3T]: F:PIN 输入分组容器：以 reka-ui Primitive 渲染并设为 flex 排列，用来把若干输入位与分隔符包成一段。 | R:code:app/components/ui/pin-input/PinInput.vue | A:PrimitiveProps、as、asChild、class、默认插槽 | S:仅布局容器，不参与输入状态；根标签由 as 决定，默认 div。
+PinInputInput.vue[CU3T]: F:单个 PIN 输入位：包装 reka-ui PinInputInput，固定 h-9 w-9 方块并用 first/last 类补首尾圆角与外边框。 | R:code:app/components/ui/pin-input/index.ts | A:PinInputInputProps、class | S:首尾圆角与左边框靠 first/last 选择器，插入分组或分隔符会改变首尾判定。
+PinInputSeparator.vue[CU2T]: F:PIN 输入分隔符：用 reka-ui Primitive 承载内容，默认渲染 w-2 的 Minus 图标并允许插槽整体替换。 | R:code:app/components/ui/pin-input/PinInputGroup.vue | A:PrimitiveProps、as、默认插槽 | S:只做视觉分隔，不占输入位；插槽替换后不再有默认图标与 w-2。
+index.ts[CU3T]: F:PIN 输入模块出口：导出 PinInput 根与 Group、Input、Separator 四个部件。 | R:code:app/components/ui/pin-input/PinInput.vue,code:app/components/ui/pin-input/PinInputInput.vue | A:PinInput、PinInputGroup、PinInputInput、PinInputSeparator | S:输入位须置于 PinInput 内才共享状态；Separator 不占输入位。
+
+===/<repository>/app/components/ui/popover/===
+Popover.vue[CU5T]: F:弹出层根组件：转发 reka-ui PopoverRoot 的 props 与 emits，由默认插槽组合 Trigger 与 Content，自身不渲染 DOM 与样式。 | R:code:app/components/ui/popover/index.ts | A:PopoverRootProps、PopoverRootEmits、默认插槽 | S:开关状态由 reka-ui 根组件持有；受控用法需传 open 并监听 update:open。
+PopoverContent.vue[CU5T]: F:弹出内容层：经 PopoverPortal 挂到 body 外，转发 props 与 emits 并叠加 w-72、边框阴影与按 data-state、data-side 的动画类。 | R:code:app/components/ui/popover/Popover.vue,code:app/components/ui/popover/PopoverTrigger.vue | A:align 默认 center、sideOffset 默认 4、class、$attrs 透传、默认插槽 | S:设了 inheritAttrs:false 并把 $attrs 手动并入内层内容，普通属性不会落在 Portal 上；动画与位移类依赖 data-state 与 data-side。
+PopoverTrigger.vue[CU3T]: F:触发器：把 PopoverTriggerProps 全量转发给 reka-ui 触发器，并把默认插槽内容作为可聚焦的触发元素渲染。 | R:code:app/components/ui/popover/Popover.vue | A:PopoverTriggerProps、as、asChild、默认插槽 | S:无附加样式；换触发元素用 as 或 asChild，props 原样透传。
+index.ts[CU4T]: F:弹出层模块出口：导出 Popover、PopoverContent、PopoverTrigger，并直接从 reka-ui 再导出 PopoverAnchor。 | R:code:app/components/ui/popover/Popover.vue,code:app/components/ui/popover/PopoverContent.vue | A:Popover、PopoverContent、PopoverTrigger、PopoverAnchor | S:PopoverAnchor 没有本地包装文件，直接取自 reka-ui；其余部件须在 Popover 根内组合。
+
+===/<repository>/app/components/ui/range-calendar/===
+RangeCalendar.vue[CU6T]: F:区间日历组合根：用 RangeCalendarRoot 的 grid 与 weekDays 渲染头部、星期行与各月份网格，并透传 props 与 emits。 | R:code:app/components/ui/range-calendar/RangeCalendarCell.vue,code:app/components/ui/range-calendar/RangeCalendarCellTrigger.vue | A:RangeCalendarRootProps、RangeCalendarRootEmits、grid、weekDays、class | S:子部件从自身桶文件 '.' 导入，与 index.ts 再导出本文件构成循环引用；每个月份各渲染一个网格，sm 断点以上横向排布。
+RangeCalendarCell.vue[CU4T]: F:区间日历单元格：包装 reka-ui RangeCalendarCell，按子触发器是否选中、选区起止与是否本月切换背景和圆角。 | R:code:app/components/ui/range-calendar/RangeCalendarCellTrigger.vue | A:RangeCalendarCellProps、class、默认插槽 | S:背景与圆角由 :has([data-selected]) 等选择器跟随子触发器状态，单元格自身不持状态；非本月选中格用半透明 accent。
+RangeCalendarCellTrigger.vue[CU5T]: F:区间日历日期按钮：复用 buttonVariants 的 ghost 样式，叠加选中、选区起止、今天、禁用、不可用与非本月六类 data 属性样式。 | R:code:app/components/ui/button/index.ts,code:app/components/ui/range-calendar/RangeCalendarCell.vue | A:RangeCalendarCellTriggerProps、ghost 基础样式、class、默认插槽 | S:视觉状态完全依赖 reka-ui 写入的 data 属性，换成普通按钮会丢选中与区间高亮；h-8 与 w-8 会覆盖 ghost 变体的尺寸。
+RangeCalendarGrid.vue[CU3T]: F:范围日历的月份网格容器 | R:code:app/components/ui/range-calendar/index.ts | A:透传 RangeCalendarGridProps 并接收 class | S:-
+RangeCalendarGridBody.vue[CU2T]: F:月份网格主体，容纳日期行 | R:- | A:透传 RangeCalendarGridBodyProps | S:-
+RangeCalendarGridHead.vue[CU2T]: F:月份网格表头，容纳星期单元格 | R:- | A:透传 RangeCalendarGridHeadProps | S:-
+RangeCalendarGridRow.vue[CU3T]: F:月份网格中的一行日期，横向排列单元格 | R:- | A:透传 RangeCalendarGridRowProps | S:列宽由 HeadCell 的 w-8 决定，改宽度需两处同步
+RangeCalendarHeadCell.vue[CU3T]: F:星期表头单元格 | R:- | A:透传 RangeCalendarHeadCellProps | S:固定 w-8 列宽，日期单元格必须与其对齐
+RangeCalendarHeader.vue[CU3T]: F:日历顶部工具条容器，左右分布标题与翻页按钮 | R:- | A:透传 RangeCalendarHeaderProps | S:-
+RangeCalendarHeading.vue[CU4T]: F:日历标题，向插槽暴露当前月份文本 headingValue | R:- | A:默认插槽参数 headingValue | S:标题文本由 reka 提供，自定义插槽必须接收 headingValue 否则显示空白
+RangeCalendarNextButton.vue[CU4T]: F:翻到下个月份的按钮 | R:code:app/components/ui/button/index.ts | A:默认插槽可替换图标 | S:样式复用 buttonVariants 的 outline 变体，按钮圆角变更需从 Button 桶同步
+RangeCalendarPrevButton.vue[CU4T]: F:翻到上个月份的按钮 | R:code:app/components/ui/button/index.ts | A:默认插槽可替换图标 | S:样式复用 buttonVariants 的 outline 变体，按钮圆角变更需从 Button 桶同步
+index.ts[CU4T]: F:范围日历 barrel，导出全部十二个部件 | R:- | A:导出 RangeCalendar 系列组件 | S:RangeCalendar.vue 从本桶导入自身部件，与再导出构成循环引用，拆分模块时要一起改
+
+===/<repository>/app/components/ui/resizable/===
+ResizableHandle.vue[CU4T]: F:可拖拽分割条，按方向切换横向或纵向样式 | R:- | A:props 含 withHandle 控制是否显示拖拽把手 | S:拖动热区由 after 伪元素加宽，视觉 1px 宽不代表可点区域
+ResizablePanelGroup.vue[CU4T]: F:可调整面板组容器，按方向切换行或列布局 | R:code:app/components/ui/resizable/index.ts | A:透传 SplitterGroupProps 与 emits | S:面板本身由 reka 的 SplitterPanel 以 ResizablePanel 导出，本仓库没有对应 vue 文件
+index.ts[CU3T]: F:可调整布局 barrel | R:- | A:导出 ResizableHandle 与 ResizablePanelGroup；再导出 ResizablePanel | S:ResizablePanel 直接再导出 reka 的 SplitterPanel，不受本地样式包装
+
+===/<repository>/app/components/ui/scroll-area/===
+ScrollArea.vue[CU4T]: F:自定义滚动区域，内建纵向滚动条与转角 | R:code:app/components/ui/scroll-area/ScrollBar.vue | A:透传 ScrollAreaRootProps | S:自带一条纵向 ScrollBar，横向滚动需自行再插一条并传 orientation
+ScrollBar.vue[CU4T]: F:滚动条轨道与滑块，按方向切换宽高 | R:- | A:orientation 默认 vertical | S:方向同时决定尺寸类与布局类，传 horizontal 时必须同时改这两组类
+index.ts[CU3T]: F:滚动区域 barrel | R:- | A:导出 ScrollArea 与 ScrollBar | S:-
+
+===/<repository>/app/components/ui/select/===
+Select.vue[CU3T]: F:下拉选择根组件，转发受控状态 | R:- | A:透传 SelectRootProps 与 emits | S:-
+SelectContent.vue[CU5T]: F:下拉选项弹层，含上下滚动按钮与视口 | R:code:app/components/ui/select/SelectScrollDownButton.vue | A:透传 SelectContentProps 与 emits；position 默认 popper | S:popper 模式下视口尺寸依赖 --reka-select-trigger-* 变量，脱离 SelectTrigger 使用时尺寸会塔陷
+SelectGroup.vue[CU3T]: F:选项分组容器 | R:- | A:透传 SelectGroupProps | S:-
+SelectItem.vue[CU4T]: F:可选中选项，右侧显示选中勾选标记 | R:- | A:透传 SelectItemProps | S:选项文本必须放进默认插槽，它会被包进 SelectItemText 作为选中值来源
+SelectItemText.vue[CU2T]: F:选项文本节点 | R:- | A:透传 SelectItemTextProps | S:-
+SelectLabel.vue[CU2T]: F:分组标题文本 | R:- | A:透传 SelectLabelProps | S:-
+SelectScrollDownButton.vue[CU3T]: F:选项列表向下滚动按钮 | R:- | A:默认插槽可替换图标 | S:-
+SelectScrollUpButton.vue[CU3T]: F:下拉选择列表顶部的上滚按钮：剥离 class 后把其余属性转发给 reka-ui 的 SelectScrollUpButton，默认插槽可整体替换箭头图标 | R:code:app/components/ui/select/index.ts | A:SelectScrollUpButtonProps 全量透传、useForwardProps 转发、默认插槽替换图标、class 合并 | S:class 需先从 props 剥离再转发，否则会与模板上的拼接类重复下发
+SelectSeparator.vue[CU3T]: F:下拉选择的分隔线：包装 reka-ui SelectSeparator，剥离 class 后透传其余属性，内建负外边距与 1px 高的 muted 背景分隔样式 | R:code:app/components/ui/select/index.ts | A:SelectSeparatorProps 透传、class 合并、内建 1px 分隔样式 | S:仅作视觉分隔，不含分组或禁用语义
+SelectTrigger.vue[CU5T]: F:下拉选择的触发器：透传 reka-ui SelectTrigger 属性并内建 h-9 全宽边框样式与占位态弱化色，右侧以 SelectIcon 包裹 ChevronDown 图标 | R:code:app/components/ui/select/index.ts | A:SelectTriggerProps 透传、useForwardProps、SelectIcon 与 ChevronDown、默认插槽、class 合并 | S:占位态文字色依赖 data-[placeholder] 变体，只有传入 placeholder 才变色；[&>span]:truncate 只对直接子 span 生效，插槽内容再包一层 div 就不会截断
+SelectValue.vue[CG3T]: F:下拉选择的当前值展示位：原样透传 reka-ui SelectValue 的全部属性，并把默认插槽作为选中项文本的容器 | R:code:app/components/ui/select/index.ts | A:SelectValueProps 全量透传、默认插槽 | S:无自有样式与额外属性
+index.ts[CU3T]: F:下拉选择目录的桶文件：一次性再导出 Select 与 Content、Group、Item、Label、滚动按钮、Separator、Trigger、Value 共十一个部件 | R:code:app/components/ui/select/Select.vue,code:app/components/ui/select/SelectTrigger.vue | A:Select、SelectContent、SelectItem、SelectTrigger、SelectValue、SelectSeparator | S:只做再导出不含实现，部件须在 Select 根内组合，改名会打断使用方的具名导入
+
+===/<repository>/app/components/ui/sidebar/===
+Sidebar.vue[CU6T]: F:侧边栏根组件：collapsible=none 时直出容器，移动端改用 Sheet 抽出，桌面端渲染占位宽度与固定定位两层并写入 data-state 供子组件响应 | R:code:app/components/ui/sidebar/utils.ts,code:app/components/ui/sheet/index.ts,code:app/components/ui/sidebar/index.ts | A:SidebarProps、side 默认 left、variant 默认 sidebar、collapsible 默认 offcanvas、useSidebar 的 state 与 isMobile | S:折叠态由根上的 group 标记与 data-collapsible 属性驱动，子组件的 group-data-[collapsible=icon] 选择器全部依赖它；移动端复用 Sheet 而非桌面布局
+SidebarContent.vue[CG3T]: F:侧边栏主体区：min-h-0 与 flex-1 加 overflow-auto 使其成为唯一可滚动区域，折叠成图标态时改为 overflow-hidden | R:code:app/components/ui/sidebar/index.ts,code:app/components/ui/sidebar/Sidebar.vue | A:class 合并、默认插槽、data-sidebar=content 标记、折叠态溢出切换 | S:须作为纵向 flex 容器的子项，min-h-0 是内部滚动生效的前提
+SidebarFooter.vue[CG3T]: F:侧边栏底部区：纵向堆叠内容并统一提供 p-2 内边距与 2 单位间距 | R:code:app/components/ui/sidebar/index.ts | A:class 合并、默认插槽、data-sidebar=footer 标记 | S:-
+SidebarGroup.vue[CG3T]: F:侧边栏分组容器：relative 定位加 p-2 内边距，为组内 Label 与绝对定位的 Action 提供定位参照 | R:code:app/components/ui/sidebar/index.ts | A:class 合并、默认插槽、data-sidebar=group 标记、relative 定位 | S:relative 是 Action 用 absolute 定位到右上角的前提，移除会让按钮脱离位置
+SidebarGroupAction.vue[CG3T]: F:分组右上角操作按钮：用 reka-ui Primitive 渲染，绝对定位到分组右上角，折叠成图标态时隐藏 | R:code:app/components/ui/sidebar/index.ts,code:app/components/ui/sidebar/SidebarGroup.vue | A:PrimitiveProps、as、asChild、class 合并、默认插槽 | S:依赖最近的 relative 祖先；after 伪元素将可点区域外扩 2 单位且 md 以上取消
+SidebarGroupContent.vue[CG3T]: F:分组内容容器：w-full 与 text-sm 的包装 div，承载该组的菜单项 | R:code:app/components/ui/sidebar/index.ts | A:class 合并、默认插槽、data-sidebar=group-content 标记 | S:-
+SidebarGroupLabel.vue[CG3T]: F:分组标题：用 reka-ui Primitive 渲染弱化小字标签，折叠成图标态时上提并淡出隐藏 | R:code:app/components/ui/sidebar/index.ts | A:PrimitiveProps、as、asChild、class 合并、默认插槽 | S:折叠态靠 -mt-8 与 opacity-0 隐藏而非卸载，元素仍在无障碍树中
+SidebarHeader.vue[CG3T]: F:侧边栏顶部区：纵向堆叠内容并统一提供 p-2 内边距与 2 单位间距 | R:code:app/components/ui/sidebar/index.ts | A:class 合并、默认插槽、data-sidebar=header 标记 | S:-
+SidebarInput.vue[CU3T]: F:侧边栏搜索输入框：包装 ui/input 的 Input 组件，固定 h-8 高度并去掉阴影，透传 class 与默认插槽 | R:code:app/components/ui/input/Input.vue,code:app/components/ui/sidebar/index.ts | A:Input 包装、data-sidebar=input、h-8 与 shadow-none、class 合并、默认插槽 | S:-
+SidebarInset.vue[CG4T]: F:侧边栏布局主区：以 main 承载右侧内容，按 Sidebar 的 inset 变体与折叠状态切换外边距、圆角与阴影 | R:code:app/components/ui/sidebar/index.ts,code:app/components/ui/sidebar/Sidebar.vue | A:main 容器、inset 变体样式、peer 状态选择器、class 合并、默认插槽 | S:圆角与内边距只在 Sidebar 根节点带 data-variant=inset 时生效，单独使用是普通全高容器
+SidebarMenu.vue[CG3T]: F:侧边栏菜单列表：渲染纵向 flex 的 ul 容器并写入 data-sidebar=menu，仅透传 class 与默认插槽 | R:code:app/components/ui/sidebar/index.ts,code:app/components/ui/sidebar/SidebarMenuItem.vue | A:ul 容器、data-sidebar=menu、纵向 flex 布局、class 合并、默认插槽 | S:-
+SidebarMenuAction.vue[CU4T]: F:菜单项右侧操作按钮：以 reka-ui Primitive 渲染，默认 button，按 showOnHover 控制悬停显现，右上角绝对定位 | R:code:app/components/ui/sidebar/SidebarMenuButton.vue,code:app/components/ui/sidebar/SidebarMenuItem.vue | A:Primitive 渲染、as 默认 button、asChild、showOnHover、尺寸相关的 top 定位、class | S:垂直位置由同级 MenuButton 的 data-size 决定，折叠为 icon 模式时整体隐藏
+SidebarMenuBadge.vue[CG3T]: F:菜单项角标：绝对定位在菜单按钮右上角，随按钮尺寸对齐，用于展示计数或短标记 | R:code:app/components/ui/sidebar/SidebarMenuButton.vue,code:app/components/ui/sidebar/SidebarMenuItem.vue | A:div 容器、data-sidebar=menu-badge、尺寸对齐、class 合并、默认插槽 | S:pointer-events-none 使角标不可点击，交互要放进 MenuAction
+SidebarMenuButton.vue[CU6T]: F:菜单按钮：包装 SidebarMenuButtonChild，传入 tooltip 时再包一层 Tooltip，折叠且非移动端时显示提示 | R:code:app/components/ui/sidebar/SidebarMenuButtonChild.vue,code:app/components/ui/sidebar/utils.ts,code:app/components/ui/sidebar/SidebarProvider.vue | A:tooltip、variant、size、isActive、as 默认 button、class | S:依赖 SidebarProvider 提供的 useSidebar 上下文，脱离 Provider 会直接报错；tooltip 只在折叠且非移动端可见
+SidebarMenuButtonChild.vue[CU5T]: F:菜单按钮主体：用 Primitive 渲染并把 variant 与 size 交给 sidebarMenuButtonVariants，同时写入 data-size 与 data-active | R:code:app/components/ui/sidebar/index.ts,code:app/components/ui/sidebar/SidebarMenuButton.vue | A:SidebarMenuButtonProps、variant、size、isActive、as 默认 button、asChild | S:data-size 与 data-active 是 MenuAction 和 MenuBadge 定位与高亮的选择器依据，删除会破坏兄弟组件样式
+SidebarMenuItem.vue[CG3T]: F:菜单项容器：渲染带 group/menu-item 与 relative 的 li，供按钮、操作与角标共同组合 | R:code:app/components/ui/sidebar/SidebarMenu.vue,code:app/components/ui/sidebar/SidebarMenuAction.vue | A:li 容器、group/menu-item 组名、relative 定位、class 合并、默认插槽 | S:-
+SidebarMenuSkeleton.vue[CG3T]: F:菜单加载占位：用 Skeleton 拼出图标与文本两段骨架，文本宽度取 50% 到 90% 的随机值 | R:code:app/components/ui/skeleton/Skeleton.vue,code:app/components/ui/sidebar/SidebarMenu.vue | A:showIcon、class、--skeleton-width 变量 | S:宽度随机值只在组件创建时计算一次，重渲染不会变化
+SidebarMenuSub.vue[CG4T]: F:子菜单列表容器：带左边框与左内边距的 ul，折叠为 icon 模式时整体隐藏 | R:code:app/components/ui/sidebar/SidebarMenuSubItem.vue,code:app/components/ui/sidebar/SidebarMenuSubButton.vue | A:ul 容器、左边框与缩进、icon 模式隐藏、class 合并、默认插槽 | S:data-sidebar 的值被写成 menu-badge 与徽标同名，按 data-sidebar=menu-sub 写的样式不会命中
+SidebarMenuSubButton.vue[CU4T]: F:子菜单按钮：以 Primitive 渲染并默认 a 标签，按 sm 或 md 尺寸与 isActive 状态切换样式 | R:code:app/components/ui/sidebar/SidebarMenuSub.vue,code:app/components/ui/sidebar/index.ts | A:Primitive 渲染、as 默认 a、asChild、size、isActive、class | S:默认渲染为 a 而非 button，没有 href 时不可聚焦也不会响应键盘激活，需要按钮语义要显式传 as
+SidebarMenuSubItem.vue[CG2T]: F:子菜单项容器：只渲染 li 与默认插槽，自身不带样式和数据属性 | R:code:app/components/ui/sidebar/SidebarMenuSub.vue | A:li 容器、默认插槽 | S:-
+SidebarProvider.vue[CG7T]: F:侧边栏状态提供者：管理桌面 open 与移动 openMobile 状态，写入 sidebar:state cookie，绑定 Ctrl/Cmd+B 快捷键并通过 context 下发 | R:code:app/components/ui/sidebar/utils.ts,code:app/components/ui/sidebar/Sidebar.vue,code:app/components/ui/sidebar/index.ts | A:open、defaultOpen、update:open、openMobile、toggleSidebar、setOpen | S:写入的 cookie 没有任何读取逻辑，刷新后仍回到 defaultOpen；--sidebar-width 变量在此内联注入，把样式移出 Provider 会丢布局宽度
+SidebarRail.vue[CU4T]: F:侧边栏边缘拖拽条：透明的绝对定位按钮，点击切换展开状态，并按左右侧与折叠状态切换鼠标指针 | R:code:app/components/ui/sidebar/utils.ts,code:app/components/ui/sidebar/SidebarTrigger.vue | A:button 元素、aria-label、tabindex 固定 -1、点击切换、class | S:tabindex 固定为 -1，键盘无法聚焦到这里，键盘入口是 Ctrl/Cmd+B 或 SidebarTrigger
+SidebarSeparator.vue[CG3T]: F:侧边栏分隔线：包装 ui/separator 的 Separator，固定左右外边距并改用侧边栏边框色 | R:code:app/components/ui/separator/Separator.vue,code:app/components/ui/sidebar/index.ts | A:Separator 包装、data-sidebar=separator、边框色与间距、class、默认插槽 | S:-
+SidebarTrigger.vue[CU4T]: F:侧边栏开关按钮：用 ui/button 的 ghost icon 按钮加 PanelLeft 图标，点击切换侧边栏，文字文案只供读屏 | R:code:app/components/ui/button/Button.vue,code:app/components/ui/sidebar/utils.ts | A:Button 包装、variant=ghost、size=icon、点击切换、sr-only 文案 | S:依赖 SidebarProvider 的 useSidebar 上下文，脱离 Provider 会直接报错
+index.ts[CG6T]: F:侧边栏模块出口：汇总导出全部 Sidebar 组件与 useSidebar，并用 cva 定义菜单按钮的 variant 与 size 变体 | R:code:app/components/ui/sidebar/Sidebar.vue,code:app/components/ui/sidebar/SidebarMenuButtonChild.vue,code:app/components/ui/sidebar/utils.ts | A:sidebarMenuButtonVariants、SidebarMenuButtonVariants、SidebarProps、useSidebar、全部 Sidebar 组件导出 | S:SidebarMenuButtonChild 又从本文件导入 sidebarMenuButtonVariants，两者构成循环依赖，调整导出位置或改名会破坏按钮变体解析
+utils.ts[CG6T]: F:侧边栏共享上下文：集中定义 cookie 名与有效期、三档宽度和快捷键，并用 reka-ui createContext 生成 useSidebar 与 provideSidebarContext | R:code:app/components/ui/sidebar/SidebarProvider.vue,code:app/components/ui/sidebar/Sidebar.vue,code:app/components/ui/sidebar/SidebarMenuButton.vue | A:SIDEBAR_COOKIE_NAME、SIDEBAR_COOKIE_MAX_AGE、SIDEBAR_WIDTH、SIDEBAR_WIDTH_ICON、SIDEBAR_KEYBOARD_SHORTCUT、useSidebar | S:cookie 名与 7 天有效期、16rem 与 3rem 宽度、快捷键 b 都在这里定义，Provider 写入与样式变量同时依赖，改动会一并改变持久化与布局
+
+===/<repository>/app/components/ui/skeleton/===
+Skeleton.vue[CG3T]: F:骨架占位块：渲染带 animate-pulse 与 primary/10 底色的 div，只接收 class 用于调整尺寸 | R:code:app/components/ui/skeleton/index.ts | A:class | S:-
+index.ts[CG2T]: F:骨架模块出口：以具名导出暴露 Skeleton 一个组件 | R:code:app/components/ui/skeleton/Skeleton.vue | A:Skeleton | S:-
+
+===/<repository>/app/components/ui/sonner/===
+Sonner.vue[CG4T]: F:全局消息提示宿主：包装 vue-sonner 的 Toaster，透传全部 props 并统一提示条、描述与操作按钮的配色 | R:code:app/components/ui/sonner/index.ts | A:ToasterProps 透传、toast-options 配色、toaster 与 group 类 | S:提示条各状态的 class 写死在 toast-options 里，外层改 class 不会影响单条提示
+index.ts[CG2T]: F:消息提示模块出口：把 Sonner.vue 以 Toaster 名称导出 | R:code:app/components/ui/sonner/Sonner.vue | A:Toaster | S:-
+
+===/<repository>/app/components/ui/switch/===
+Switch.vue[CU4T]: F:开关控件：包装 reka-ui 的 SwitchRoot 与 SwitchThumb，用 useForwardPropsEmits 透传受控状态与样式 | R:code:app/components/ui/switch/index.ts | A:SwitchRootProps、emits 透传、class、thumb 插槽 | S:class 已从转发 props 中剔除只在此处合并，从外部 v-bind 传 class 会被忽略；thumb 插槽只替换滑块内容不改尺寸
+index.ts[CG2T]: F:开关模块出口：以具名导出暴露 Switch 一个组件 | R:code:app/components/ui/switch/Switch.vue | A:Switch | S:-
+
+===/<repository>/app/components/ui/separator/===
+Separator.vue[CG4T]: F:分隔线：包装 reka-ui Separator，按 orientation 在水平 1px 全宽与垂直 1px 全高样式间切换，并可在中缝叠加 label 文字 | R:code:app/components/ui/separator/index.ts | A:SeparatorProps 透传、label 文案、orientation 切换、class 合并 | S:label 未从转发属性中剥离，会作为原生属性落到根元素；class 则剥离后单独拼接，竖排文字的 w-[1px] 与 px-1 py-2 与水平态不同
+index.ts[CG1T]: F:分隔线模块出口：仅再导出 Separator 一个组件 | R:code:app/components/ui/separator/Separator.vue | A:Separator | S:只有具名导出，没有默认导出
+
+===/<repository>/app/components/ui/sheet/===
+Sheet.vue[CU4T]: F:抽屉根组件：把 DialogRoot 的 props 与 emits 双向转发，自身不保存开关状态，Trigger 与 Content 须置于其插槽内组合 | R:code:app/components/ui/sheet/index.ts | A:DialogRootProps 透传、DialogRootEmits 透传、默认插槽、v-model:open | S:复用 Dialog 的根实现而非独立组件，open 状态与关闭行为都由 DialogRoot 决定；缺 Content 时不会渲染任何浮层
+SheetClose.vue[CG3T]: F:抽屉的关闭触发器：原样透传 reka-ui DialogClose 的属性，插槽内容即按钮本体，点击后由外层 DialogRoot 关闭抽屉 | R:code:app/components/ui/sheet/index.ts | A:DialogCloseProps 全量透传、默认插槽 | S:无自有样式，关闭行为完全由 DialogClose 提供
+SheetContent.vue[CU5T]: F:抽屉内容层：经 DialogPortal 渲染半透明遮罩与 DialogContent，用 sheetVariants 按 side 决定滑入方向，右上角内建 X 关闭按钮 | R:code:app/components/ui/sheet/index.ts | A:SheetContentProps、side、DialogContentEmits、inheritAttrs 关闭后手动合并 $attrs、内建 X 关闭按钮、默认插槽 | S:side 只用于取 sheetVariants 的类而不向下转发；$attrs 在 inheritAttrs 关闭后手动并入 DialogContent；内建 X 按钮不可用插槽替换，移动端侧边栏靠 [&>button]:hidden 隐藏
+SheetDescription.vue[CG3T]: F:抽屉描述文字：包装 reka-ui DialogDescription，内建 text-sm 与弱化前景色样式，并合并外部 class | R:code:app/components/ui/sheet/index.ts | A:DialogDescriptionProps 透传、class 合并、默认插槽 | S:-
+SheetFooter.vue[CG3T]: F:抽屉页脚：div 容器，窄屏纵向反序排列，sm 断点起改为横向右对齐并在操作元素间留间距 | R:code:app/components/ui/sheet/index.ts | A:class 合并、默认插槽、flex-col-reverse 到 sm:flex-row 的断点切换 | S:窄屏用 flex-col-reverse 让首个子元素落在视觉最下方，按钮顺序与 DOM 相反
+SheetHeader.vue[CG3T]: F:抽屉头部：纵向堆叠标题与描述，窄屏居中、sm 断点起左对齐并留 2 单位行间距 | R:code:app/components/ui/sheet/index.ts | A:class 合并、默认插槽、text-center 到 sm:text-left 断点 | S:内边距由 SheetContent 的 p-6 提供，本组件不再重复设置
+SheetTitle.vue[CG4T]: F:抽屉标题：包装 reka-ui DialogTitle，内建 text-lg 加粗前景色样式并合并外部 class，承担抽屉的无障碍标题语义 | R:code:app/components/ui/sheet/index.ts | A:DialogTitleProps 透传、class 合并、默认插槽 | S:标题与抽屉的关联由 DialogTitle 提供，抽屉缺少标题时读屏只能播报对话框本身
+SheetTrigger.vue[CG3T]: F:抽屉触发器：原样透传 reka-ui DialogTrigger 的属性与默认插槽，点击即切换外层 DialogRoot 的开合 | R:code:app/components/ui/sheet/index.ts | A:DialogTriggerProps 全量透传、默认插槽、asChild | S:-
+index.ts[CG4T]: F:抽屉模块出口：再导出 Sheet 与 Content、Description、Footer、Header、Title、Trigger、Close 八个部件，并用 cva 定义按 side 滑入的 sheetVariants | R:code:app/components/ui/sheet/Sheet.vue,code:app/components/ui/sheet/SheetContent.vue | A:sheetVariants、SheetVariants、defaultVariants 取 right、Sheet、SheetContent、SheetTrigger | S:side 四向变体默认 right，新增方向要同时补 variants.side 与滑入滑出动画类；SheetContent.vue 从本文件 '.' 导入 sheetVariants，形成组件与桶文件的循环引用
+
+===/<repository>/app/components/ui/table/===
+Table.vue[CU3T]: F:表格外壳，外层包一层横向滚动容器 | R:- | A:透传 class | S:横向溢出滚动由外层 div 负责，table 自身不带滚动条
+TableBody.vue[CU2T]: F:表格主体行容器，去掉末行下边框 | R:- | A:接收 class | S:-
+TableCaption.vue[CU2T]: F:表格标题说明 | R:- | A:接收 class | S:-
+TableCell.vue[CU3T]: F:表格单元格 | R:- | A:接收 class | S:单元格内含 role=checkbox 的元素时会自动去掉右内边距并微调对齐
+TableEmpty.vue[CU3T]: F:整表空态行，跨列居中显示占位内容 | R:code:app/components/ui/table/TableCell.vue, code:app/components/ui/table/TableRow.vue | A:colspan 默认 1 | S:必须传 colspan 等于实际列数，否则占位只占第一列
+TableFooter.vue[CU2T]: F:表格页脚 | R:- | A:接收 class | S:-
+TableHead.vue[CU3T]: F:表头单元格 | R:- | A:接收 class | S:含 role=checkbox 的元素会被去右间距并微调对齐
+TableHeader.vue[CU2T]: F:表头行容器，行底加边框 | R:- | A:接收 class | S:-
+TableRow.vue[CU3T]: F:表格行，按选中态切换背景色 | R:- | A:接收 class | S:选中态靠 data-state=selected 属性驱动，需调用方自行设置
+index.ts[CU3T]: F:表格组件组 barrel | R:- | A:导出 Table 系列全部组件 | S:TableEmpty 是 shadcn 默认集之外的本地扩展，升级该套件时需保留
+
+===/<repository>/app/components/ui/tabs/===
+Tabs.vue[CU3T]: F:标签页根组件，转发受控状态 | R:- | A:透传 TabsRootProps 与 emits | S:-
+TabsContent.vue[CU3T]: F:标签页内容面板 | R:- | A:透传 TabsContentProps | S:-
+TabsList.vue[CU3T]: F:标签栏容器 | R:- | A:透传 TabsListProps | S:-
+TabsTrigger.vue[CU4T]: F:标签按钮，按激活态切换背景与阴影 | R:- | A:透传 TabsTriggerProps | S:文本被包在 span.truncate 内会省略，不要把整块内容放进触发器
+index.ts[CU3T]: F:标签页 barrel | R:- | A:导出 Tabs 系列四个组件 | S:-
+
+===/<repository>/app/components/ui/tags-input/===
+TagsInput.vue[CU4T]: F:标签输入根容器，管理标签集合与添加删除 | R:- | A:透传 TagsInputRootProps 与 emits | S:根容器负责换行布局，标签项与输入框都放进默认插槽
+TagsInputInput.vue[CU3T]: F:标签输入文本框，回车添加新标签 | R:- | A:透传 TagsInputInputProps | S:提交与分隔符行为由根组件控制，输入框自身不含提交逻辑
+TagsInputItem.vue[CU3T]: F:已添加标签项的外壳 | R:- | A:透传 TagsInputItemProps | S:选中态靠 data-state=active 驱动焦点环
+TagsInputItemDelete.vue[CU3T]: F:标签项的删除按钮 | R:- | A:默认插槽可替换图标 | S:-
+TagsInputItemText.vue[CU3T]: F:标签项文本节点 | R:- | A:透传 TagsInputItemTextProps | S:-
+index.ts[CU3T]: F:标签输入 barrel | R:- | A:导出 TagsInput 系列五个组件 | S:-
+
+===/<repository>/app/components/ui/textarea/===
+Textarea.vue[CU4T]: F:多行文本框，双向绑定 modelValue | R:- | A:props 含 modelValue 与 defaultValue | S:最小高度固定 60px，调整高度应覆盖 class 而不是改组件
+index.ts[CU2T]: F:多行文本框 barrel | R:- | A:导出 Textarea | S:-
+
+===/<repository>/app/components/ui/tooltip/===
+Tooltip.vue[CU3T]: F:工具提示根组件，转发受控状态 | R:- | A:透传 TooltipRootProps 与 emits | S:-
+TooltipContent.vue[CU4T]: F:提示气泡内容层，经 Portal 渲染 | R:code:app/components/ui/tooltip/TooltipProvider.vue | A:sideOffset 默认 4 | S:气泡需要外层 TooltipProvider 提供延迟与全局配置，单独使用不会出现提示
+TooltipProvider.vue[CU3T]: F:包装 reka-ui 的 TooltipProvider，把延迟等全局提示配置经 v-bind 透传给插槽内容 | R:code:app/components/ui/tooltip/index.ts | A:TooltipProviderProps、默认插槽 | S:只提供配置上下文不渲染 DOM，缺少它时提示层不出现
+TooltipTrigger.vue[CU3T]: F:包装 reka-ui 的 TooltipTrigger，把触发元素注册为提示触发器并原样透传 props 与插槽 | R:code:app/components/ui/tooltip/TooltipProvider.vue, code:app/components/ui/tooltip/index.ts | A:TooltipTriggerProps、默认插槽 | S:不渲染提示，必须与 TooltipContent 同组使用；自身不管理开关状态
+index.ts[CU3T]: F:工具提示模块的 barrel，导出 Tooltip 根、内容层、Provider 与 Trigger 四个部件 | R:code:app/components/ui/tooltip/Tooltip.vue, code:app/components/ui/tooltip/TooltipProvider.vue | A:Tooltip、TooltipContent、TooltipProvider、TooltipTrigger | S:只导出四个部件，未再导出 Portal 与 Arrow，需要时从 reka-ui 引入
+
+===/<repository>/scripts/===
+genKey.ts[XS4T]: F:生成 RSA-OAEP-256 加密与 RS512 签名密钥对并打印为环境变量赋值 | R:code:server/env.ts,code:server/utils/auth.ts | A:- | S:仅手动运行一次，无参数；私钥经 exportPKCS8 打到 stdout，需自行写入 .env，KID 以时间戳生成
+reset.ts[XD3T]: F:用 drizzle-seed 清空全部表数据 | R:code:server/db/schema.ts,code:server/env.ts | A:- | S:执行即清空 DATABASE_URL 指向的库，无确认；main 未被 await
+seed.ts[XD3T]: F:用 drizzle-seed 为全部表插入随机种子数据 | R:code:server/db/schema.ts,code:server/env.ts | A:- | S:按 schema 全表填随机数而非业务测试集；main 未被 await
+
+===/<repository>/server/api/trpc/===
+[trpc].ts[EG5T]: F:把 appRouter 挂载为 Nuxt 的 tRPC HTTP 入口 | R:code:server/trpc/routers/index.ts,code:server/trpc/context.ts | A:default | S:路由地址由文件路径决定，即 /api/trpc，客户端 endpoint 必须一致；请求解析与错误响应交给 trpc-nuxt 的 createNuxtApiHandler
+
+===/<repository>/server/db/===
+index.ts[PD7T]: F:创建带 schema 的 drizzle 数据库客户端 | R:code:server/db/schema.ts,code:server/env.ts | A:db | S:顶部 import 'dotenv/config' 是必需的副作用，使该模块在 Nuxt 之外（scripts）也能读到 .env；连接串固定取 env.DATABASE_URL
+schema.ts[PD8S]: F:定义 users、posts、postBooks、comments、postLikes、commentLikes、times 与 block-words 表结构及 Drizzle 关系 | R:code:types/index.ts, code:server/utils/content.ts, code:server/utils/post-service.ts | A:users, posts, postBooks, comments, postLikes, commentLikes | S:posts 与 comments 的 state 固定 pending/approved/rejected 且默认 pending；category 单值 text 存储，对外 API 才包装成单元素数组；postLikes 与 commentLikes 用复合主键天然去重；内容外键均声明 onDelete cascade，删用户会级联清空其书评评论点赞；uid 是 generatedAlwaysAsIdentity 的对外数字身份
+
+===/<repository>/server/===
+env.ts[CC8T]: F:用 zod 校验并导出运行环境变量 | R:code:server/db/index.ts,code:server/utils/auth.ts,code:server/utils/seiue.ts | A:env | S:先读 .env 再用 .env.local 覆盖；解析失败打印格式化错误并 process.exit(1)，不回退默认值，仅 SEIUE_* 与 TOKEN_EXPIRATION_TIME 有默认
+tsconfig.json[FC3T]: F:继承 Nuxt 生成的服务器端 TS 配置 | R:code:tsconfig.json | A:- | S:依赖 .nuxt/tsconfig.server.json，未 prepare 时类型检查失效
+
+===/<repository>/server/trpc/===
+context.ts[AI7T]: F:从 Authorization 头解析用户并构造 tRPC 上下文 | R:code:server/utils/auth.ts | A:createContext、Context | S:无 token 时 user 为 undefined，token 过期时 user 为字符串 ERR_JWT_EXPIRED 而非 undefined，下游中间件依赖这一区分
+trpc.ts[MG9S]: F:初始化 tRPC 并提供权限过程与请求日志中间件 | R:code:server/trpc/context.ts,code:types/index.ts | A:router、middleware、requirePermission、publicProcedure、protectedProcedure、adminProcedure | S:protectedProcedure 要求已登录且含 login 权限，adminProcedure 还要求 admin；transformer 为 superjson；日志把含 password 的字段替换为 ***；zodError 仅在 BAD_REQUEST 且 cause 为 ZodError 时返回
+
+===/<repository>/server/trpc/routers/===
+index.ts[AG7T]: F:汇总 user、post、review、time、stats、blockWords 六个子路由并导出 appRouter 与类型 AppRouter | R:code:server/trpc/routers/post.ts, code:server/trpc/routers/review.ts, code:server/trpc/routers/stats.ts, code:server/trpc/routers/time.ts, code:server/trpc/routers/user.ts, code:server/trpc/routers/words.ts | A:appRouter, AppRouter, router | S:新增或改名子路由必须在这里注册，否则前后端都不可达且 $trpc 类型不会更新；键名即客户端调用前缀如 post.detail
+post.ts[DB9S]: F:书评核心 tRPC 路由：投稿、修改重投、可投稿判断、个人看板与本人书评详情（含收到的评论） | R:code:constants/validation.ts, code:server/utils/post-service.ts, code:server/utils/content.ts, code:server/utils/moderation.ts, code:server/utils/time-window.ts | A:create, update, canSubmit, dashboard, detail | S:全部过程为 protectedProcedure 未登录即拒；create 先判开放时间再查屏蔽词；update 只允许作者本人并一律重置 state 为 pending、清空 rejectMessage；detail 限定本人书评且只带 approved 评论；dashboard 的计数含 pending
+review.ts[DW8S]: F:后台审核 tRPC 路由：列出待审书评与待审评论队列，并对两类内容执行通过或带理由的驳回 | R:code:server/trpc/routers/post.ts, code:server/db/schema.ts, code:server/trpc/trpc.ts, code:constants/index.ts | A:listPosts, listComments, approvePost, rejectPost, approveComment, rejectComment | S:每个过程都是 adminProcedure 叠加 review 权限校验，缺该权限即使管理员也被拒；通过时清空 rejectMessage 并刷新 updatedAt，驳回理由至少 4 字符且 trim；列表按 createdAt 倒序并附带作者与按 position 排序的书籍
+stats.ts[DA6S]: F:统计 tRPC 路由：后台看板的总量与按日投稿评论趋势、公开统计页概览总量、获赞最多用户排行 | R:code:server/trpc/routers/post.ts, code:app/pages/stats.vue, code:app/pages/admin/index.vue | A:dashboard, overview, ranking, toDateKey | S:dashboard 是 adminProcedure，overview 与 ranking 仅 protectedProcedure；活跃度按 zh-CN 日期字符串分桶后再用 new Date 解析排序；ranking 只统计 approved 内容收到的赞、合并书评赞与评论赞后取前 20
+time.ts[DW8T]: F:管理投稿开放时间窗的增删改查，并向已登录用户提供当前是否开放与启用窗口列表 | R:code:server/utils/time-window.ts,code:server/db/schema.ts,code:server/trpc/trpc.ts | A:currently、listSafe、create、modify、modifyActive、remove | S:listSafe 只取 isActive 为真的窗口且只暴露 isActive、startAt、endAt、repeats 四列，不含 id 与 name；currently 与 listSafe 走 protectedProcedure 无需 time 权限，其余增删改必须带 time 权限
+user.ts[DI8S]: F:希悦学号与手机验证码登录、自动注册用户，并为后台提供用户列表与权限编辑 | R:code:server/utils/seiue.ts,code:server/utils/auth.ts,code:server/db/schema.ts,code:constants/index.ts,code:server/env.ts | A:login、phoneLogin、generatePhoneCode、tokenValidity、list、editPermission | S:首次登录自动建用户且 permissions 仅含 login，缺少 login 即视为封禁；返回的 permissions 都经 sanitizePermissions 按 constants 的 permissionNames 过滤，历史权限不回传；editPermission 的 z.enum 是独立权限清单，新增权限须同时改 TPermission 与 permissionNames 否则被静默丢弃
+words.ts[DS6T]: F:维护投稿屏蔽词表 | R:code:server/db/schema.ts,code:server/trpc/routers/song.ts | A:create、list、remove | S:以 word 文本本身作主键，重复添加会主键冲突；删除按词匹配而非 id；改动即时影响下一次投稿校验
+
+===/<repository>/server/utils/===
+api.ts[CG6T]: F:统一对外站 API 的响应封装、分页与路径编号解析，以及基于 Cookie 或 Authorization 的访客识别 | R:code:types/api.ts,code:server/utils/auth.ts,code:server/db/schema.ts | A:apiOk、apiFail、readPage、readId、getApiViewer、ApiViewer | S:getApiViewer 在未携带令牌或令牌无效时返回 undefined 表示匿名，绝不抛错；apiFail 会同时 setResponseStatus 设置 HTTP 状态码；readPage 非法值回落到第 1 页且默认上限为 5
+auth.ts[DS9S]: F:签发与校验 JWE 包裹的 JWT 访问令牌 | R:code:server/env.ts,code:server/db/schema.ts,code:scripts/genKey.ts | A:produceAccessToken、getUserFromToken、getUserFromHeader、parseDuration | S:令牌先用 RS512 签 JWT 再以 RSA-OAEP-256/A256GCM 加密，解密或验签任一失败即判无效；过期返回字符串 ERR_JWT_EXPIRED；parseDuration 无法解析时回退一周且不报错
+content.ts[DB8M]: F:把书评与评论行批量序列化为对外 API 结构，附带点赞数、评论数、本人点赞态、书籍清单与热门评论 | R:code:types/api.ts,code:types/index.ts,code:server/db/schema.ts,code:server/db/index.ts,code:server/trpc/routers/post.ts | A:serializeBasicPosts、serializePostDetail、serializeComments、getPostStats、getCommentStats、toReviewStatus | S:评论数与顶部评论只算 approved 状态，顶部评论按点赞数降序再按时间降序取前 5；reviewStatus 仅在查看者就是作者本人时暴露 pending/rejected 与驳回理由，否则恒返回 approved；preview 固定截取正文前 50 字，详情用完整 content 替换 preview
+moderation.ts[DS7T]: F:按屏蔽词表判断一组文本是否命中屏蔽词 | R:code:server/db/schema.ts,code:server/trpc/routers/post.ts,code:server/api/post/publish.post.ts | A:containsBlockWords | S:中文片段按子串 includes 匹配，英文与数字片段按整体相等匹配，因此中文屏蔽词不会命中英文词、英文词也不会命中中文长串；文本先以空格合并再分词；屏蔽词表每次调用都查库不缓存，改动立即生效
+post-service.ts[DB8T]: F:以事务创建与修改书评及其书籍条目，并集中提供参与屏蔽词校验的文本字段 | R:code:constants/validation.ts,code:server/db/index.ts,code:server/db/schema.ts,code:server/trpc/routers/post.ts | A:createPost、updatePost、postTextFields | S:任何修改都会把 state 重置为 pending、清空 rejectMessage 并刷新 updatedAt，重新进入审核队列；书籍条目先删后插整体替换且 position 取数组下标；updatePost 同时以作者 id 与书评 id 匹配，返回 false 表示书评不存在或不属于当前用户；isbn 空白统一存 null
+seiue.ts[IN8S]: F:封装希悦校园平台登录、手机验证码与用户查询 | R:code:server/env.ts,code:types/index.ts | A:Seiue、SeiueDataHelper、cookiesParser | S:登录以表单 POST passport 并手动关闭重定向，从 Set-Cookie 取 PHPSESSID，再用固定 client_id 换 access_token；凭据错误返回 null 不抛错；全部地址取 env.SEIUE_*
+shared.ts[CG2T]: F:导出共享的 FORBIDDEN TRPCError 实例 | R:- | A:TRPCForbidden | S:-
+time-window.ts[KW7T]: F:判断某一时刻是否落在任一启用中的投稿开放时间窗内 | R:code:server/db/schema.ts,code:server/trpc/routers/time.ts,code:server/trpc/routers/post.ts | A:fitsInTime | S:repeats 为真时只比较星期几与时分秒并忽略日期，周日归一为 7；isActive 为假的窗口被跳过；任一窗口命中即返回 true；起始星期大于结束星期时按跨周环绕处理
+
+===/<repository>/types/===
+api.ts[CN7T]: F:声明对外展示站 API 的响应数据结构，供服务端序列化与前端消费共同遵守 | R:code:server/utils/content.ts,code:server/utils/api.ts | A:ApiBasicPost、ApiComment、ApiPost、ApiUser、ApiSuccess、ApiFailure | S:ApiPost 用 preview?: undefined 显式剔除 preview 并新增 content，序列化实现必须保持同形；ApiBasicPost 与 ApiComment 都带 type 判别字段，联查合并时不能丢
+index.ts[CG7S]: F:定义权限、书评状态、首页投稿看板与希悦接口类型，并从 AppRouter 推导 tRPC 输入输出类型 | R:code:server/db/schema.ts,code:server/trpc/routers/index.ts,code:server/utils/seiue.ts,code:constants/index.ts | A:TPermission、TPostState、TSubmission、RouterInput、RouterOutput、TSeiueUser | S:TPermission 的六个字面量必须与 constants 的 permissionNames 及 user.editPermission 的 z.enum 三处一致，漏改任一处会被静默过滤
+
+===/<repository>/app/composables/===
+useErrorHandler.ts[CG5T]: F:统一的 tRPC 错误处理组合式函数：逐条提示 zod 校验错误，遇到未登录或登录过期则登出并跳转登录页 | R:code:app/plugins/vue-query.ts, code:app/stores/user.ts, code:server/trpc/trpc.ts | A:useErrorHandler、useIsTRPCClientError、zodError 分支、过期跳转 | S:靠 err.message 精确等于「用户未登录」或「登录已过期」判断跳转，后端改文案会静默失效；非 tRPC 错误只提示「未知错误」
+
+===/<repository>/app/layouts/===
+admin.vue[AU6S]: F:管理后台布局，按权限渲染侧边栏导航（书评/评论审核、用户、屏蔽词、开放时间）与账号下拉，并用路由段生成面包屑 | R:code:app/stores/user.ts, code:constants/index.ts, code:app/components/time/Availability.vue, code:app/components/logos/the1068readers.vue | A:默认插槽、permissions 门控、breadCrumb 映射、logout | S:除「数据看板」外每个菜单按 permissions 是否含 review、manageUser、blockWords、time 独立显隐；面包屑标题取自 breadCrumb，未登记的段渲染成空标题
+
+===/<repository>/app/lib/===
+utils.ts[CG4T]: F:shadcn 风格的类名合并工具，另提供把表格 updater 函数写回 ref 的辅助函数 | R:code:components.json | A:cn、valueUpdater | S:cn 先 clsx 聚合再 twMerge 去重，顺序颠倒会让后置类名无法覆盖冲突样式
+
+===/<repository>/app/middleware/===
+auth.global.ts[MI6T]: F:全局路由中间件：放行 /login，其余路径在未登录或 token 过期时重定向到登录页 | R:code:app/stores/user.ts, code:app/pages/login.vue | A:defineNuxtRouteMiddleware、isLoggedIn、navigateTo | S:白名单只写死 /login 一个路径，新增公开页必须改这里；isLoggedIn 会校验 expiresAt，仅有 accessToken 不足以放行
+
+===/<repository>/app/pages/admin/===
+index.vue[AB5T]: F:后台数据看板，展示书评数、评论数、用户数、审核队列与每日投稿柱状图，并保留投稿开放状态入口 | R:code:server/trpc/routers/stats.ts, code:app/components/ui/chart-bar/BarChart.vue, code:app/components/time/Availability.vue | A:stats.dashboard 查询、BarChart categories、TimeAvailability | S:页面自身再判一次 admin 权限，无权时跳回首页；图表把服务端的 post 与 comment 重命名为「书评」「评论」两个分类键
+review-comment.vue[AB6T]: F:评论审核页，左右分栏展示待审评论队列与选中评论及其所属书评全文，分栏比例存 cookie | R:code:app/components/admin/post/CommentReview.vue, code:server/trpc/routers/review.ts | A:review.listComments 查询、selectedComment、useCookie 布局宽度 | S:队列变化时 watch 把选中项重置为第一条，用户当前选择不保留；左侧只显示摘要，完整内容在右侧面板
+review-post.vue[AB6T]: F:书评审核页，左右分栏展示待审书评队列与选中书评全文，分栏比例存 cookie | R:code:app/components/admin/post/Review.vue, code:server/trpc/routers/review.ts | A:review.listPosts 查询、selectedPost、useCookie 布局宽度 | S:队列变化时 watch 把选中项重置为第一条；左侧列表项只显示标题、作者与时间
+time.vue[AB5T]: F:开放时间管理页：左栏列出时间段卡片，右栏按操作新建或编辑选中的时间段 | R:code:app/components/admin/time/TimeCreateForm.vue, code:app/components/admin/time/TimeEditForm.vue, code:server/trpc/routers/time.ts | A:time.list 查询、rightPanel、selectedTime | S:右栏由 rightPanel 决定，进入页面默认 unset 所以右栏为空；编辑区靠 v-for 过滤只渲染选中项一行，没有关闭或取消入口
+user.vue[AI6S]: F:用户管理页，用 vue-table 渲染学号、姓名、投稿记录与权限列，支持按学号筛选与分页 | R:code:server/trpc/routers/user.ts, code:app/lib/utils.ts, code:app/components/admin/user/TablePermission.vue, code:app/components/post/UserContentsSheet.vue | A:user.list 查询、useVueTable、columns、valueUpdater | S:分页固定每页 20 条；筛选只作用于 id 列，姓名不参与搜索；投稿列由抽屉展示书评与评论
+words.vue[AS5T]: F:屏蔽词管理页：输入并添加屏蔽词，以徽章列表展示全部词条并支持逐个删除 | R:code:server/trpc/routers/words.ts | A:blockWords.list、blockWords.create、blockWords.remove、newWord | S:删除按 word 字符串精确匹配而没有 id；输入只做 trim 不做空值拦截，空词由后端 zod min(1) 拒绝
+
+===/<repository>/app/pages/===
+index.vue[AB7S]: F:用户首页数据看板，展示四项投稿指标（书评与评论分开计数）与本人全部投稿列表，书评可点进管理页 | R:code:app/components/post/SubmissionCard.vue, code:app/components/time/Availability.vue, code:server/trpc/routers/post.ts, code:app/components/logos/the1068readers.vue | A:post.dashboard、post.canSubmit、user.tokenValidity、TimeAvailabilityDialog、logout | S:三个查询在 setup 中 await suspense，任一失败即跳登录页；列表按投稿时间倒序合并书评与评论，评论卡片不带管理入口
+login.vue[AI7M]: F:登录页，支持学号密码与手机验证码两种登录方式，成功后写入用户 store 并按 redirect 参数带 token 跳回白名单展示站 | R:code:app/stores/user.ts, code:app/composables/useErrorHandler.ts, code:server/trpc/routers/user.ts, code:app/components/logos/the1068readers.vue | A:user.login、user.generatePhoneCode、user.phoneLogin、afterLogin、resolveRedirect、useCookie('client_token') | S:手机号必须是 11 位纯数字；验证码满 4 位自动提交；redirect 只允许同源或 apiAllowedOrigins 内的 origin，否则回首页；令牌写入 SameSite=None+Secure 的 client_token Cookie
+stats.vue[AA5T]: F:公开统计页：展示累计书评、累计评论与用户数三项总览，以及获赞最多用户的条形排行榜 | R:code:server/trpc/routers/stats.ts, code:app/pages/admin/index.vue | A:stats.overview, stats.ranking, maxLike, overviewSuspense, rankingSuspense | S:overview 与 ranking 都是受保护查询，未登录无法取数；ranking 只统计审核通过内容收到的赞且最多 20 人；条形宽度按 maxLike 归一化，maxLike 至少取 1 以免除零
+submit.vue[AB6T]: F:书评投稿页：提示投稿需审核并显示当前是否处于开放时间，用统一表单提交新书评进入待审核队列 | R:code:app/components/post/Editor.vue, code:app/components/time/Availability.vue, code:app/components/time/AvailabilityDialog.vue, code:server/trpc/routers/post.ts, code:constants/validation.ts | A:post.canSubmit, post.create, PostEditor, TimeAvailability, TimeAvailabilityDialog | S:先 suspense 等待 canSubmit 再渲染表单；非开放时间只作提示，真正的开放时间与屏蔽词拦截在服务端；投稿成功只失效 post.dashboard，新书评需管理员审核后才公开
+
+===/<repository>/app/plugins/===
+trpc.ts[IN6T]: F:Nuxt 插件创建 tRPC 批量客户端并注入 $trpc，请求统一走 /api/trpc 并携带用户 accessToken | R:code:app/stores/user.ts, code:server/api/trpc/[trpc].ts, code:server/trpc/trpc.ts | A:$trpc、createTRPCNuxtClient、httpBatchLink、superjson | S:客户端与 server/trpc/trpc.ts 必须用同一个 superjson transformer，改一边会让全部调用反序列化失败；Authorization 直接取 store 的 accessToken，为空也照发
+vue-query.ts[ID6T]: F:注册 TanStack Query 插件：设定默认 staleTime 与不重试，并在服务端脱水、客户端注水查询缓存 | R:code:app/composables/useErrorHandler.ts | A:QueryClient、dehydrate、hydrate、QueryCache.onError、vue-query useState | S:所有查询错误统一交给 useErrorHandler，页面不必各自处理；retry 为 false 表示失败不自动重试，staleTime 仅 5 秒
+
+===/<repository>/app/stores/===
+user.ts[CI7T]: F:用户会话 store：保存登录令牌、学号、姓名、权限与过期时间，提供登录登出与 isLoggedIn 判定 | R:code:app/middleware/auth.global.ts, code:app/pages/login.vue, code:app/plugins/trpc.ts | A:loggedIn、accessToken、permissions、login、logout、isLoggedIn | S:用 pinia-plugin-persistedstate 存到 cookie，maxAge 为 30 天；logout 只清本地状态不通知服务端吊销；isLoggedIn 只看 expiresAt 是否已过，不请求后端校验
+
+===/<repository>/constants/===
+index.ts[CG5T]: F:全站共享常量：书评分类预设、对外 API 跨域白名单、权限名与图标列表、后台路由段到面包屑标题的映射 | R:code:constants/validation.ts, code:server/middleware/cors.ts, code:app/components/admin/user/TablePermission.vue, code:app/layouts/admin.vue | A:postCategories, apiAllowedOrigins, permissionNames, breadCrumb, TPostCategory | S:postCategories 是前端选择器、后端校验与对外 API 的唯一分类来源，新增分类只改这里；apiAllowedOrigins 需写完整 origin 且不含末尾斜杠，留空则不放行任何跨域来源；permissionNames 顺序即权限面板展示顺序，新增权限还要同步 TPermission 类型
+validation.ts[CG6T]: F:投稿与评论的 Zod 校验定义：书籍、书评、评论三类表单约束，前端表单、站内 tRPC 与对外 REST API 共用 | R:code:constants/index.ts, code:app/components/post/Editor.vue, code:server/trpc/routers/post.ts, code:server/api/post/publish.post.ts, code:server/api/post/[pid]/comment.post.ts | A:postBookSchema, postFormSchema, commentFormSchema, TPostForm | S:category 用 z.enum(postCategories) 锁定预设分类，book 为 1 到 10 本且 isbn 可选；标题 100 字、正文 20000 字、评论 2000 字上限，所有字符串先 trim 再校验；报错信息直接取 zod 首条 issue 文案
+
+===/<repository>/app/components/admin/post/===
+CommentReview.vue[DU6T]: F:评论审核右侧面板，顶部提供通过/驳回与理由输入，展示评论正文及所属书评全文 | R:code:app/components/post/View.vue, code:app/pages/admin/review-comment.vue | A:review.approveComment、review.rejectComment、useErrorHandler | S:驳回理由至少 4 个字符由后端校验；切换评论时 watch 清空理由，避免把上一条的理由带到下一条
+Review.vue[DU6T]: F:书评审核右侧面板，顶部提供通过/驳回与理由输入，正文复用 PostView 展示标题、书籍与内容 | R:code:app/components/post/View.vue, code:app/pages/admin/review-post.vue | A:review.approvePost、review.rejectPost、useErrorHandler | S:切换书评时 watch 清空理由；审核成功只失效 review.posts，列表刷新后选中项回到第一本
+
+===/<repository>/app/components/post/===
+Editor.vue[DU6S]: F:书评投稿与编辑表单，包含标题、分类下拉、可增删的多本书籍字段与正文，提交前用共享 zod 规则校验 | R:code:constants/validation.ts, code:app/pages/submit.vue, code:app/pages/post/[id].vue | A:useForm、toTypedSchema、values.book 增删、emit submit | S:useForm 自行提供校验上下文，必须用原生 form 配 handleSubmit，不能用 vee-validate 的 Form 另建上下文；书籍数组直接改 values.book，错误只在提交时整体校验
+State.vue[DU5T]: F:投稿状态徽章，把审核三态映射为标签、图标与配色，并在驳回时附加原因 | R:code:types/index.ts | A:TPostState、reason、hideReason | S:状态缺失时不渲染徽章；原因徽章只在 state 为 rejected 且传入 reason 时出现
+SubmissionCard.vue[DU5T]: F:首页投稿卡片，展示书评标题或评论摘要、审核状态、时间、评论数与获赞数，书评可点击进入管理页 | R:code:app/components/post/State.vue, code:app/pages/index.vue | A:TSubmission 联合类型、open 事件 | S:只有 type 为 post 的卡片会触发 open，评论卡片不可点击
+UserContentsSheet.vue[DU5T]: F:用户管理页的投稿记录抽屉，分书评与评论两段列出该用户的全部投稿及审核状态 | R:code:app/pages/admin/user.vue, code:app/components/post/State.vue | A:posts、comments、Sheet 触发按钮显示两类数量 | S:数据直接来自 user.list 的 posts 与 comments 关联字段，长度即计数，不再额外请求
+View.vue[DU4T]: F:书评只读展示，渲染标题、作者、时间、分类、关联书籍与正文，供审核页与管理页复用 | R:- | A:title、authorName、time、category、books、content | S:正文用 prose 与 whitespace-pre-wrap 渲染，保留用户输入中的换行
+
+===/<repository>/app/pages/post/===
+[id].vue[AB7S]: F:书评详情与修改页：展示单篇书评的审核状态、浏览/评论/点赞数与收到的评论，并允许作者修改后重新提交审核 | R:code:constants/validation.ts, code:server/trpc/routers/post.ts, code:app/components/post/Editor.vue, code:app/components/post/State.vue, code:app/pages/index.vue | A:post.detail, post.update, useQuery, useMutation, PostEditor, PostState | S:id 非正整数或 detail 查询失败都跳回首页并提示书评不存在；detail 是 protectedProcedure 必须登录；修改成功后同时失效 post.dashboard 与当前 post.detail 缓存，update 会把书评重置回待审核
+
+===/<repository>/server/api/comment/[cid]/===
+like.get.ts[EU5T]: F:对外 API：为审核通过的评论点赞，重复点赞按成功处理且不重复计数 | R:code:server/api/post/[pid]/like.get.ts, code:server/db/schema.ts, code:server/utils/api.ts | A:getApiViewer, readId, commentLikes, onConflictDoNothing, apiOk | S:写操作走 GET 以便跨域简单请求；必须先确认评论存在且 state 为 approved 否则 404，未登录返回 401；点赞依赖 commentId 与 userId 复合主键配合 onConflictDoNothing 幂等
+
+===/<repository>/server/api/post/===
+[pid].get.ts[EB6T]: F:对外 API：按编号返回单篇书评详情，未通过审核的书评仅作者本人可见，公开访问时累加浏览数 | R:code:server/utils/content.ts, code:server/utils/api.ts, code:server/db/schema.ts | A:serializePostDetail, getApiViewer, readId, viewCount, apiFail | S:非 approved 且非作者本人一律返回 404 以免泄露待审书评是否存在；只有 approved 访问才把 viewCount 加一并在内存回填 record，作者预览自己的待审书评不计数
+latest.get.ts[EB5T]: F:对外 API：分页返回最新审核通过的书评列表，按创建时间倒序且每页固定 10 条 | R:code:server/utils/api.ts, code:server/utils/content.ts, code:server/db/schema.ts | A:PAGE_SIZE, readPage, serializeBasicPosts, desc, findMany | S:PAGE_SIZE 固定 10，readPage 默认把 page 夹到上限 5 即最多翻到 50 条；只返回 approved 且按 createdAt 与 id 双倒序，避免同秒创建顺序不稳
+publish.post.ts[EB7T]: F:对外 API：发布新书评，依次校验登录、表单、开放时间与屏蔽词后写入待审核书评并返回其基本信息 | R:code:server/utils/post-service.ts, code:server/utils/time-window.ts, code:server/utils/moderation.ts, code:constants/validation.ts | A:createPost, postTextFields, containsBlockWords, fitsInTime, serializeBasicPosts | S:校验顺序为登录、表单、开放时间、屏蔽词，开放时间不过返回 403、命中屏蔽词返回 400；屏蔽词覆盖标题正文与全部书籍字段；入库走 createPost 事务，书评与书籍同时成功或回滚
+trending.get.ts[EB5T]: F:对外 API：按获赞数分页返回热门书评，先取当前页编号再回填完整数据以保住排序 | R:code:server/api/post/latest.get.ts, code:server/utils/content.ts, code:server/db/schema.ts | A:PAGE_SIZE, readPage, likeCount, inArray, serializeBasicPosts | S:必须先按点赞数排序只取当前页 id 再回填详情并手动还原顺序，直接 findMany 会丢掉排序；每页 10 条且 page 默认上限 5；点赞数用相关子查询统计且只算 approved 书评
+
+===/<repository>/server/api/post/[pid]/===
+comment.post.ts[EB6T]: F:对外 API：在审核通过的书评下发表评论，评论以待审核状态入库并返回序列化后的单条评论 | R:code:constants/validation.ts, code:server/utils/moderation.ts, code:server/utils/content.ts, code:server/db/schema.ts | A:commentFormSchema, containsBlockWords, serializeComments, getApiViewer, readId | S:仅 approved 书评可评论，否则 404；正文先过 commentFormSchema 再查屏蔽词，命中直接 400 不会入库；新评论 state 默认 pending，返回时按当前 viewer 计算 liked 与 reviewStatus
+like.get.ts[EU5T]: F:对外 API：为审核通过的书评点赞，重复点赞按成功处理且不重复计数 | R:code:server/api/comment/[cid]/like.get.ts, code:server/db/schema.ts, code:server/utils/api.ts | A:postLikes, onConflictDoNothing, getApiViewer, readId, apiOk | S:写操作走 GET 以避开跨域预检；只对 approved 书评开放，非通过状态返回 404；靠 postId 与 userId 复合主键配合 onConflictDoNothing 实现幂等，重复点赞不重复计数仍返回成功
+
+===/<repository>/server/api/user/===
+[uid].get.ts[EI5T]: F:对外 API：返回指定用户的公开资料、书评与评论计数、总获赞数以及最近 5 篇审核通过的书评 | R:code:server/db/schema.ts, code:server/utils/content.ts, code:server/utils/api.ts | A:serializeBasicPosts, getApiViewer, readId, postLikes, commentLikes | S:uid 是对外数字 UID 而非内部主键；书评数、评论数与获赞数只统计 approved，获赞数为书评赞与评论赞之和；最近书评固定取 5 条并按 viewer 计算 liked
+
+===/<repository>/server/api/user/[uid]/===
+contents.get.ts[EU5T]: F:对外 API：把用户的书评与评论合并为按时间倒序的统一内容流并分页，本人可见全部、他人只见审核通过内容 | R:code:server/api/user/[uid].get.ts, code:server/utils/content.ts, code:server/db/schema.ts | A:readPage, serializeBasicPosts, serializeComments, isSelf, PAGE_SIZE | S:本人可见全部与他人仅见 approved 的分支由 isSelf 决定；两类内容各取 page*10 条后内存合并再切片，新内容插入会让后续分页漂移；readPage 传入 Number.MAX_SAFE_INTEGER，不能沿用默认 5 页上限
+
+===/<repository>/server/middleware/===
+cors.ts[MN6T]: F:对外 API 的 CORS 中间件：仅对白名单 origin 回写跨域响应头，并统一以 204 应答 OPTIONS 预检 | R:code:constants/index.ts, code:server/api/post/latest.get.ts | A:apiAllowedOrigins, getRequestHeader, setResponseHeaders, setResponseStatus | S:只处理 /api/ 下且排除 /api/trpc 的请求，站内 tRPC 始终同源不放行；只有 origin 命中 apiAllowedOrigins 才回写 Allow-Origin 与 credentials，白名单为空等于全部拒绝；OPTIONS 一律 204 空响应

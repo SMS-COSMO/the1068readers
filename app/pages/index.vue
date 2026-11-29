@@ -1,195 +1,106 @@
 <template>
-  <main
-    class="mx-auto flex max-w-screen-sm flex-col gap-4 p-5 lg:mx-auto lg:grid lg:h-screen lg:max-w-screen-xl lg:grid-cols-2 lg:gap-8 lg:p-10"
-  >
-    <section class="flex flex-col gap-3 lg:self-center">
-      <LogosCombined class="w-full" />
-
-      <div class="grid grid-cols-2 gap-3">
-        <div class="grid grid-rows-2 gap-3">
-          <Button class="block h-full items-center gap-2" variant="outline">
-            <div class="text-xs">
-              本周已收集歌曲
-            </div>
-            <div class="text-2xl font-bold">
-              {{ songList?.length || 0 }}
-            </div>
-          </Button>
-          <TimeAvailabilityDialog>
-            <TimeAvailability is-card />
-          </TimeAvailabilityDialog>
-        </div>
-        <ClientOnly>
-          <template #fallback>
-            <Button class="size-full text-xl font-bold" :disabled="!canSubmit">
-              <Icon name="lucide:music-4" size="26" />
-              投稿
-            </Button>
-          </template>
-          <SongSubmitDialog>
-            <Button class="size-full text-xl font-bold" :disabled="!canSubmit">
-              <Icon name="lucide:music-4" size="26" />
-              投稿
-            </Button>
-          </SongSubmitDialog>
-        </ClientOnly>
-      </div>
-
-      <div class="grid grid-cols-3 gap-3">
-        <HomeRule>
-          <Button variant="outline">
-            <Icon name="lucide:circle-help" />
-            <span>
-              规则介绍
-            </span>
-          </Button>
-        </HomeRule>
-
+  <main class="mx-auto flex max-w-screen-lg flex-col gap-6 p-5 lg:p-10">
+    <header class="flex flex-wrap items-center gap-3">
+      <LogosThe1068readers class="h-7 w-auto" />
+      <span class="text-sm text-muted-foreground">书评后台</span>
+      <div class="ml-auto flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" class="gap-1" @click="navigateTo('/stats')">
+          <Icon name="lucide:chart-column" size="16" />
+          数据统计
+        </Button>
         <HomeAboutUs>
-          <Button variant="outline" class="w-full">
-            <Icon name="lucide:info" />
+          <Button variant="outline" size="sm" class="gap-1">
+            <Icon name="lucide:info" size="16" />
             关于我们
           </Button>
         </HomeAboutUs>
-
-        <Button variant="outline" class="w-full" @click="navigateTo('/stats')">
-          <Icon name="lucide:chart-column" />
-          数据统计
+        <DarkModeToggle />
+        <Button v-if="isAdmin" variant="outline" size="sm" class="gap-1" @click="navigateTo('/admin')">
+          <Icon name="lucide:user-cog" size="16" />
+          管理
+        </Button>
+        <Button variant="outline" size="sm" class="gap-1" @click="logout">
+          <Icon name="lucide:log-out" size="16" />
+          登出
         </Button>
       </div>
+    </header>
 
-      <div class="mt-4 flex items-center gap-4">
-        <Avatar>
-          <Icon name="lucide:circle-user" size="20" />
-        </Avatar>
-
-        <div class="flex flex-col">
-          <span>{{ userStore.name }}</span>
-          <span class="text-xs text-muted-foreground">
-            {{ userStore.id }}
-          </span>
-        </div>
-
-        <div class="ml-auto flex gap-2">
-          <DarkModeToggle />
-          <Button v-if="userStore.permissions.includes('admin')" variant="outline" size="sm" class="gap-1" @click="navigateTo('/admin')">
-            <Icon name="lucide:user-cog" />
-            管理
-          </Button>
-          <Button variant="outline" size="sm" class="gap-1" @click="logout">
-            <Icon name="lucide:log-out" />
-            登出
-          </Button>
-        </div>
-      </div>
+    <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Card v-for="stat in overview" :key="stat.label">
+        <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardTitle class="text-sm font-medium">
+            {{ stat.label }}
+          </CardTitle>
+          <Icon :name="stat.icon" class="text-muted-foreground" />
+        </CardHeader>
+        <CardContent class="flex items-end gap-5">
+          <div class="flex flex-col">
+            <span class="text-2xl font-bold leading-none">{{ stat.posts }}</span>
+            <span class="mt-1 text-xs text-muted-foreground">书评</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-bold leading-none">{{ stat.comments }}</span>
+            <span class="mt-1 text-xs text-muted-foreground">评论</span>
+          </div>
+        </CardContent>
+      </Card>
     </section>
 
-    <section class="lg:overflow-auto lg:px-4">
-      <Tabs v-model="selectedTab" default-value="list">
-        <div class="sticky top-0 z-50 -mx-5 bg-background px-5 pt-4 lg:m-0 lg:p-0">
-          <TabsList class="grid grid-cols-3">
-            <TabsTrigger value="list">
-              本周投稿
-            </TabsTrigger>
-            <TabsTrigger value="arrangement">
-              歌单
-            </TabsTrigger>
-            <TabsTrigger value="mine">
-              我的投稿
-            </TabsTrigger>
-          </TabsList>
-          <div v-if="selectedTab === 'list'" class="relative mt-1 w-full items-center bg-background">
-            <Input id="search" v-model="searchPrompt" type="text" placeholder="搜索歌曲" class="pl-8" />
-            <span class="absolute inset-y-0 start-0 flex items-center justify-center pl-3">
-              <Icon name="lucide:search" class="text-muted-foreground" />
-            </span>
-          </div>
-        </div>
-        <TabsContent value="list" class="space-y-3">
-          <SongCard v-for="song in filteredList" :key="song.id" :song />
-        </TabsContent>
-        <TabsContent value="arrangement">
-          <DatePicker
-            v-model="selectedDate"
-            mode="date"
-            view="weekly"
-            borderless
-            expanded
-            title-position="left"
-            is-required
-            :attributes="calendarAttr"
-            :is-dark="isDark"
-            class="mb-4 !bg-background"
-          />
-          <ul class="flex flex-col gap-3">
-            <li v-for="song in arrangementListSongs" :key="song.id">
-              <SongCard :song is-arrangement />
-            </li>
-          </ul>
-        </TabsContent>
-        <TabsContent value="mine" class="space-y-3">
-          <SongCard v-for="song in mySongList" :key="song.id" :song />
-        </TabsContent>
-      </Tabs>
+    <section class="flex flex-wrap items-center gap-3 rounded-lg border p-4">
+      <Button class="gap-1" :disabled="!canSubmit" @click="navigateTo('/submit')">
+        <Icon name="lucide:pen-line" size="16" />
+        投稿书评
+      </Button>
+      <TimeAvailability />
+      <TimeAvailabilityDialog>
+        <Button variant="outline" size="sm">
+          查看开放时间
+        </Button>
+      </TimeAvailabilityDialog>
+      <span v-if="!canSubmit" class="text-xs text-muted-foreground">当前不在投稿开放时间内。</span>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold">
+          我的投稿
+        </h2>
+        <span class="text-xs text-muted-foreground">共 {{ items.length }} 条</span>
+      </div>
+
+      <p v-if="!items.length" class="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        还没有投稿，去写第一篇书评吧。
+      </p>
+
+      <PostSubmissionCard
+        v-for="item in items"
+        :key="`${item.type}-${item.id}`"
+        :item
+        @open="openPost"
+      />
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
-import type { UseFuseOptions } from '@vueuse/integrations/useFuse';
-import type { RouterOutput } from '~~/types';
-import { useFuse } from '@vueuse/integrations/useFuse';
-import { DatePicker } from '@ztl-uwu/v-calendar';
+import type { TSubmission } from '~~/types';
 
 const userStore = useUserStore();
 const { $trpc } = useNuxtApp();
 
-const selectedDate = ref(new Date());
-const isDark = computed(() => useColorMode().preference === 'dark');
+const isAdmin = computed(() => userStore.permissions.includes('admin'));
 
-const { data: songList, suspense: songListSuspense } = useQuery({
-  queryFn: () => $trpc.song.listSafe.query(),
-  queryKey: ['song.listSafe'],
-  refetchInterval: 10000,
-  refetchIntervalInBackground: false,
-});
-
-const { data: mySongList, suspense: mySongListSuspense } = useQuery({
-  queryFn: () => $trpc.song.listMine.query(),
-  queryKey: ['song.listMine'],
+const { data: dashboard, suspense: dashboardSuspense } = useQuery({
+  queryFn: () => $trpc.post.dashboard.query(),
+  queryKey: ['post.dashboard'],
 });
 
 const { data: canSubmit, suspense: canSubmitSuspense } = useQuery({
-  queryFn: () => $trpc.song.canSubmit.query(),
-  queryKey: ['song.canSubmit'],
+  queryFn: () => $trpc.post.canSubmit.query(),
+  queryKey: ['post.canSubmit'],
   refetchInterval: 10000,
   refetchIntervalInBackground: false,
-});
-
-const { data: arrangementList, suspense: arrangementListSuspense } = useQuery({
-  queryFn: () => $trpc.arrangements.listSafe.query(),
-  queryKey: ['arrangements.listSafe'],
-  refetchIntervalInBackground: false,
-});
-
-function getDateString(date: Date) {
-  return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
-}
-
-const arrangementListSongs = computed(
-  () => arrangementList.value?.find(e => e.date === getDateString(selectedDate.value))?.songs || [],
-);
-
-const calendarAttr = computed(() => {
-  const res = [];
-  for (const arrangement of arrangementList.value ?? []) {
-    res.push({
-      dot: true,
-      dates: new Date(arrangement.date),
-    });
-  }
-
-  return res;
 });
 
 if (!userStore.loggedIn) {
@@ -197,13 +108,74 @@ if (!userStore.loggedIn) {
 } else {
   try {
     await $trpc.user.tokenValidity.query();
-    await songListSuspense();
+    await dashboardSuspense();
     await canSubmitSuspense();
-    await mySongListSuspense();
-    await arrangementListSuspense();
   } catch {
     navigateTo('/login');
   }
+}
+
+const overview = computed(() => {
+  const global = dashboard.value?.global;
+  const mine = dashboard.value?.mine;
+
+  return [
+    {
+      label: '全站投稿',
+      icon: 'lucide:library',
+      posts: global?.postCount ?? 0,
+      comments: global?.commentCount ?? 0,
+    },
+    {
+      label: '我的投稿',
+      icon: 'lucide:user',
+      posts: mine?.postCount ?? 0,
+      comments: mine?.commentCount ?? 0,
+    },
+    {
+      label: '全站审核队列',
+      icon: 'lucide:clipboard-list',
+      posts: global?.pendingPostCount ?? 0,
+      comments: global?.pendingCommentCount ?? 0,
+    },
+    {
+      label: '我的审核中',
+      icon: 'lucide:clock',
+      posts: mine?.pendingPostCount ?? 0,
+      comments: mine?.pendingCommentCount ?? 0,
+    },
+  ];
+});
+
+const items = computed<TSubmission[]>(() => {
+  const posts = (dashboard.value?.posts ?? []).map(post => ({
+    type: 'post' as const,
+    id: post.id,
+    title: post.title,
+    state: post.state,
+    reason: post.rejectMessage,
+    time: post.createdAt.getTime(),
+    commentCount: post.commentCount,
+    likeCount: post.likeCount,
+  }));
+
+  const comments = (dashboard.value?.comments ?? []).map(comment => ({
+    type: 'comment' as const,
+    id: comment.id,
+    postId: comment.postId,
+    postTitle: comment.postTitle,
+    content: comment.content,
+    state: comment.state,
+    reason: comment.rejectMessage,
+    time: comment.createdAt.getTime(),
+    likeCount: comment.likeCount,
+  }));
+
+  return [...posts, ...comments].sort((a, b) => b.time - a.time);
+});
+
+function openPost(id: number) {
+  navigateTo(`/post/${id}`);
 }
 
 function logout() {
@@ -211,23 +183,4 @@ function logout() {
   toast.success('登出成功');
   navigateTo('/login');
 }
-
-type TLists = RouterOutput['song']['listSafe'];
-
-const fuseOptions: UseFuseOptions<TLists[0]> = {
-  fuseOptions: {
-    keys: ['name', 'creator'],
-    shouldSort: true,
-  },
-  matchAllWhenSearchEmpty: true,
-};
-
-const searchPrompt = ref('');
-const fuse = songList.value === undefined
-  ? useFuse<TLists[0]>(searchPrompt, [], fuseOptions)
-  : useFuse<TLists[0]>(searchPrompt, songList, fuseOptions);
-
-const filteredList = computed<TLists>(() => fuse.results.value.map(e => e.item));
-
-const selectedTab = ref<'list' | 'arrangement' | 'mine'>('list');
 </script>

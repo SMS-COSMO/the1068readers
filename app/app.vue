@@ -10,10 +10,10 @@
 import '@ztl-uwu/v-calendar/style.css';
 
 useSeoMeta({
-  title: 'the1068fm 点歌系统',
-  description: 'the1068fm 点歌系统 Made by COSMO.',
-  ogTitle: 'the1068fm 点歌系统',
-  ogDescription: 'the1068fm 点歌系统 Made by COSMO.',
+  title: 'the1068readers 书评系统',
+  description: 'the1068readers 书评系统 Made by COSMO.',
+  ogTitle: 'the1068readers 书评系统',
+  ogDescription: 'the1068readers 书评系统 Made by COSMO.',
   ogImage: '/og-image.png',
 });
 </script>
