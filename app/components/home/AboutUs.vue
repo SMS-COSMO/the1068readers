@@ -16,7 +16,7 @@
         </DialogHeader>
 
         <LogosThe1068readers class="mx-auto w-1/2" />
-        <section class="prose">
+        <section class="prose dark:prose-invert">
           <p>
             <em>the1068readers</em> 是由 <b>COSMO 智慧校园平台运研中心</b> 为 <b>风华子衿广播站</b> 开发的一体化书评系统，包含书评投稿、书籍信息管理、内容审核、评论与点赞等功能。
           </p>
@@ -29,7 +29,7 @@
           </p>
         </section>
         <LogosCosmo class="mx-auto w-4/5" />
-        <section class="prose">
+        <section class="prose dark:prose-invert">
           <p>
             <b>COSMO 智慧校园平台运研中心</b> 是深圳中学八大校级学生组织之一，也是最年轻的校级学生组织之一。欢迎大家通过下方链接关注我们！
           </p>

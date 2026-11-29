@@ -35,6 +35,26 @@ export function readId(value: string | undefined): number | undefined {
 }
 
 /**
+ * 读取 JSON 请求体。
+ * 部分客户端发送 JSON 字符串但忘记带 Content-Type: application/json，
+ * 此时 readBody 会把原文当字符串返回，这里再做一次解析兜底。
+ */
+export async function readJsonBody(event: H3Event): Promise<unknown> {
+  const body = await readBody(event);
+  if (typeof body !== 'string')
+    return body;
+  try {
+    return JSON.parse(body);
+  } catch {
+    return body;
+  }
+}
+
+export function isJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
  * 对外 API 的当前用户：优先读 Cookie `client_token`，其次读 `Authorization`。
  * 未携带或令牌无效时返回 undefined（匿名访问）。
  */

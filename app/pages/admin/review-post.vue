@@ -8,6 +8,20 @@
           <Badge variant="secondary" class="ml-auto">
             {{ postList?.length ?? 0 }}
           </Badge>
+          <Button
+            variant="ghost"
+            size="icon"
+            class="ml-1 size-7"
+            :disabled="isFetching"
+            aria-label="刷新待审核书评"
+            @click="refetch()"
+          >
+            <Icon
+              name="lucide:refresh-cw"
+              size="15"
+              :class="{ 'animate-spin': isFetching }"
+            />
+          </Button>
         </div>
 
         <TransitionGroup name="list" tag="ul" class="flex flex-col gap-3 p-4">
@@ -59,7 +73,7 @@ const layout = useCookie<number[]>('review-post-resizable:layout', {
   default: () => [35, 65],
 });
 
-const { data: postList, suspense } = useQuery({
+const { data: postList, suspense, refetch, isFetching } = useQuery({
   queryFn: () => $trpc.review.listPosts.query(),
   queryKey: ['review.posts'],
   refetchOnWindowFocus: false,

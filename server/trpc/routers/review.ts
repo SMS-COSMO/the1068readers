@@ -1,4 +1,4 @@
-import { asc, desc, eq } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '~~/server/db';
 import { comments, postBooks, posts } from '~~/server/db/schema';
@@ -11,7 +11,7 @@ export const reviewRouter = router({
     .query(async () => {
       return await db.query.posts.findMany({
         where: eq(posts.state, 'pending'),
-        orderBy: desc(posts.createdAt),
+        orderBy: asc(posts.createdAt),
         with: {
           author: {
             columns: { id: true, uid: true, name: true },
@@ -29,7 +29,7 @@ export const reviewRouter = router({
     .query(async () => {
       return await db.query.comments.findMany({
         where: eq(comments.state, 'pending'),
-        orderBy: desc(comments.createdAt),
+        orderBy: asc(comments.createdAt),
         with: {
           author: {
             columns: { id: true, uid: true, name: true },

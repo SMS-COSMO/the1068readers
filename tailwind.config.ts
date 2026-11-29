@@ -3,7 +3,7 @@ import typography from '@tailwindcss/typography';
 import animate from 'tailwindcss-animate';
 
 export default {
-  darkMode: ['class', 'class'],
+  darkMode: 'class',
   safelist: ['dark'],
   prefix: '',
   content: [],

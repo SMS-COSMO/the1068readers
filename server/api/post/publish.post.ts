@@ -1,11 +1,10 @@
 import { eq } from 'drizzle-orm';
-import { postFormSchema } from '~~/constants/validation';
 import { db } from '~~/server/db';
 import { posts } from '~~/server/db/schema';
-import { apiFail, apiOk, getApiViewer } from '~~/server/utils/api';
+import { apiFail, apiOk, getApiViewer, isJsonObject, readJsonBody } from '~~/server/utils/api';
 import { serializeBasicPosts } from '~~/server/utils/content';
 import { containsBlockWords } from '~~/server/utils/moderation';
-import { createPost, postTextFields } from '~~/server/utils/post-service';
+import { createPost, postTextFields, publishPostSchema } from '~~/server/utils/post-service';
 import { fitsInTime } from '~~/server/utils/time-window';
 
 export default defineEventHandler(async (event) => {
@@ -13,8 +12,11 @@ export default defineEventHandler(async (event) => {
   if (!viewer)
     return apiFail(event, 401, '用户未登录');
 
-  const body = await readBody(event);
-  const parsed = postFormSchema.safeParse(body);
+  const body = await readJsonBody(event);
+  if (!isJsonObject(body))
+    return apiFail(event, 400, '请求体必须是 JSON 对象（请设置 Content-Type: application/json）');
+
+  const parsed = publishPostSchema.safeParse(body);
   if (!parsed.success)
     return apiFail(event, 400, parsed.error.issues[0]?.message ?? '请求参数错误');
 

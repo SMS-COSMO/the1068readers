@@ -1,7 +1,7 @@
 <template>
   <main class="mx-auto flex max-w-screen-lg flex-col gap-6 p-5 lg:p-10">
     <header class="flex flex-wrap items-center gap-3">
-      <LogosThe1068readers class="h-7 w-auto" />
+      <LogosCombined class="h-7 w-auto shrink-0" />
       <span class="text-sm text-muted-foreground">书评后台</span>
       <div class="ml-auto flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" class="gap-1" @click="navigateTo('/stats')">
@@ -66,7 +66,23 @@
         <h2 class="text-lg font-semibold">
           我的投稿
         </h2>
-        <span class="text-xs text-muted-foreground">共 {{ items.length }} 条</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-muted-foreground">共 {{ items.length }} 条</span>
+          <Button
+            variant="outline"
+            size="sm"
+            class="gap-1"
+            :disabled="isRefreshingMine"
+            @click="refreshMine()"
+          >
+            <Icon
+              name="lucide:refresh-cw"
+              size="14"
+              :class="{ 'animate-spin': isRefreshingMine }"
+            />
+            刷新
+          </Button>
+        </div>
       </div>
 
       <p v-if="!items.length" class="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
@@ -91,7 +107,7 @@ const { $trpc } = useNuxtApp();
 
 const isAdmin = computed(() => userStore.permissions.includes('admin'));
 
-const { data: dashboard, suspense: dashboardSuspense } = useQuery({
+const { data: dashboard, suspense: dashboardSuspense, refetch: refreshMine, isFetching: isRefreshingMine } = useQuery({
   queryFn: () => $trpc.post.dashboard.query(),
   queryKey: ['post.dashboard'],
 });

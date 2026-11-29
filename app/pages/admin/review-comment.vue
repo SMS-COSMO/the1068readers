@@ -8,6 +8,20 @@
           <Badge variant="secondary" class="ml-auto">
             {{ commentList?.length ?? 0 }}
           </Badge>
+          <Button
+            variant="ghost"
+            size="icon"
+            class="ml-1 size-7"
+            :disabled="isFetching"
+            aria-label="刷新待审核评论"
+            @click="refetch()"
+          >
+            <Icon
+              name="lucide:refresh-cw"
+              size="15"
+              :class="{ 'animate-spin': isFetching }"
+            />
+          </Button>
         </div>
 
         <TransitionGroup name="list" tag="ul" class="flex flex-col gap-3 p-4">
@@ -41,7 +55,7 @@
 
     <ResizablePanel id="review-comment-resizable-panel-2" :default-size="layout[1]">
       <ScrollArea class="h-[calc(100svh-4rem)]">
-        <AdminCommentReview v-if="selectedComment" :comment="selectedComment" />
+        <AdminPostCommentReview v-if="selectedComment" :comment="selectedComment" />
         <div v-else class="flex h-[calc(100svh-8rem)] items-center justify-center text-sm text-muted-foreground">
           选择左侧的评论查看内容。
         </div>
@@ -62,7 +76,7 @@ const layout = useCookie<number[]>('review-comment-resizable:layout', {
   default: () => [35, 65],
 });
 
-const { data: commentList, suspense } = useQuery({
+const { data: commentList, suspense, refetch, isFetching } = useQuery({
   queryFn: () => $trpc.review.listComments.query(),
   queryKey: ['review.comments'],
   refetchOnWindowFocus: false,

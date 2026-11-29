@@ -23,7 +23,7 @@ export type TPostCategory = (typeof postCategories)[number];
  *
  * @example ['https://review.example.com', 'http://localhost:3001']
  */
-export const apiAllowedOrigins: string[] = [];
+export const apiAllowedOrigins: string[] = ['https://localhost:3000'];
 
 export const permissionNames: ({ value: TPermission; label: string; icon: string })[] = [
   { value: 'login', label: '登录', icon: 'lucide:log-in' },

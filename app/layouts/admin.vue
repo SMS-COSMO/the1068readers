@@ -4,7 +4,9 @@
       <SidebarHeader class="h-16 border-b">
         <SidebarMenu>
           <SidebarMenuItem>
-            <LogosThe1068readers class="size-full cursor-pointer px-8" @click="navigateTo('/')" />
+            <div class="flex h-10 items-center justify-center">
+              <LogosThe1068readers class="h-full w-auto cursor-pointer" @click="navigateTo('/')" />
+            </div>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>

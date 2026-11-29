@@ -1,7 +1,22 @@
 import type { TPostForm } from '~~/constants/validation';
 import { and, eq } from 'drizzle-orm';
+import { z } from 'zod';
+import { postCategories } from '~~/constants';
+import { postFormSchema } from '~~/constants/validation';
 import { db } from '../db';
 import { postBooks, posts } from '../db/schema';
+
+/**
+ * 对外 API 的发布书评入参。
+ * 接口文档里 category 是 string[]（且只能选一个），这里同时兼容裸字符串并归一成单值。
+ */
+export const publishPostSchema = postFormSchema.extend({
+  category: z.union([
+    z.enum(postCategories, { errorMap: () => ({ message: '分类不在预设列表中' }) }),
+    z.array(z.enum(postCategories, { errorMap: () => ({ message: '分类不在预设列表中' }) }))
+      .length(1, '分类只能选择一个'),
+  ]).transform(value => (Array.isArray(value) ? value[0]! : value)),
+});
 
 /** 参与屏蔽词校验的全部文本 */
 export function postTextFields(input: TPostForm): string[] {

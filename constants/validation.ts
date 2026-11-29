@@ -12,10 +12,12 @@ export const postBookSchema = z.object({
   isbn: z.string().trim().max(32, 'ISBN 长度最大为32').optional(),
 });
 
+export const postBooksSchema = z.array(postBookSchema).min(1, '请至少关联一本书').max(10, '最多关联10本书');
+
 export const postFormSchema = z.object({
   title: z.string().trim().min(1, '请输入标题').max(100, '标题长度最大为100'),
   category: z.enum(postCategories),
-  book: z.array(postBookSchema).min(1, '请至少关联一本书').max(10, '最多关联10本书'),
+  book: postBooksSchema,
   content: z.string().trim().min(1, '请输入书评内容').max(20000, '书评内容长度最大为20000'),
 });
 

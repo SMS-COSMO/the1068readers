@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <div class="prose prose-sm max-w-none whitespace-pre-wrap dark:prose-invert">
+    <div class="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
       {{ content }}
     </div>
   </article>

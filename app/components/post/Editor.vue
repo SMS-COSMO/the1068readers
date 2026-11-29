@@ -43,14 +43,14 @@
       </div>
 
       <div
-        v-for="(book, index) in values.book"
+        v-for="(book, index) in books"
         :key="index"
         class="flex flex-col gap-3 rounded-lg border p-4"
       >
         <div class="flex items-center justify-between">
           <span class="text-xs text-muted-foreground">书籍 {{ index + 1 }}</span>
           <Button
-            v-if="values.book.length > 1"
+            v-if="books.length > 1"
             type="button"
             variant="ghost"
             size="icon"
@@ -106,7 +106,10 @@
 <script setup lang="ts">
 import type { TPostForm } from '~~/constants/validation';
 import { postCategories } from '~~/constants';
-import { postFormSchema } from '~~/constants/validation';
+import { postBooksSchema, postFormSchema } from '~~/constants/validation';
+
+type TFormFields = Omit<TPostForm, 'book'>;
+type TBookForm = TPostForm['book'][number];
 
 const props = defineProps<{
   initialValue?: TPostForm;
@@ -116,46 +119,51 @@ const props = defineProps<{
 
 const emit = defineEmits<{ (e: 'submit', value: TPostForm): void }>();
 
-function emptyBook() {
+function emptyBook(): TBookForm {
   return { name: '', author: '', publisher: '', isbn: '' };
 }
 
-const initialValues: TPostForm = props.initialValue ?? {
-  title: '',
-  category: postCategories[0],
-  book: [emptyBook()],
-  content: '',
-};
+// vee-validate 返回的 values 是只读的，书籍数组单独维护，提交时再与标量字段合并
+const books = ref<TBookForm[]>(
+  props.initialValue
+    ? props.initialValue.book.map(book => ({ ...book }))
+    : [emptyBook()],
+);
 
-const { handleSubmit, values, errors } = useForm<TPostForm>({
-  validationSchema: toTypedSchema(postFormSchema),
-  initialValues,
+const { handleSubmit } = useForm<TFormFields>({
+  validationSchema: toTypedSchema(postFormSchema.omit({ book: true })),
+  initialValues: {
+    title: props.initialValue?.title ?? '',
+    category: props.initialValue?.category ?? postCategories[0],
+    content: props.initialValue?.content ?? '',
+  },
 });
 
 function addBook() {
-  values.book.push(emptyBook());
+  books.value.push(emptyBook());
 }
 
 function removeBook(index: number) {
-  values.book.splice(index, 1);
+  books.value.splice(index, 1);
 }
 
-const bookError = computed(() => {
-  const error = errors.value.book;
-  if (!error)
-    return '';
-  return typeof error === 'string' ? error : '请完整填写书籍信息';
-});
+const bookError = ref('');
+
+watch(books, () => {
+  bookError.value = '';
+}, { deep: true });
 
 const onSubmit = handleSubmit((formValues) => {
+  const parsed = postBooksSchema.safeParse(books.value);
+  if (!parsed.success) {
+    bookError.value = parsed.error.issues[0]?.message ?? '请完整填写书籍信息';
+    return;
+  }
+
+  bookError.value = '';
   emit('submit', {
     ...formValues,
-    book: formValues.book.map(book => ({
-      name: book.name.trim(),
-      author: book.author.trim(),
-      publisher: book.publisher.trim(),
-      isbn: book.isbn?.trim() ?? '',
-    })),
+    book: parsed.data,
   });
 });
 </script>

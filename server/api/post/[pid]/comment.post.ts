@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import { commentFormSchema } from '~~/constants/validation';
 import { db } from '~~/server/db';
 import { comments, posts } from '~~/server/db/schema';
-import { apiFail, apiOk, getApiViewer, readId } from '~~/server/utils/api';
+import { apiFail, apiOk, getApiViewer, isJsonObject, readId, readJsonBody } from '~~/server/utils/api';
 import { serializeComments } from '~~/server/utils/content';
 import { containsBlockWords } from '~~/server/utils/moderation';
 
@@ -15,7 +15,10 @@ export default defineEventHandler(async (event) => {
   if (!viewer)
     return apiFail(event, 401, '用户未登录');
 
-  const body = await readBody(event);
+  const body = await readJsonBody(event);
+  if (!isJsonObject(body))
+    return apiFail(event, 400, '请求体必须是 JSON 对象（请设置 Content-Type: application/json）');
+
   const parsed = commentFormSchema.safeParse(body);
   if (!parsed.success)
     return apiFail(event, 400, parsed.error.issues[0]?.message ?? '请求参数错误');
