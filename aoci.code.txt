@@ -47,12 +47,12 @@ TimeEditForm.vue[DU6S]: F:编辑开放时间表单，可改名、切换启用与
 TablePermission.vue[DI6S]: F:用户权限编辑弹窗，以开关列表增删权限并整体提交 user.editPermission | R:- | A:依赖 TPermission 类型与 constants 里的 permissionNames | S:勾选状态保存在本地副本数组，弹窗关闭即回滚为传入的 permissions，未点确认不生效
 
 ===/<repository>/app/components/home/===
-AboutUs.vue[CU4T]: F:关于我们弹窗，介绍 the1068readers 书评系统与 COSMO 团队并提供微信、GitHub 等外链 | R:code:app/components/logos/the1068readers.vue, code:app/components/logos/cosmo.vue | A:- | S:包在 ClientOnly 中并以 fallback 渲染触发插槽，SSR 首屏不输出弹窗内容；两段 prose 必须带 dark:prose-invert，否则深色下正文是深灰
+AboutUs.vue[CU4T]: F:关于我们弹窗，介绍 the1068readers 书评系统、COSMO 团队与上游 the1068fm 项目并提供微信、GitHub 等外链 | R:code:app/components/logos/the1068readers.vue, code:app/components/logos/cosmo.vue | A:- | S:包在 ClientOnly 中并以 fallback 渲染触发插槽，SSR 首屏不输出弹窗内容；两段 prose 必须带 dark:prose-invert，否则深色下正文是深灰
 
 ===/<repository>/app/components/logos/===
-combined.vue[CU4T]: F:组合标识组件，按明暗模式渲染 public/brands 下的 logo-combined-dark 与 logo-combined-light 两张 SVG | R:code:app/components/logos/the1068readers.vue | A:defineOptions、$attrs 转发 | S:资源路径指向 /brands/logo-combined-*.svg；两套 img 同为根节点需 $attrs 转发；文案与字形由 SVG 源文件决定，改字要同时覆盖 brands/ 与 public/brands/ 两份
-cosmo.vue[CU2T]: F:COSMO 团队标识的静态 SVG 图形 | R:- | A:- | S:-
-the1068readers.vue[CU4T]: F:项目文字标识组件，按明暗模式渲染 public/brands 下的 logo-dark 与 logo-light 两张 SVG | R:code:app/components/logos/combined.vue | A:defineOptions、$attrs 转发 | S:资源路径指向 /brands/logo-dark.svg 与 /brands/logo-light.svg；两套 img 同为根节点，需 inheritAttrs:false 并把 $attrs 绑到两个 img，否则父组件的尺寸类与点击会丢失
+combined.vue[CU4T]: F:组合标识组件，内联 SVG：the1068.readers 加叉号加读书月，黑色部分随明暗主题切换 | R:code:app/components/logos/the1068readers.vue | A:- | S:文字、叉号与读书月都用 currentColor，根节点 text-black dark:text-white；内联内容需与 public/brands/logo-combined-*.svg 保持同步
+cosmo.vue[CU4T]: F:COSMO 团队标识组件，内联 SVG：蓝色品牌图形，黑色部分随明暗主题切换 | R:- | A:- | S:黑色 path 用 currentColor 配合根节点 text-black dark:text-white，深色下变白；#022550、#1A5088、#0961B9、#4BA5FB 等蓝色填充保持不变
+the1068readers.vue[CU4T]: F:项目文字标识组件，内联 SVG：serif the1068. 加渐变 sans readers，黑色部分随明暗主题切换 | R:code:app/components/logos/combined.vue | A:- | S:黑色填充为 currentColor 且根节点带 text-black dark:text-white，深色下自动变白；SVG 已内联，public/brands 下仍保留同名文件但组件不再引用，改图要两处同步
 
 ===/<repository>/app/components/time/===
 Availability.vue[CB6T]: F:投稿状态指示器：isCard 为真时渲染渐变卡片、否则渲染圆点加文字行，用 time.currently 查询结果是否存在映射为开放或关闭 | R:- | A:props isCard、time.currently 查询、状态文案与配色映射表 | S:props 里声明的 showButton 从未被使用，形态只由 isCard 决定；state 运行时只有 can 与 cannot 两值，配色表中的 unknown 分支不可达
@@ -427,7 +427,7 @@ vue-query.ts[ID6T]: F:注册 TanStack Query 插件：设定默认 staleTime 与�
 user.ts[CI7T]: F:用户会话 store：保存登录令牌、学号、姓名、权限与过期时间，提供登录登出与 isLoggedIn 判定 | R:code:app/middleware/auth.global.ts, code:app/pages/login.vue, code:app/plugins/trpc.ts | A:loggedIn、accessToken、permissions、login、logout、isLoggedIn | S:用 pinia-plugin-persistedstate 存到 cookie，maxAge 为 30 天；logout 只清本地状态不通知服务端吊销；isLoggedIn 只看 expiresAt 是否已过，不请求后端校验
 
 ===/<repository>/constants/===
-index.ts[CG5T]: F:全站共享常量：书评分类预设、对外 API 跨域白名单、权限名与图标列表、后台路由段到面包屑标题的映射 | R:code:constants/validation.ts, code:server/middleware/cors.ts, code:app/components/admin/user/TablePermission.vue, code:app/layouts/admin.vue | A:postCategories, apiAllowedOrigins, permissionNames, breadCrumb, TPostCategory | S:postCategories 是前端选择器、后端校验与对外 API 的唯一分类来源，新增分类只改这里；apiAllowedOrigins 需写完整 origin 且不含末尾斜杠，当前填的是本地联调地址，发布前换成正式展示站；permissionNames 顺序即权限面板展示顺序，新增权限还要同步 TPermission 类型
+index.ts[CG5T]: F:全站共享常量：书评分类预设、对外 API 跨域白名单、权限名与图标列表、后台路由段到面包屑标题的映射 | R:code:constants/validation.ts, code:server/middleware/cors.ts, code:app/components/admin/user/TablePermission.vue, code:app/layouts/admin.vue | A:postCategories, apiAllowedOrigins, permissionNames, breadCrumb, TPostCategory | S:postCategories 是前端选择器、后端校验与对外 API 的唯一分类来源，新增分类只改这里；apiAllowedOrigins 需写完整 origin 且不含末尾斜杠，已配 production 与本地/测试来源，发布前移除测试地址；permissionNames 顺序即权限面板展示顺序，新增权限还要同步 TPermission 类型
 validation.ts[CG6T]: F:投稿与评论的 Zod 校验定义，书籍、书评、评论三类规则由前端表单、站内 tRPC 与对外 REST API 共用 | R:code:constants/index.ts, code:app/components/post/Editor.vue, code:server/trpc/routers/post.ts, code:server/api/post/publish.post.ts, code:server/api/post/[pid]/comment.post.ts | A:postBookSchema, postBooksSchema, postFormSchema, commentFormSchema, TPostForm | S:category 用 z.enum(postCategories) 锁定预设分类；postBooksSchema 单独导出供投稿表单做数组校验；book 为 1 到 10 本且 isbn 可选；标题 100 字、正文 20000 字、评论 2000 字上限，所有字符串先 trim 再校验
 
 ===/<repository>/app/components/admin/post/===
@@ -464,4 +464,4 @@ like.get.ts[EU5T]: F:对外 API：为审核通过的书评点赞，重复点赞�
 contents.get.ts[EU5T]: F:对外 API：把用户的书评与评论合并为按时间倒序的统一内容流并分页，本人可见全部、他人只见审核通过内容 | R:code:server/api/user/[uid].get.ts, code:server/utils/content.ts, code:server/db/schema.ts | A:readPage, serializeBasicPosts, serializeComments, isSelf, PAGE_SIZE | S:本人可见全部与他人仅见 approved 的分支由 isSelf 决定；两类内容各取 page*10 条后内存合并再切片，新内容插入会让后续分页漂移；readPage 传入 Number.MAX_SAFE_INTEGER，不能沿用默认 5 页上限
 
 ===/<repository>/server/middleware/===
-cors.ts[MN6T]: F:对外 API 的 CORS 中间件：仅对白名单 origin 回写跨域响应头，并统一以 204 应答 OPTIONS 预检 | R:code:constants/index.ts, code:server/api/post/latest.get.ts | A:apiAllowedOrigins, getRequestHeader, setResponseHeaders, setResponseStatus | S:只处理 /api/ 下且排除 /api/trpc 的请求，站内 tRPC 始终同源不放行；只有 origin 命中 apiAllowedOrigins 才回写 Allow-Origin 与 credentials，白名单为空等于全部拒绝；OPTIONS 一律 204 空响应
+cors.ts[MN6T]: F:对外 API 的 CORS 中间件：仅对白名单 origin 回写跨域响应头，并统一以 204 应答 OPTIONS 预检 | R:code:constants/index.ts, code:server/api/post/latest.get.ts | A:apiAllowedOrigins, getRequestHeader, setResponseHeaders, setResponseStatus | S:只处理 /api/ 下且排除 /api/trpc 的请求，站内 tRPC 始终同源不放行；Vary: Origin 无条件设置，仅当 origin 命中 apiAllowedOrigins 才回写 Allow-Origin 与 credentials，白名单为空等于全部拒绝；OPTIONS 一律 204 空响应
