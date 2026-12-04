@@ -10,6 +10,10 @@ export default defineEventHandler((event) => {
   if (!path.startsWith('/api/') || path.startsWith('/api/trpc'))
     return;
 
+  // 所有 /api/ 响应都随 Origin 变化：未命中白名单的响应不带 CORS 头，
+  // 若被缓存复用给白名单站点会导致跨域失败，必须显式声明 Vary。
+  setResponseHeaders(event, { Vary: 'Origin' });
+
   const origin = getRequestHeader(event, 'Origin');
   if (origin && apiAllowedOrigins.includes(origin)) {
     setResponseHeaders(event, {
@@ -18,7 +22,6 @@ export default defineEventHandler((event) => {
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Access-Control-Max-Age': '86400',
-      'Vary': 'Origin',
     });
   }
 
