@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-28T14:13:33Z",
-  "updated_at": "2026-11-29T03:44:29Z",
+  "updated_at": "2026-12-04T05:19:51Z",
   "files": {
     ".dockerignore": {
       "role": "index",
@@ -71,9 +71,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "2db834f378d2572b58ec52e65d39dca0c621898fd07757621632d26659ee8b3f",
-      "size": 111670,
-      "normalized_sha256": "2db834f378d2572b58ec52e65d39dca0c621898fd07757621632d26659ee8b3f"
+      "sha256": "31ffbaab1abc5c4bcfd4d81826f620e47461169ed439e345d92b221382046ce9",
+      "size": 111894,
+      "normalized_sha256": "31ffbaab1abc5c4bcfd4d81826f620e47461169ed439e345d92b221382046ce9"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -167,9 +167,9 @@
     },
     "app/components/logos/combined.vue": {
       "role": "index",
-      "sha256": "eabea985b410f54e6de29ffb96ccdb549222a11929edd3e2587e82ea86f99077",
-      "size": 28831,
-      "normalized_sha256": "eabea985b410f54e6de29ffb96ccdb549222a11929edd3e2587e82ea86f99077"
+      "sha256": "a8833e6e224f5b396650df806392ec37bf7af6509b38c90f8f53d8219840b27d",
+      "size": 542,
+      "normalized_sha256": "a8833e6e224f5b396650df806392ec37bf7af6509b38c90f8f53d8219840b27d"
     },
     "app/components/logos/cosmo.vue": {
       "role": "index",
@@ -185,9 +185,9 @@
     },
     "app/components/logos/the1068readers.vue": {
       "role": "index",
-      "sha256": "5ea8ba5e8fa6e707c555b2d9f5b76edd5aa57c0b326dc5692348a8477802f473",
-      "size": 23167,
-      "normalized_sha256": "5ea8ba5e8fa6e707c555b2d9f5b76edd5aa57c0b326dc5692348a8477802f473"
+      "sha256": "a94ddac24100b4a65a21faabf8afecb5c8354d2850e0f3a20c08afa96dca6fc4",
+      "size": 498,
+      "normalized_sha256": "a94ddac24100b4a65a21faabf8afecb5c8354d2850e0f3a20c08afa96dca6fc4"
     },
     "app/components/post/Editor.vue": {
       "role": "index",
@@ -1713,6 +1713,36 @@
       "size": 1460,
       "normalized_sha256": "781ca083feef8bc8fb6512baa09203e044a5a614b2280a7c1d6b6c87d24deeda"
     },
+    "brands/favicon.svg": {
+      "role": "observe",
+      "sha256": "0227865e453c5b6ccc1c4d0c28a1c97dab71df9fd90104452d34928c2f2ae169",
+      "size": 1949,
+      "normalized_sha256": "b6f685ee4c3b425b4f5c78d89644f4fbb47a4d111deb77cba8165c8ca8d3f215"
+    },
+    "brands/logo-combined-dark.svg": {
+      "role": "observe",
+      "sha256": "6d553a0332b419076e2319b94fba2fcc18d97f5d8df0c25cec430aa2a1bf7715",
+      "size": 17283,
+      "normalized_sha256": "d92e55f582b0489a7f3b3bf7ac6439f8f7e380f4c44b38c4d2771ab361bb4799"
+    },
+    "brands/logo-combined-light.svg": {
+      "role": "observe",
+      "sha256": "789870c22369bdc87e935edeeb8df9666c492fca96fdf39eb41a2f1113031e45",
+      "size": 17283,
+      "normalized_sha256": "2d42c0e315ea8f751c801b2580e45d3db1046efc5fac7d811793fcdc93f2a3aa"
+    },
+    "brands/logo-dark.svg": {
+      "role": "observe",
+      "sha256": "f1dd014c360410704229be75126e4d3f75737101e675bc3129770d44c6cc26ea",
+      "size": 15375,
+      "normalized_sha256": "5507a77fb4d137ea49e4fc9a5059b7b23cad6eaae0ede6b364dadd428251604c"
+    },
+    "brands/logo-light.svg": {
+      "role": "observe",
+      "sha256": "4f4cb47534364cbaa6816a7623d96652da4a1f8386eab0f58b64022383614cba",
+      "size": 15375,
+      "normalized_sha256": "d3260e72640168d342849f89f477fe5fd6c0e58c59c01c044aa72e5c46be6d36"
+    },
     "bun.lock": {
       "role": "index",
       "sha256": "7e061d9691fae74d415d1648423202810e2a78fdfc21a288303f869b0f2e7ad3",
@@ -1757,9 +1787,9 @@
     },
     "nuxt.config.ts": {
       "role": "index",
-      "sha256": "264551ab68328203a69f598ecdd5fffd93e71e9e048f8bdc2f2927919c73c77c",
-      "size": 1201,
-      "normalized_sha256": "a6e7f14c15a5d40bdd94583682046b62c50cca05f7010626959f5b473510dd37"
+      "sha256": "1a9c75a5ea32fdafa87fd0d3af7171cf75eb45807d80e6cdc30b2b75437d2fb4",
+      "size": 1475,
+      "normalized_sha256": "b5088df7981ccbd327c7d81944bbac9ef35d25a7a8e02c7033bfe2ad0ffb4bc2"
     },
     "package.json": {
       "role": "index",
@@ -1769,14 +1799,50 @@
     },
     "pnpm-lock.yaml": {
       "role": "observe",
-      "sha256": "295ce216b40798b22aa8b0e71a2184e0ea616f73bba74aa1f991933f44673e17",
-      "size": 550206,
+      "sha256": "21d50adc389f2d86e41f66883a0547ac1c2e2f8fef0bb6c71122f7e3387eb164",
+      "size": 537280,
       "normalized_sha256": "21d50adc389f2d86e41f66883a0547ac1c2e2f8fef0bb6c71122f7e3387eb164"
+    },
+    "pnpm-workspace.yaml": {
+      "role": "index",
+      "sha256": "3029dd1d221271fd8780543a5b4e72d71cb58abc3e0fae9c38faf4644158d5dd",
+      "size": 211,
+      "normalized_sha256": "3029dd1d221271fd8780543a5b4e72d71cb58abc3e0fae9c38faf4644158d5dd"
+    },
+    "public/brands/logo-combined-dark.svg": {
+      "role": "observe",
+      "sha256": "6d553a0332b419076e2319b94fba2fcc18d97f5d8df0c25cec430aa2a1bf7715",
+      "size": 17283,
+      "normalized_sha256": "d92e55f582b0489a7f3b3bf7ac6439f8f7e380f4c44b38c4d2771ab361bb4799"
+    },
+    "public/brands/logo-combined-light.svg": {
+      "role": "observe",
+      "sha256": "789870c22369bdc87e935edeeb8df9666c492fca96fdf39eb41a2f1113031e45",
+      "size": 17283,
+      "normalized_sha256": "2d42c0e315ea8f751c801b2580e45d3db1046efc5fac7d811793fcdc93f2a3aa"
+    },
+    "public/brands/logo-dark.svg": {
+      "role": "observe",
+      "sha256": "f1dd014c360410704229be75126e4d3f75737101e675bc3129770d44c6cc26ea",
+      "size": 15375,
+      "normalized_sha256": "5507a77fb4d137ea49e4fc9a5059b7b23cad6eaae0ede6b364dadd428251604c"
+    },
+    "public/brands/logo-light.svg": {
+      "role": "observe",
+      "sha256": "4f4cb47534364cbaa6816a7623d96652da4a1f8386eab0f58b64022383614cba",
+      "size": 15375,
+      "normalized_sha256": "d3260e72640168d342849f89f477fe5fd6c0e58c59c01c044aa72e5c46be6d36"
     },
     "public/favicon.ico": {
       "role": "index",
       "sha256": "787eafbb663bc7769cd442f5ae825f7ca25c159c8abe992f64c61d61c8a3af36",
       "size": 3168
+    },
+    "public/favicon.svg": {
+      "role": "observe",
+      "sha256": "0227865e453c5b6ccc1c4d0c28a1c97dab71df9fd90104452d34928c2f2ae169",
+      "size": 1949,
+      "normalized_sha256": "b6f685ee4c3b425b4f5c78d89644f4fbb47a4d111deb77cba8165c8ca8d3f215"
     },
     "public/og-image.png": {
       "role": "index",
