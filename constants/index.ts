@@ -25,9 +25,11 @@ export type TPostCategory = (typeof postCategories)[number];
  */
 export const apiAllowedOrigins: string[] = [
   'https://reading.the1068.pictures', // production: frontend url
+  'https://sms-cosmo.github.io', // production: GitHub Pages（SMS-COSMO/the1068reading）
   'http://localhost:3000', // test: local nuxt dev server
-  'https://yykkxx.github.io', // test: frontend testing url
+  'https://yykkxx.github.io', // test: frontend testing url（仓库迁移前的旧地址）
   'http://localhost:4173', // test: local frontend dev server
+  'http://127.0.0.1:4173', // test: local frontend dev server（127.0.0.1）
 ];
 
 export const permissionNames: ({ value: TPermission; label: string; icon: string })[] = [

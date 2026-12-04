@@ -11,7 +11,13 @@ export default defineEventHandler(async (event) => {
   if (!uid)
     return apiFail(event, 400, '参数错误');
 
-  const page = readPage(getQuery(event).page, Number.MAX_SAFE_INTEGER);
+  const query = getQuery(event);
+  const page = readPage(query.page, Number.MAX_SAFE_INTEGER);
+  /* type 是展示站扩展：只取书评或只取评论。不传时保持「混合按时间倒序」的契约行为。
+   * 展示站的「我的投稿」只看书评，混合分页会被评论挤掉旧帖子。 */
+  const type = String(query.type ?? '').trim();
+  const onlyPosts = type === 'post';
+  const onlyComments = type === 'comment';
 
   const user = await db.query.users.findFirst({
     where: eq(users.uid, uid),
@@ -31,28 +37,31 @@ export default defineEventHandler(async (event) => {
     ? eq(comments.authorId, user.id)
     : and(eq(comments.authorId, user.id), eq(comments.state, 'approved'));
 
-  const [postRecords, commentRecords] = await Promise.all([
-    db.query.posts.findMany({
-      where: postWhere,
-      orderBy: [desc(posts.createdAt), desc(posts.id)],
-      limit: take,
-      with: {
-        author: {
-          columns: { uid: true, name: true },
+  const postRecords = onlyComments
+    ? []
+    : await db.query.posts.findMany({
+        where: postWhere,
+        orderBy: [desc(posts.createdAt), desc(posts.id)],
+        limit: take,
+        with: {
+          author: {
+            columns: { uid: true, name: true },
+          },
         },
-      },
-    }),
-    db.query.comments.findMany({
-      where: commentWhere,
-      orderBy: desc(comments.createdAt),
-      limit: take,
-      with: {
-        author: {
-          columns: { uid: true, name: true },
+      });
+
+  const commentRecords = onlyPosts
+    ? []
+    : await db.query.comments.findMany({
+        where: commentWhere,
+        orderBy: desc(comments.createdAt),
+        limit: take,
+        with: {
+          author: {
+            columns: { uid: true, name: true },
+          },
         },
-      },
-    }),
-  ]);
+      });
 
   const [postDtos, commentDtos] = await Promise.all([
     serializeBasicPosts(postRecords, viewer?.id),

@@ -55,21 +55,32 @@ export function isJsonObject(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * 对外 API 的当前用户：优先读 Cookie `client_token`，其次读 `Authorization`。
- * 未携带或令牌无效时返回 undefined（匿名访问）。
+ * 对外 API 的当前用户：优先读 Cookie `client_token`，Cookie 不可用时再读
+ * `Authorization: Bearer`。两者都无效时返回 undefined（匿名访问）。
+ *
+ * 展示站是跨站部署，Cookie 可能被浏览器按第三方 Cookie 策略拦掉，所以
+ * 令牌随请求头走是主路径；这里两个都试，避免旧 Cookie 失效时把有效
+ * Bearer 也一起否掉。
  */
 export async function getApiViewer(event: H3Event): Promise<ApiViewer | undefined> {
-  let token = getCookie(event, 'client_token');
-  if (!token) {
-    const authorization = getRequestHeader(event, 'Authorization');
-    if (authorization)
-      token = authorization.replace(/^Bearer\s+/i, '');
-  }
-  if (!token)
-    return undefined;
+  const tokens: string[] = [];
 
-  const result = await getUserFromToken(token);
-  if ('user' in result)
-    return result.user;
+  const cookieToken = getCookie(event, 'client_token');
+  if (cookieToken)
+    tokens.push(cookieToken);
+
+  const authorization = getRequestHeader(event, 'Authorization');
+  if (authorization) {
+    const bearer = authorization.replace(/^Bearer\s+/i, '');
+    if (bearer && !tokens.includes(bearer))
+      tokens.push(bearer);
+  }
+
+  for (const token of tokens) {
+    const result = await getUserFromToken(token);
+    if ('user' in result)
+      return result.user;
+  }
+
   return undefined;
 }
