@@ -23,7 +23,15 @@ export type TPostCategory = (typeof postCategories)[number];
  *
  * @example ['https://review.example.com', 'http://localhost:3001']
  */
-export const apiAllowedOrigins: string[] = ['https://localhost:3000'];
+export const apiAllowedOrigins: string[] = [
+  // 读书月展示站（GitHub Pages），登录回跳与对外 API 需要跨域
+  'https://yykkxx.github.io',
+  // 本地联调：Nuxt 后台
+  'https://localhost:3000',
+  // 本地联调：读书月静态站（tools/serve.mjs 默认 4173）
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+];
 
 export const permissionNames: ({ value: TPermission; label: string; icon: string })[] = [
   { value: 'login', label: '登录', icon: 'lucide:log-in' },
