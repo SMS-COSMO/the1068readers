@@ -23,7 +23,12 @@ export type TPostCategory = (typeof postCategories)[number];
  *
  * @example ['https://review.example.com', 'http://localhost:3001']
  */
-export const apiAllowedOrigins: string[] = ['https://localhost:3000'];
+export const apiAllowedOrigins: string[] = [
+  'https://reading.the1068.pictures', // production: frontend url
+  'http://localhost:3000', // test: local nuxt dev server
+  'https://yykkxx.github.io', // test: frontend testing url
+  'http://localhost:4173', // test: local frontend dev server
+];
 
 export const permissionNames: ({ value: TPermission; label: string; icon: string })[] = [
   { value: 'login', label: '登录', icon: 'lucide:log-in' },

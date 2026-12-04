@@ -9,6 +9,8 @@ export default defineEventHandler((event) => {
   const path = event.path.split('?')[0] ?? '';
   if (!path.startsWith('/api/') || path.startsWith('/api/trpc'))
     return;
+  
+  setResponseHeaders(event, { 'Vary': 'Origin' });
 
   const origin = getRequestHeader(event, 'Origin');
   if (origin && apiAllowedOrigins.includes(origin)) {
@@ -18,7 +20,6 @@ export default defineEventHandler((event) => {
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Access-Control-Max-Age': '86400',
-      'Vary': 'Origin',
     });
   }
 
