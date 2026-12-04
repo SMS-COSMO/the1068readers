@@ -18,16 +18,17 @@
         <LogosThe1068readers class="mx-auto w-1/2" />
         <section class="prose dark:prose-invert">
           <p>
-            <em>the1068readers</em> 是由 <b>COSMO 智慧校园平台运研中心</b> 为 <b>风华子衿广播站</b> 开发的一体化书评系统，包含书评投稿、书籍信息管理、内容审核、评论与点赞等功能。
+            <em>the1068readers</em> 是 <b>COSMO 智慧校园平台运研中心</b> 为读书月活动开发的书评投稿系统。
           </p>
           <p>
             这个项目的代码是开源的，你可以在
-            <NuxtLink to="https://github.com/SMS-COSMO/the1068fm" class="font-semibold underline underline-offset-4">
+            <NuxtLink to="https://github.com/SMS-COSMO/the1068readers" class="font-semibold underline underline-offset-4">
               <span>这里</span>
             </NuxtLink>
             查看源代码。期待各位同学的反馈！
           </p>
         </section>
+        <!-- <LogosCosmo class="mx-auto w-4/5 bg-white rounded-xl shadow-[0_0_1em_0_#fff]" /> -->
         <LogosCosmo class="mx-auto w-4/5" />
         <section class="prose dark:prose-invert">
           <p>
@@ -36,14 +37,18 @@
         </section>
 
         <div class="flex items-center justify-between text-xs">
-          <span class="text-muted-foreground">Made with ❤️ by <NuxtLink to="https://github.com/ZTL-UwU" class="font-semibold underline underline-offset-4">@ZTL-UwU</NuxtLink> from COSMO</span>
+          <span class="text-muted-foreground">
+            Made by COSMO under the help of AI
+            <br>
+            Upstream the1068fm made with ❤️ by <NuxtLink to="https://github.com/ZTL-UwU" class="font-semibold underline underline-offset-4">@ZTL-UwU</NuxtLink> from COSMO
+          </span>
           <div class="flex gap-2">
             <NuxtLink to="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg2NzUzOTIyOA==&scene=124#wechat_redirect" target="_blank">
               <Button variant="outline" size="icon">
                 <Icon name="tabler:brand-wechat" />
               </Button>
             </NuxtLink>
-            <NuxtLink to="https://github.com/SMS-COSMO/the1068fm" target="_blank">
+            <NuxtLink to="https://github.com/SMS-COSMO/the1068readers" target="_blank">
               <Button variant="outline" size="icon">
                 <Icon name="lucide:github" />
               </Button>
