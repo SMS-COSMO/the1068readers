@@ -19,6 +19,8 @@ export const posts = pgTable('posts', {
   content: text().notNull(),
   /** 预设分类之一，单值存储；对外 API 以单元素数组返回 */
   category: text().notNull(),
+  /** 投稿标签：0–3 个，每个 trim 后 1–12 字；老数据迁移后默认 [] */
+  tags: json().$type<string[]>().notNull().default([]),
   state: text({ enum: ['pending', 'approved', 'rejected'] }).notNull().default('pending'),
   rejectMessage: text(),
   viewCount: integer().notNull().default(0),

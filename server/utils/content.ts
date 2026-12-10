@@ -224,6 +224,7 @@ export async function serializeBasicPosts(records: PostRecord[], viewerId?: stri
       author: toBasicUser(record.author),
       time: record.createdAt.getTime(),
       category: [record.category],
+      tags: record.tags ?? [],
       book: books.get(record.id) ?? [],
       preview: makePreview(record.content),
       viewCount: record.viewCount,

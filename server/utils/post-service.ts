@@ -2,13 +2,14 @@ import type { TPostForm } from '~~/constants/validation';
 import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { postCategories } from '~~/constants';
-import { postFormSchema } from '~~/constants/validation';
+import { postFormSchema, postTagsSchema } from '~~/constants/validation';
 import { db } from '../db';
 import { postBooks, posts } from '../db/schema';
 
 /**
  * 对外 API 的发布书评入参。
  * 接口文档里 category 是 string[]（且只能选一个），这里同时兼容裸字符串并归一成单值。
+ * tags 可选，缺省为 []（对外契约更友好：不传即没有标签）。
  */
 export const publishPostSchema = postFormSchema.extend({
   category: z.union([
@@ -16,7 +17,15 @@ export const publishPostSchema = postFormSchema.extend({
     z.array(z.enum(postCategories, { errorMap: () => ({ message: '分类不在预设列表中' }) }))
       .length(1, '分类只能选择一个'),
   ]).transform(value => (Array.isArray(value) ? value[0]! : value)),
+  tags: postTagsSchema.optional().default([]),
 });
+
+/** 去重 + 清空，保持原顺序；最多 3 个，单标签 1–12 字 */
+export function normalizeTags(input?: string[] | null): string[] {
+  if (!Array.isArray(input))
+    return [];
+  return Array.from(new Set(input.map(tag => tag.trim()).filter(tag => tag.length > 0 && tag.length <= 12))).slice(0, 3);
+}
 
 /** 参与屏蔽词校验的全部文本 */
 export function postTextFields(input: TPostForm): string[] {
@@ -40,6 +49,7 @@ export async function createPost(authorId: string, input: TPostForm): Promise<nu
         title: input.title,
         content: input.content,
         category: input.category,
+        tags: normalizeTags(input.tags),
       })
       .returning({ id: posts.id });
 
@@ -68,10 +78,14 @@ export async function createPost(authorId: string, input: TPostForm): Promise<nu
 export async function updatePost(authorId: string, id: number, input: TPostForm): Promise<boolean> {
   const existing = await db.query.posts.findFirst({
     where: and(eq(posts.id, id), eq(posts.authorId, authorId)),
-    columns: { id: true },
+    columns: { id: true, tags: true },
   });
   if (!existing)
     return false;
+
+  /* 后台编辑不传 tags 时保留原标签，避免编辑其它字段把标签清空；
+   * 显式传 tags（含空数组）则按新值覆盖。 */
+  const tags = input.tags === undefined ? (existing.tags ?? []) : normalizeTags(input.tags);
 
   await db.transaction(async (tx) => {
     await tx
@@ -80,6 +94,7 @@ export async function updatePost(authorId: string, id: number, input: TPostForm)
         title: input.title,
         content: input.content,
         category: input.category,
+        tags,
         state: 'pending',
         rejectMessage: null,
         updatedAt: new Date(),

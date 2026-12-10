@@ -28,6 +28,7 @@ export interface ApiBasicPost {
   author: ApiBasicUser;
   time: number;
   category: string[];
+  tags: string[];
   book: ApiBook[];
   preview: string;
   viewCount: number;

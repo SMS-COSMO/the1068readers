@@ -19,6 +19,17 @@ A simple yet powerful book review system
   <img src="https://contrib.rocks/image?repo=sms-cosmo/the1068readers" />
 </a>
 
+## 部署
+
+数据库结构用 Drizzle 管理，schema 改动随代码一起上线，**部署后必须执行一次迁移**：
+
+```bash
+pnpm db:push
+```
+
+`pnpm db:push` 会按 `server/db/schema.ts` 给已有表补列、改默认值，已存在的数据不受影响。
+例如 `posts.tags` 列（JSON 数组，`notNull().default([])`）上线后，**老数据没有该字段，序列化时自动按 `[]` 返回**，前端在字段未上线或历史数据缺省时均无感降级。
+
 ## License
 
 [GPL v3](./LICENSE) &copy; 2024 the1068fm contributors
