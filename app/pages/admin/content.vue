@@ -87,35 +87,37 @@
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow
-            v-for="item in items"
-            :key="`${item.type}-${item.id}`"
-            class="cursor-pointer"
-            @click="openDetail(item)"
-          >
-            <TableCell class="font-mono text-xs">
-              {{ item.id }}
-            </TableCell>
-            <TableCell>
-              <div class="max-w-md truncate text-sm">
-                {{ item.type === 'post' ? item.title : item.content }}
-              </div>
-            </TableCell>
-            <TableCell class="text-sm">
-              <span v-if="item.reviewer">{{ item.reviewer.name ?? item.reviewer.id }}</span>
-              <span v-else class="text-muted-foreground">未审核</span>
-            </TableCell>
-            <TableCell>
-              <PostState :state="item.state" hide-reason />
-            </TableCell>
-            <TableCell>
-              <div class="max-w-56 truncate text-sm text-muted-foreground">
-                {{ item.rejectMessage || '—' }}
-              </div>
-            </TableCell>
-          </TableRow>
+          <template v-if="items.length">
+            <TableRow
+              v-for="item in items"
+              :key="`${item.type}-${item.id}`"
+              class="cursor-pointer"
+              @click="openDetail(item)"
+            >
+              <TableCell class="font-mono text-xs">
+                {{ item.id }}
+              </TableCell>
+              <TableCell>
+                <div class="max-w-md truncate text-sm">
+                  {{ item.type === 'post' ? item.title : item.content }}
+                </div>
+              </TableCell>
+              <TableCell class="text-sm">
+                <span v-if="item.reviewer">{{ item.reviewer.name ?? item.reviewer.id }}</span>
+                <span v-else class="text-muted-foreground">未审核</span>
+              </TableCell>
+              <TableCell>
+                <PostState :state="item.state" hide-reason />
+              </TableCell>
+              <TableCell>
+                <div class="max-w-56 truncate text-sm text-muted-foreground">
+                  {{ item.rejectMessage || '—' }}
+                </div>
+              </TableCell>
+            </TableRow>
+          </template>
 
-          <TableRow v-if="!items.length">
+          <TableRow v-else>
             <TableCell :colspan="5" class="h-24 text-center text-sm text-muted-foreground">
               {{ isFetching ? '加载中……' : '没有符合条件的内容。' }}
             </TableCell>
