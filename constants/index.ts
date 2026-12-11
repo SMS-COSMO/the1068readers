@@ -40,10 +40,9 @@ export const submissionBannedMessage = `存在 ${forceRejectLimit} 篇及以上�
  */
 export const apiAllowedOrigins: string[] = [
   'https://reading.the1068.pictures', // production: frontend url
-  'https://sms-cosmo.github.io', // production: GitHub Pages（SMS-COSMO/the1068reading）
-  'https://reading-month.pages.dev', // production: COSMO Reading Month on Cloudflare Pages
+  'https://sms-cosmo.github.io', // test: GitHub Pages (SMS-COSMO/the1068reading) testing frontend
+  'https://reading-month.pages.dev', // test: Cloudflare Pages testing frontend
   'http://localhost:3000', // test: local nuxt dev server
-  'https://yykkxx.github.io', // test: frontend testing url（仓库迁移前的旧地址）
   'http://localhost:4173', // test: local frontend dev server
   'http://127.0.0.1:4173', // test: local frontend dev server（127.0.0.1）
 ];
