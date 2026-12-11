@@ -59,6 +59,9 @@
         </Button>
       </TimeAvailabilityDialog>
       <span v-if="banned" class="text-xs text-destructive">{{ bannedMessage }}</span>
+      <span v-else-if="forceRejectedCount > 0" class="text-xs text-amber-600 dark:text-amber-400">
+        {{ forceRejectWarning }}
+      </span>
       <span v-else-if="!canSubmit" class="text-xs text-muted-foreground">当前不在投稿开放时间内。</span>
     </section>
 
@@ -102,7 +105,7 @@
 
 <script setup lang="ts">
 import type { TSubmission } from '~~/types';
-import { submissionBannedMessage } from '~~/constants';
+import { forceRejectLimit, submissionBannedMessage } from '~~/constants';
 
 useHead({ title: '首页' });
 
@@ -126,6 +129,10 @@ const { data: submission, suspense: canSubmitSuspense } = useQuery({
 
 const banned = computed(() => submission.value?.banned ?? false);
 const bannedMessage = submissionBannedMessage;
+const forceRejectedCount = computed(() => submission.value?.forceRejectedCount ?? 0);
+const forceRejectWarning = computed(
+  () => `已有 ${forceRejectedCount.value} 篇投稿被强制驳回，累计 ${forceRejectLimit} 篇将被禁止投稿。`,
+);
 const canSubmit = computed(() => (submission.value?.open ?? false) && !banned.value);
 
 if (!userStore.loggedIn) {

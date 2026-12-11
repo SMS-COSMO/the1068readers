@@ -24,7 +24,13 @@
     </div>
 
     <p v-if="banned" class="rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
-      {{ bannedMessage }}（当前被强制驳回 {{ submission?.forceRejectedCount ?? 0 }} 篇）
+      {{ bannedMessage }}（当前被强制驳回 {{ forceRejectedCount }} 篇）
+    </p>
+    <p
+      v-else-if="forceRejectedCount > 0"
+      class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200"
+    >
+      {{ forceRejectWarning }}
     </p>
     <p v-else-if="!canSubmit" class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
       当前不在投稿开放时间内，暂不接收投稿。
@@ -44,7 +50,7 @@
 
 <script setup lang="ts">
 import type { TPostForm } from '~~/constants/validation';
-import { submissionBannedMessage } from '~~/constants';
+import { forceRejectLimit, submissionBannedMessage } from '~~/constants';
 
 useHead({ title: '投稿书评' });
 
@@ -59,6 +65,10 @@ await suspense();
 
 const banned = computed(() => submission.value?.banned ?? false);
 const bannedMessage = submissionBannedMessage;
+const forceRejectedCount = computed(() => submission.value?.forceRejectedCount ?? 0);
+const forceRejectWarning = computed(
+  () => `已有 ${forceRejectedCount.value} 篇投稿被强制驳回，累计 ${forceRejectLimit} 篇将被禁止投稿。`,
+);
 const canSubmit = computed(() => (submission.value?.open ?? false) && !banned.value);
 
 const { mutate: create, isPending } = useMutation({
