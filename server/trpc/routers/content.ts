@@ -252,7 +252,6 @@ export const contentRouter = router({
         state: input.state,
         rejectMessage: needsReason ? message : null,
         actor: ctx.user,
-        viaContentManage: true,
       });
       if (!applied)
         throw new TRPCError({ code: 'NOT_FOUND', message: '内容不存在' });

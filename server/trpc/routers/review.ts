@@ -81,7 +81,6 @@ export const reviewRouter = router({
         state: 'approved',
         rejectMessage: null,
         actor: ctx.user,
-        viaContentManage: false,
       });
       if (!applied)
         throw new TRPCError({ code: 'NOT_FOUND', message: '书评不存在' });
@@ -100,7 +99,6 @@ export const reviewRouter = router({
         state: 'rejected',
         rejectMessage: input.rejectMessage,
         actor: ctx.user,
-        viaContentManage: false,
       });
       if (!applied)
         throw new TRPCError({ code: 'NOT_FOUND', message: '书评不存在' });
@@ -118,7 +116,6 @@ export const reviewRouter = router({
         state: 'approved',
         rejectMessage: null,
         actor: ctx.user,
-        viaContentManage: false,
       });
       if (!applied)
         throw new TRPCError({ code: 'NOT_FOUND', message: '评论不存在' });
@@ -137,7 +134,6 @@ export const reviewRouter = router({
         state: 'rejected',
         rejectMessage: input.rejectMessage,
         actor: ctx.user,
-        viaContentManage: false,
       });
       if (!applied)
         throw new TRPCError({ code: 'NOT_FOUND', message: '评论不存在' });
