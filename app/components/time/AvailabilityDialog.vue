@@ -29,12 +29,15 @@
 <script setup lang="ts">
 import type { RouterOutput } from '~~/types';
 
-const option = { locales: 'zh-CN' };
+const dayNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
 function getTimeDescription(time: RouterOutput['time']['listSafe'][0]) {
-  if (time.repeats)
-    return `${useDateFormat(time.startAt, '每ddd HH:mm', option).value} - ${useDateFormat(time.endAt, '每ddd HH:mm', option).value}`;
-  else
-    return `${useDateFormat(time.startAt, 'YYYY/MM/DD HH:mm', option).value} - ${useDateFormat(time.endAt, 'YYYY/MM/DD HH:mm', option).value}`;
+  if (time.repeats) {
+    const startDay = dayNames[getZonedParts(time.startAt).weekday % 7];
+    const endDay = dayNames[getZonedParts(time.endAt).weekday % 7];
+    return `每${startDay} ${formatTime(time.startAt)} - 每${endDay} ${formatTime(time.endAt)}`;
+  }
+  return `${formatDate(time.startAt)} ${formatTime(time.startAt)} - ${formatDate(time.endAt)} ${formatTime(time.endAt)}`;
 }
 
 const { $trpc } = useNuxtApp();

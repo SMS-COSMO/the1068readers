@@ -25,7 +25,7 @@
       </div>
     </CardHeader>
     <CardContent class="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-      <span>{{ new Date(item.time).toLocaleString('zh-CN') }}</span>
+      <span>{{ formatDateTime(item.time) }}</span>
       <span v-if="item.type === 'post'" class="flex items-center gap-1">
         <Icon name="lucide:message-circle" size="14" />
         {{ item.commentCount }}

@@ -1,10 +1,12 @@
 import { eq, inArray, sql } from 'drizzle-orm';
 import { db } from '~~/server/db';
 import { commentLikes, comments, postLikes, posts, users } from '~~/server/db/schema';
+import { toTimeZoneDateKey } from '~~/server/utils/time-zone';
 import { adminProcedure, protectedProcedure, router } from '../trpc';
 
+// 按北京时间分桶，避免服务器在 UTC 时把深夜的投稿算到前一天
 function toDateKey(date: Date) {
-  return date.toLocaleDateString('zh-CN');
+  return toTimeZoneDateKey(date);
 }
 
 export const statsRouter = router({

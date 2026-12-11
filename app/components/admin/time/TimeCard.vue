@@ -12,13 +12,13 @@
     <div class="mb-6 mt-4 flex flex-row">
       <span class="px-5 pt-2 lg:px-10">
         <div v-if="time.repeats" class="text-center text-2xl font-bold">
-          {{ `${dayString[time.startAt.getDay()]}` }}
+          {{ dayString[getZonedParts(time.startAt).weekday % 7] }}
         </div>
         <div v-else class="text-center text-2xl font-bold">
-          {{ time.startAt.toLocaleDateString('zh-CN').replaceAll('/', '-') }}
+          {{ formatDate(time.startAt).replaceAll('/', '-') }}
         </div>
         <div class="text-center text-lg">
-          {{ `${time.startAt.getHours().toString().padStart(2, '0')}:${time.startAt.getMinutes().toString().padStart(2, '0')}` }}
+          {{ formatTime(time.startAt) }}
         </div>
       </span>
       <span class="flex flex-grow">
@@ -26,13 +26,13 @@
       </span>
       <span class="px-5 pt-2 lg:px-10">
         <div v-if="time.repeats" class="text-center text-2xl font-bold">
-          {{ `${dayString[time.endAt.getDay()]}` }}
+          {{ dayString[getZonedParts(time.endAt).weekday % 7] }}
         </div>
         <div v-else class="text-center text-2xl font-bold">
-          {{ time.endAt.toLocaleDateString('zh-CN').replaceAll('/', '-') }}
+          {{ formatDate(time.endAt).replaceAll('/', '-') }}
         </div>
         <div class="text-center text-lg">
-          {{ `${time.endAt.getHours().toString().padStart(2, '0')}:${time.endAt.getMinutes().toString().padStart(2, '0')}` }}
+          {{ formatTime(time.endAt) }}
         </div>
       </span>
     </div>

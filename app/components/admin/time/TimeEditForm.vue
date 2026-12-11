@@ -144,6 +144,9 @@ const { handleSubmit, values } = useForm({
   validationSchema: formSchema,
   initialValues: {
     ...time,
+    // 选择器里按北京时间展示，编辑的是北京时间的墙上时间
+    startAt: toPickerDate(time.startAt),
+    endAt: toPickerDate(time.endAt),
   },
 });
 
@@ -174,6 +177,9 @@ const onSubmit = handleSubmit(async (values) => {
   modify({
     id: time.id,
     ...values,
+    // 选择器里填的是北京时间，提交前换算回真实时刻
+    startAt: fromPickerDate(values.startAt),
+    endAt: fromPickerDate(values.endAt),
   });
 });
 </script>

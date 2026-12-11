@@ -14,7 +14,7 @@
   <div class="flex flex-col gap-6 p-6">
     <section class="flex flex-col gap-2">
       <div class="text-xs text-muted-foreground">
-        {{ comment.author?.name ?? '' }} · {{ new Date(comment.createdAt).toLocaleString('zh-CN') }}
+        {{ comment.author?.name ?? '' }} · {{ formatDateTime(comment.createdAt) }}
       </div>
       <p class="whitespace-pre-wrap text-sm">
         {{ comment.content }}

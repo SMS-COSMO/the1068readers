@@ -126,8 +126,8 @@ const { handleSubmit, resetForm, values } = useForm({
   validationSchema: formSchema,
   initialValues: {
     repeats: false,
-    startAt: new Date(),
-    endAt: new Date(),
+    startAt: toPickerDate(new Date()),
+    endAt: toPickerDate(new Date()),
   },
 });
 
@@ -146,6 +146,11 @@ const { mutate, isPending } = useMutation({
 });
 
 const onSubmit = handleSubmit(async (values) => {
-  mutate(values);
+  mutate({
+    ...values,
+    // 选择器里填的是北京时间，提交前换算回真实时刻
+    startAt: fromPickerDate(values.startAt),
+    endAt: fromPickerDate(values.endAt),
+  });
 });
 </script>

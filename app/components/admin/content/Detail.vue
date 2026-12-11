@@ -6,7 +6,7 @@
           {{ item.type === 'post' ? `书评 #${item.id}` : `评论 #${item.id}` }}
         </DialogTitle>
         <DialogDescription>
-          {{ item.author?.name ?? item.author?.id ?? '未知用户' }} · {{ new Date(item.createdAt).toLocaleString('zh-CN') }}
+          {{ item.author?.name ?? item.author?.id ?? '未知用户' }} · {{ formatDateTime(item.createdAt) }}
         </DialogDescription>
       </DialogHeader>
 

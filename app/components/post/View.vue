@@ -6,7 +6,7 @@
       </h1>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span>{{ authorName }}</span>
-        <span>{{ new Date(time).toLocaleString('zh-CN') }}</span>
+        <span>{{ formatDateTime(time) }}</span>
         <Badge variant="secondary">
           {{ category }}
         </Badge>

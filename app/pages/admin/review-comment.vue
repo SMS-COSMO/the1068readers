@@ -38,7 +38,7 @@
                 <span class="truncate">《{{ comment.post.title }}》</span>
                 <div class="flex flex-wrap items-center gap-2">
                   <span>{{ comment.author?.name }}</span>
-                  <span>{{ new Date(comment.createdAt).toLocaleString('zh-CN') }}</span>
+                  <span>{{ formatDateTime(comment.createdAt) }}</span>
                 </div>
               </div>
             </button>

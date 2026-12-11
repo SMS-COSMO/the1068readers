@@ -36,7 +36,7 @@
               </div>
               <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <span>{{ post.author?.name }}</span>
-                <span>{{ new Date(post.createdAt).toLocaleString('zh-CN') }}</span>
+                <span>{{ formatDateTime(post.createdAt) }}</span>
               </div>
             </button>
           </li>

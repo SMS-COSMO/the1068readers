@@ -10,7 +10,7 @@
         </h1>
         <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <PostState :state="detail?.post.state" :reason="detail?.post.rejectMessage" />
-          <span v-if="detail">{{ new Date(detail.post.createdAt).toLocaleString('zh-CN') }}</span>
+          <span v-if="detail">{{ formatDateTime(detail.post.createdAt) }}</span>
           <span class="flex items-center gap-1"><Icon name="lucide:eye" size="13" />{{ detail?.post.viewCount ?? 0 }}</span>
           <span class="flex items-center gap-1"><Icon name="lucide:message-circle" size="13" />{{ detail?.post.commentCount ?? 0 }}</span>
           <span class="flex items-center gap-1"><Icon name="lucide:thumbs-up" size="13" />{{ detail?.post.likeCount ?? 0 }}</span>
@@ -63,7 +63,7 @@
         <div v-for="comment in detail?.comments" :key="comment.id" class="rounded-lg border p-3">
           <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <span>{{ comment.authorName }}</span>
-            <span>{{ new Date(comment.time).toLocaleString('zh-CN') }}</span>
+            <span>{{ formatDateTime(comment.time) }}</span>
           </div>
           <p class="mt-2 whitespace-pre-wrap text-sm">
             {{ comment.content }}

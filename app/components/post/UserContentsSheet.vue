@@ -27,7 +27,7 @@
               <PostState :state="post.state" />
             </div>
             <div class="mt-1 text-xs text-muted-foreground">
-              {{ post.category }} · {{ new Date(post.createdAt).toLocaleString('zh-CN') }}
+              {{ post.category }} · {{ formatDateTime(post.createdAt) }}
             </div>
           </div>
         </section>
@@ -45,7 +45,7 @@
               <PostState :state="comment.state" />
             </div>
             <div class="mt-1 text-xs text-muted-foreground">
-              {{ new Date(comment.createdAt).toLocaleString('zh-CN') }}
+              {{ formatDateTime(comment.createdAt) }}
             </div>
           </div>
         </section>
