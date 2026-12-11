@@ -14,7 +14,7 @@
         <SidebarGroup>
           <SidebarGroupLabel>管理</SidebarGroupLabel>
           <SidebarMenu>
-            <SidebarMenuItem>
+            <SidebarMenuItem v-if="userStore.permissions.includes('admin')">
               <NuxtLink to="/admin">
                 <SidebarMenuButton>
                   <Icon name="lucide:chart-no-axes-column" />
@@ -35,6 +35,14 @@
                 <SidebarMenuButton>
                   <Icon name="lucide:message-square" />
                   <span>评论审核</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </NuxtLink>
+            <NuxtLink v-if="userStore.permissions.includes('content')" to="/admin/content">
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Icon name="lucide:layout-list" />
+                  <span>内容管理</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </NuxtLink>

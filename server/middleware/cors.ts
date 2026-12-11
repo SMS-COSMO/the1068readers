@@ -9,8 +9,8 @@ export default defineEventHandler((event) => {
   const path = event.path.split('?')[0] ?? '';
   if (!path.startsWith('/api/') || path.startsWith('/api/trpc'))
     return;
-  
-  setResponseHeaders(event, { 'Vary': 'Origin' });
+
+  setResponseHeaders(event, { Vary: 'Origin' });
 
   const origin = getRequestHeader(event, 'Origin');
   if (origin && apiAllowedOrigins.includes(origin)) {

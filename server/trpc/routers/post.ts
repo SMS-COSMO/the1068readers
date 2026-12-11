@@ -2,12 +2,15 @@ import type { TPostForm } from '~~/constants/validation';
 import { TRPCError } from '@trpc/server';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
+import { forceRejectLimit, submissionBannedMessage } from '~~/constants';
 import { postFormSchema } from '~~/constants/validation';
 import { db } from '~~/server/db';
 import { comments, postBooks, posts } from '~~/server/db/schema';
 import { getCommentStats, getPostStats } from '~~/server/utils/content';
 import { containsBlockWords } from '~~/server/utils/moderation';
 import { createPost, postTextFields, updatePost } from '~~/server/utils/post-service';
+import { getForceRejectedCount, isSubmissionBanned } from '~~/server/utils/submission';
+import { loadPostTags } from '~~/server/utils/tags';
 import { fitsInTime } from '~~/server/utils/time-window';
 import { protectedProcedure, router } from '../trpc';
 
@@ -16,10 +19,17 @@ async function assertPostable(input: TPostForm) {
     throw new TRPCError({ code: 'BAD_REQUEST', message: '投稿包含屏蔽词' });
 }
 
+async function assertNotBanned(userId: string) {
+  if (await isSubmissionBanned(userId))
+    throw new TRPCError({ code: 'FORBIDDEN', message: submissionBannedMessage });
+}
+
 export const postRouter = router({
   create: protectedProcedure
     .input(postFormSchema)
     .mutation(async ({ ctx, input }) => {
+      await assertNotBanned(ctx.user.id);
+
       if (!(await fitsInTime(new Date())))
         throw new TRPCError({ code: 'BAD_REQUEST', message: '当前不在投稿开放时间内' });
 
@@ -31,16 +41,29 @@ export const postRouter = router({
     .input(postFormSchema.extend({ id: z.number().int() }))
     .mutation(async ({ ctx, input }) => {
       const { id, ...rest } = input;
+
+      await assertNotBanned(ctx.user.id);
       await assertPostable(rest);
 
-      const updated = await updatePost(ctx.user.id, id, rest);
-      if (!updated)
+      const result = await updatePost(ctx.user.id, id, rest);
+      if (result === 'not_found')
         throw new TRPCError({ code: 'NOT_FOUND', message: '书评不存在' });
+      if (result === 'locked')
+        throw new TRPCError({ code: 'FORBIDDEN', message: '该投稿已被强制驳回，无法修改' });
     }),
 
   canSubmit: protectedProcedure
-    .query(async () => {
-      return await fitsInTime(new Date());
+    .query(async ({ ctx }) => {
+      const [open, forceRejectedCount] = await Promise.all([
+        fitsInTime(new Date()),
+        getForceRejectedCount(ctx.user.id),
+      ]);
+
+      return {
+        open,
+        banned: forceRejectedCount >= forceRejectLimit,
+        forceRejectedCount,
+      };
     }),
 
   /** 首页数据看板：全站/个人投稿统计 + 个人全部投稿 */
@@ -111,6 +134,8 @@ export const postRouter = router({
         getCommentStats(myCommentRows.map(row => row.id), userId),
       ]);
 
+      const postTags = await loadPostTags(myPostRows.map(row => row.id));
+
       return {
         global: {
           postCount: globalPosts?.[0]?.total ?? 0,
@@ -126,6 +151,7 @@ export const postRouter = router({
         },
         posts: myPostRows.map(row => ({
           ...row,
+          tags: postTags.get(row.id) ?? [],
           commentCount: postAggregates.get(row.id)?.commentCount ?? 0,
           likeCount: postAggregates.get(row.id)?.likeCount ?? 0,
         })),
@@ -150,6 +176,8 @@ export const postRouter = router({
       });
       if (!record)
         throw new TRPCError({ code: 'NOT_FOUND', message: '书评不存在' });
+
+      const postTags = await loadPostTags([record.id]);
 
       const commentRows = await db.query.comments.findMany({
         where: and(eq(comments.postId, record.id), eq(comments.state, 'approved')),
@@ -179,6 +207,7 @@ export const postRouter = router({
           updatedAt: record.updatedAt,
           commentCount: aggregate.get(record.id)?.commentCount ?? 0,
           likeCount: aggregate.get(record.id)?.likeCount ?? 0,
+          tags: postTags.get(record.id) ?? [],
           book: record.books.map(book => ({
             name: book.name,
             author: book.author,

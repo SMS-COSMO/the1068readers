@@ -18,6 +18,7 @@
       :time="post.createdAt"
       :category="post.category"
       :books="post.books"
+      :tags="post.tags"
       :content="post.content"
     />
   </div>

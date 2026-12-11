@@ -14,10 +14,31 @@ export const postBookSchema = z.object({
 
 export const postBooksSchema = z.array(postBookSchema).min(1, '请至少关联一本书').max(10, '最多关联10本书');
 
+/** 书评标签的数量与长度上限 */
+export const postTagLimits = {
+  count: 10,
+  length: 20,
+} as const;
+
+/** 单个标签：去空白、长度 1-20，统一转小写 */
+export const postTagSchema = z
+  .string()
+  .trim()
+  .min(1, '标签不能为空')
+  .max(postTagLimits.length, `标签长度最大为${postTagLimits.length}`)
+  .transform(value => value.toLowerCase());
+
+/** 标签列表：先按小写去重，再限制至多 10 个 */
+export const postTagsSchema = z
+  .array(postTagSchema)
+  .transform(value => [...new Set(value)])
+  .pipe(z.array(z.string()).max(postTagLimits.count, `最多${postTagLimits.count}个标签`));
+
 export const postFormSchema = z.object({
   title: z.string().trim().min(1, '请输入标题').max(100, '标题长度最大为100'),
   category: z.enum(postCategories),
   book: postBooksSchema,
+  tags: postTagsSchema.default([]),
   content: z.string().trim().min(1, '请输入书评内容').max(20000, '书评内容长度最大为20000'),
 });
 

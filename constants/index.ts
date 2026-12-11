@@ -17,6 +17,12 @@ export const postCategories = [
 
 export type TPostCategory = (typeof postCategories)[number];
 
+/** 被强制驳回的投稿累计达到该数量后，禁止该用户继续投稿任何内容 */
+export const forceRejectLimit = 3;
+
+/** 投稿被禁止时的统一提示文案 */
+export const submissionBannedMessage = `存在 ${forceRejectLimit} 篇及以上被强制驳回的投稿，你已被禁止投稿`;
+
 /**
  * 允许跨域调用对外 API 的网站列表。
  * 需要放开新的展示站时，在这里追加完整 origin（协议 + 域名 + 端口，不含末尾斜杠）。
@@ -37,6 +43,7 @@ export const permissionNames: ({ value: TPermission; label: string; icon: string
   { value: 'admin', label: '管理', icon: 'lucide:settings-2' },
   { value: 'manageUser', label: '管理用户', icon: 'lucide:user-cog' },
   { value: 'review', label: '审核投稿', icon: 'lucide:clipboard-check' },
+  { value: 'content', label: '内容管理', icon: 'lucide:layout-list' },
   { value: 'time', label: '开放时间', icon: 'lucide:clock' },
   { value: 'blockWords', label: '屏蔽词', icon: 'lucide:ban' },
 ];
@@ -46,6 +53,7 @@ export const breadCrumb: Record<string, string> = {
   'user': '用户管理',
   'review-post': '书评审核',
   'review-comment': '评论审核',
+  'content': '内容管理',
   'post': '书评管理',
   'time': '开放时间',
   'words': '屏蔽词',

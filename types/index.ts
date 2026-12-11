@@ -4,11 +4,11 @@ import type { AppRouter } from '~~/server/trpc/routers';
 export type RouterOutput = inferRouterOutputs<AppRouter>;
 export type RouterInput = inferRouterInputs<AppRouter>;
 
-// login: 登录站点；admin: 进入后台；review: 审核书评与评论；
+// login: 登录站点；admin: 进入后台；review: 审核书评与评论；content: 内容管理（可改判审核状态）；
 // time: 设置开放时间；blockWords: 管理屏蔽词；manageUser: 管理用户
-export type TPermission = 'login' | 'admin' | 'review' | 'time' | 'blockWords' | 'manageUser';
+export type TPermission = 'login' | 'admin' | 'review' | 'content' | 'time' | 'blockWords' | 'manageUser';
 
-export type TPostState = 'pending' | 'approved' | 'rejected';
+export type TPostState = 'pending' | 'approved' | 'rejected' | 'force_rejected';
 
 /** 首页数据看板中的一条书评投稿 */
 export interface TSubmissionPost {
@@ -18,6 +18,7 @@ export interface TSubmissionPost {
   state: TPostState;
   reason?: string | null;
   time: number;
+  tags: string[];
   commentCount: number;
   likeCount: number;
 }

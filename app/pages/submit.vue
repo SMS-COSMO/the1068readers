@@ -23,14 +23,17 @@
       </TimeAvailabilityDialog>
     </div>
 
-    <p v-if="!canSubmit" class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+    <p v-if="banned" class="rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+      {{ bannedMessage }}（当前被强制驳回 {{ submission?.forceRejectedCount ?? 0 }} 篇）
+    </p>
+    <p v-else-if="!canSubmit" class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
       当前不在投稿开放时间内，暂不接收投稿。
     </p>
 
-    <Card>
+    <Card v-if="!banned">
       <CardHeader>
         <CardTitle>书评信息</CardTitle>
-        <CardDescription>标题、分类、关联书籍与正文都会展示给审核员。</CardDescription>
+        <CardDescription>标题、分类、关联书籍、标签与正文都会展示给审核员。</CardDescription>
       </CardHeader>
       <CardContent>
         <PostEditor :submitting="isPending" submit-label="提交审核" @submit="submit" />
@@ -41,15 +44,20 @@
 
 <script setup lang="ts">
 import type { TPostForm } from '~~/constants/validation';
+import { submissionBannedMessage } from '~~/constants';
 
 const { $trpc } = useNuxtApp();
 const queryClient = useQueryClient();
 
-const { data: canSubmit, suspense } = useQuery({
+const { data: submission, suspense } = useQuery({
   queryFn: () => $trpc.post.canSubmit.query(),
   queryKey: ['post.canSubmit'],
 });
 await suspense();
+
+const banned = computed(() => submission.value?.banned ?? false);
+const bannedMessage = submissionBannedMessage;
+const canSubmit = computed(() => (submission.value?.open ?? false) && !banned.value);
 
 const { mutate: create, isPending } = useMutation({
   mutationFn: $trpc.post.create.mutate,

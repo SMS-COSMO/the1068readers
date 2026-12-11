@@ -29,6 +29,8 @@ export interface ApiBasicPost {
   time: number;
   category: string[];
   book: ApiBook[];
+  /** 自定义标签，已统一小写 */
+  tags: string[];
   preview: string;
   viewCount: number;
   commentCount: number;

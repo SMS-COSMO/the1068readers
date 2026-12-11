@@ -5,6 +5,7 @@ import { postCategories } from '~~/constants';
 import { postFormSchema } from '~~/constants/validation';
 import { db } from '../db';
 import { postBooks, posts } from '../db/schema';
+import { savePostTags } from './tags';
 
 /**
  * 对外 API 的发布书评入参。
@@ -23,6 +24,7 @@ export function postTextFields(input: TPostForm): string[] {
   return [
     input.title,
     input.content,
+    ...input.tags,
     ...input.book.flatMap(book => [book.name, book.author, book.publisher, book.isbn ?? '']),
   ];
 }
@@ -57,21 +59,27 @@ export async function createPost(authorId: string, input: TPostForm): Promise<nu
         position: index,
       })));
 
+    await savePostTags(tx, created.id, input.tags);
+
     return created.id;
   });
 }
 
+export type UpdatePostResult = 'ok' | 'not_found' | 'locked';
+
 /**
  * 修改自己的书评。任何修改都会清空驳回理由并重新进入审核队列。
- * 返回 false 表示书评不存在或不属于当前用户。
+ * 被强制驳回的书评不允许修改，返回 locked。
  */
-export async function updatePost(authorId: string, id: number, input: TPostForm): Promise<boolean> {
+export async function updatePost(authorId: string, id: number, input: TPostForm): Promise<UpdatePostResult> {
   const existing = await db.query.posts.findFirst({
     where: and(eq(posts.id, id), eq(posts.authorId, authorId)),
-    columns: { id: true },
+    columns: { id: true, state: true },
   });
   if (!existing)
-    return false;
+    return 'not_found';
+  if (existing.state === 'force_rejected')
+    return 'locked';
 
   await db.transaction(async (tx) => {
     await tx
@@ -82,6 +90,7 @@ export async function updatePost(authorId: string, id: number, input: TPostForm)
         category: input.category,
         state: 'pending',
         rejectMessage: null,
+        reviewedBy: null,
         updatedAt: new Date(),
       })
       .where(eq(posts.id, id));
@@ -98,7 +107,9 @@ export async function updatePost(authorId: string, id: number, input: TPostForm)
         isbn: book.isbn?.trim() || null,
         position: index,
       })));
+
+    await savePostTags(tx, id, input.tags);
   });
 
-  return true;
+  return 'ok';
 }

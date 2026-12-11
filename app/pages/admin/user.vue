@@ -1,12 +1,16 @@
 <template>
   <ScrollArea class="h-[calc(100svh-4rem)] p-4">
-    <div class="flex items-center pb-4">
+    <div class="flex flex-wrap items-center gap-3 pb-4">
       <Input
         class="max-w-sm"
         placeholder="搜索学号"
         :model-value="table.getColumn('id')?.getFilterValue() as string"
         @update:model-value=" table.getColumn('id')?.setFilterValue($event)"
       />
+      <div class="ml-auto flex items-center gap-2">
+        <Switch id="only-admin" v-model="onlyAdmin" />
+        <Label for="only-admin" class="cursor-pointer text-sm font-normal">仅显示管理员</Label>
+      </div>
     </div>
     <div class="rounded-md border">
       <Table>
@@ -139,7 +143,23 @@ const columns: ColumnDef<a>[] = [
       }),
     ),
   },
+  {
+    accessorKey: 'reviewCount',
+    header: '审核数量',
+    cell: ({ row }) => h('span', { class: 'font-mono' }, String(row.getValue('reviewCount') ?? 0)),
+  },
 ];
+
+const onlyAdmin = ref(false);
+
+/** 管理员 = 具有除“登录”以外任一权限的用户 */
+const tableData = computed(() => {
+  const all = (data.value ?? []) as a[];
+  if (!onlyAdmin.value)
+    return all;
+
+  return all.filter(user => user.permissions.some(permission => permission !== 'login'));
+});
 
 const sorting = ref<SortingState>([]);
 const columnFilters = ref<ColumnFiltersState>([]);
@@ -148,7 +168,7 @@ const rowSelection = ref({});
 const expanded = ref<ExpandedState>({});
 
 const table = useVueTable({
-  data: data as any,
+  data: tableData as any,
   columns,
   getCoreRowModel: getCoreRowModel(),
   getPaginationRowModel: getPaginationRowModel(),

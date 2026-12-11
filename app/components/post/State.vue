@@ -4,7 +4,7 @@
       <Icon :name="meta.icon" class="mr-1" />
       <span class="text-xs">{{ meta.label }}</span>
     </Badge>
-    <Badge v-if="state === 'rejected' && reason && !hideReason" variant="secondary">
+    <Badge v-if="(state === 'rejected' || state === 'force_rejected') && reason && !hideReason" variant="secondary">
       <span class="truncate font-normal">{{ reason }}</span>
     </Badge>
   </div>
@@ -41,6 +41,11 @@ const states: Record<
     label: '审核未通过',
     icon: 'lucide:thumbs-down',
     className: 'bg-red-50 dark:bg-red-200/50 border-red-100 dark:border-red-200 text-red-700 dark:text-red-200',
+  },
+  force_rejected: {
+    label: '强制驳回',
+    icon: 'lucide:ban',
+    className: 'bg-red-100 dark:bg-red-900/40 border-red-300 dark:border-red-800 text-red-900 dark:text-red-100',
   },
 };
 

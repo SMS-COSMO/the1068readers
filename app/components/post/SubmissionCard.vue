@@ -12,6 +12,14 @@
           <CardDescription v-if="item.type === 'comment'" class="mt-1 line-clamp-2">
             {{ item.content }}
           </CardDescription>
+          <div v-if="item.type === 'post' && item.tags.length" class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span v-for="tag in item.tags.slice(0, 5)" :key="tag" class="text-xs text-muted-foreground">
+              #{{ tag }}
+            </span>
+            <span v-if="item.tags.length > 5" class="text-xs text-muted-foreground">
+              +{{ item.tags.length - 5 }}
+            </span>
+          </div>
         </div>
         <PostState :state="item.state" :reason="item.reason" />
       </div>

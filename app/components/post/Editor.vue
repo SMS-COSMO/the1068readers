@@ -86,6 +86,19 @@
       </p>
     </div>
 
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-col">
+        <Label>标签</Label>
+        <span class="text-xs text-muted-foreground">可选，最多 {{ postTagLimits.count }} 个，每个不超过 {{ postTagLimits.length }} 字。</span>
+      </div>
+
+      <PostTagsField v-model="tags" />
+
+      <p v-if="tagsError" class="text-sm text-destructive">
+        {{ tagsError }}
+      </p>
+    </div>
+
     <FormField v-slot="{ componentField }" name="content">
       <FormItem>
         <FormLabel>书评内容</FormLabel>
@@ -106,9 +119,9 @@
 <script setup lang="ts">
 import type { TPostForm } from '~~/constants/validation';
 import { postCategories } from '~~/constants';
-import { postBooksSchema, postFormSchema } from '~~/constants/validation';
+import { postBooksSchema, postFormSchema, postTagLimits, postTagsSchema } from '~~/constants/validation';
 
-type TFormFields = Omit<TPostForm, 'book'>;
+type TFormFields = Omit<TPostForm, 'book' | 'tags'>;
 type TBookForm = TPostForm['book'][number];
 
 const props = defineProps<{
@@ -123,15 +136,17 @@ function emptyBook(): TBookForm {
   return { name: '', author: '', publisher: '', isbn: '' };
 }
 
-// vee-validate 返回的 values 是只读的，书籍数组单独维护，提交时再与标量字段合并
+// vee-validate 返回的 values 是只读的，书籍与标签单独维护，提交时再与标量字段合并
 const books = ref<TBookForm[]>(
   props.initialValue
     ? props.initialValue.book.map(book => ({ ...book }))
     : [emptyBook()],
 );
 
+const tags = ref<string[]>(props.initialValue?.tags ? [...props.initialValue.tags] : []);
+
 const { handleSubmit } = useForm<TFormFields>({
-  validationSchema: toTypedSchema(postFormSchema.omit({ book: true })),
+  validationSchema: toTypedSchema(postFormSchema.omit({ book: true, tags: true })),
   initialValues: {
     title: props.initialValue?.title ?? '',
     category: props.initialValue?.category ?? postCategories[0],
@@ -148,6 +163,7 @@ function removeBook(index: number) {
 }
 
 const bookError = ref('');
+const tagsError = ref('');
 
 watch(books, () => {
   bookError.value = '';
@@ -160,10 +176,18 @@ const onSubmit = handleSubmit((formValues) => {
     return;
   }
 
+  const parsedTags = postTagsSchema.safeParse(tags.value);
+  if (!parsedTags.success) {
+    tagsError.value = parsedTags.error.issues[0]?.message ?? '标签不合法';
+    return;
+  }
+
   bookError.value = '';
+  tagsError.value = '';
   emit('submit', {
     ...formValues,
     book: parsed.data,
+    tags: parsedTags.data,
   });
 });
 </script>

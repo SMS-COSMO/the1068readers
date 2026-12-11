@@ -58,7 +58,8 @@
           查看开放时间
         </Button>
       </TimeAvailabilityDialog>
-      <span v-if="!canSubmit" class="text-xs text-muted-foreground">当前不在投稿开放时间内。</span>
+      <span v-if="banned" class="text-xs text-destructive">{{ bannedMessage }}</span>
+      <span v-else-if="!canSubmit" class="text-xs text-muted-foreground">当前不在投稿开放时间内。</span>
     </section>
 
     <section class="flex flex-col gap-3">
@@ -101,23 +102,29 @@
 
 <script setup lang="ts">
 import type { TSubmission } from '~~/types';
+import { submissionBannedMessage } from '~~/constants';
 
 const userStore = useUserStore();
 const { $trpc } = useNuxtApp();
 
-const isAdmin = computed(() => userStore.permissions.includes('admin'));
+// 具有内容管理权限但没有管理权限的用户也需要进入后台
+const isAdmin = computed(() => userStore.permissions.includes('admin') || userStore.permissions.includes('content'));
 
 const { data: dashboard, suspense: dashboardSuspense, refetch: refreshMine, isFetching: isRefreshingMine } = useQuery({
   queryFn: () => $trpc.post.dashboard.query(),
   queryKey: ['post.dashboard'],
 });
 
-const { data: canSubmit, suspense: canSubmitSuspense } = useQuery({
+const { data: submission, suspense: canSubmitSuspense } = useQuery({
   queryFn: () => $trpc.post.canSubmit.query(),
   queryKey: ['post.canSubmit'],
   refetchInterval: 10000,
   refetchIntervalInBackground: false,
 });
+
+const banned = computed(() => submission.value?.banned ?? false);
+const bannedMessage = submissionBannedMessage;
+const canSubmit = computed(() => (submission.value?.open ?? false) && !banned.value);
 
 if (!userStore.loggedIn) {
   navigateTo('/login');
@@ -171,6 +178,7 @@ const items = computed<TSubmission[]>(() => {
     state: post.state,
     reason: post.rejectMessage,
     time: post.createdAt.getTime(),
+    tags: post.tags,
     commentCount: post.commentCount,
     likeCount: post.likeCount,
   }));

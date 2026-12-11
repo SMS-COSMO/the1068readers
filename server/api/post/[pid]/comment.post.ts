@@ -1,10 +1,12 @@
 import { and, eq } from 'drizzle-orm';
+import { submissionBannedMessage } from '~~/constants';
 import { commentFormSchema } from '~~/constants/validation';
 import { db } from '~~/server/db';
 import { comments, posts } from '~~/server/db/schema';
 import { apiFail, apiOk, getApiViewer, isJsonObject, readId, readJsonBody } from '~~/server/utils/api';
 import { serializeComments } from '~~/server/utils/content';
 import { containsBlockWords } from '~~/server/utils/moderation';
+import { isSubmissionBanned } from '~~/server/utils/submission';
 
 export default defineEventHandler(async (event) => {
   const pid = readId(getRouterParam(event, 'pid'));
@@ -14,6 +16,9 @@ export default defineEventHandler(async (event) => {
   const viewer = await getApiViewer(event);
   if (!viewer)
     return apiFail(event, 401, '用户未登录');
+
+  if (await isSubmissionBanned(viewer.id))
+    return apiFail(event, 403, submissionBannedMessage);
 
   const body = await readJsonBody(event);
   if (!isJsonObject(body))

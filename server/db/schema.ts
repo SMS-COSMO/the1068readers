@@ -9,6 +9,8 @@ export const users = pgTable('users', {
   uid: integer().generatedAlwaysAsIdentity().unique(),
   name: text(),
   permissions: json().notNull().$type<TPermission[]>().default(['login']),
+  /** 累计审核投稿数量（书评与评论皆计入），被内容管理改判时回退 */
+  reviewCount: integer().notNull().default(0),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -19,8 +21,10 @@ export const posts = pgTable('posts', {
   content: text().notNull(),
   /** 预设分类之一，单值存储；对外 API 以单元素数组返回 */
   category: text().notNull(),
-  state: text({ enum: ['pending', 'approved', 'rejected'] }).notNull().default('pending'),
+  state: text({ enum: ['pending', 'approved', 'rejected', 'force_rejected'] }).notNull().default('pending'),
   rejectMessage: text(),
+  /** 最近一次改变审核状态的用户；用户被删除时置空 */
+  reviewedBy: text().references(() => users.id, { onDelete: 'set null' }),
   viewCount: integer().notNull().default(0),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
@@ -43,13 +47,36 @@ export const postBooks = pgTable('post_books', {
   index('post_books_post_id_idx').on(table.postId),
 ]);
 
+/**
+ * 标签词表：名称统一小写后全站去重，供后续按标签聚合、筛选等功能复用。
+ */
+export const tags = pgTable('tags', {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: text().notNull().unique(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * 书评与标签的关联表：一篇书评至多 10 个标签，position 保持投稿时的顺序。
+ */
+export const postTags = pgTable('post_tags', {
+  postId: integer().notNull().references(() => posts.id, { onDelete: 'cascade' }),
+  tagId: integer().notNull().references(() => tags.id, { onDelete: 'cascade' }),
+  position: integer().notNull().default(0),
+}, table => [
+  primaryKey({ columns: [table.postId, table.tagId] }),
+  index('post_tags_tag_id_idx').on(table.tagId),
+]);
+
 export const comments = pgTable('comments', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   postId: integer().notNull().references(() => posts.id, { onDelete: 'cascade' }),
   authorId: text().notNull().references(() => users.id, { onDelete: 'cascade' }),
   content: text().notNull(),
-  state: text({ enum: ['pending', 'approved', 'rejected'] }).notNull().default('pending'),
+  state: text({ enum: ['pending', 'approved', 'rejected', 'force_rejected'] }).notNull().default('pending'),
   rejectMessage: text(),
+  /** 最近一次改变审核状态的用户；用户被删除时置空 */
+  reviewedBy: text().references(() => users.id, { onDelete: 'set null' }),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 }, table => [
@@ -91,8 +118,10 @@ export const blockWords = pgTable('block-words', {
 });
 
 export const usersRelations = relations(users, ({ many }) => ({
-  posts: many(posts),
-  comments: many(comments),
+  posts: many(posts, { relationName: 'posts_author' }),
+  comments: many(comments, { relationName: 'comments_author' }),
+  reviewedPosts: many(posts, { relationName: 'posts_reviewer' }),
+  reviewedComments: many(comments, { relationName: 'comments_reviewer' }),
   postLikes: many(postLikes),
   commentLikes: many(commentLikes),
 }));
@@ -101,8 +130,15 @@ export const postsRelations = relations(posts, ({ one, many }) => ({
   author: one(users, {
     fields: [posts.authorId],
     references: [users.id],
+    relationName: 'posts_author',
+  }),
+  reviewer: one(users, {
+    fields: [posts.reviewedBy],
+    references: [users.id],
+    relationName: 'posts_reviewer',
   }),
   books: many(postBooks),
+  tags: many(postTags),
   comments: many(comments),
   likes: many(postLikes),
 }));
@@ -122,8 +158,29 @@ export const commentsRelations = relations(comments, ({ one, many }) => ({
   author: one(users, {
     fields: [comments.authorId],
     references: [users.id],
+    relationName: 'comments_author',
+  }),
+  reviewer: one(users, {
+    fields: [comments.reviewedBy],
+    references: [users.id],
+    relationName: 'comments_reviewer',
   }),
   likes: many(commentLikes),
+}));
+
+export const tagsRelations = relations(tags, ({ many }) => ({
+  posts: many(postTags),
+}));
+
+export const postTagsRelations = relations(postTags, ({ one }) => ({
+  post: one(posts, {
+    fields: [postTags.postId],
+    references: [posts.id],
+  }),
+  tag: one(tags, {
+    fields: [postTags.tagId],
+    references: [tags.id],
+  }),
 }));
 
 export const postLikesRelations = relations(postLikes, ({ one }) => ({

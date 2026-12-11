@@ -13,6 +13,12 @@
       </div>
     </header>
 
+    <div v-if="tags?.length" class="flex flex-wrap items-center gap-1.5">
+      <Badge v-for="tag in tags" :key="tag" variant="outline" class="font-normal">
+        #{{ tag }}
+      </Badge>
+    </div>
+
     <div class="flex flex-col gap-2">
       <div v-for="(book, index) in books" :key="index" class="rounded-lg border p-3">
         <div class="text-sm font-medium">
@@ -38,6 +44,7 @@ defineProps<{
   time: Date | number;
   category: string;
   books: { name: string; author: string; publisher: string; isbn?: string | null }[];
+  tags?: string[];
   content: string;
 }>();
 </script>

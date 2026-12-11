@@ -4,6 +4,7 @@ import type { posts } from '../db/schema';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { db } from '../db';
 import { commentLikes, comments, postBooks, postLikes } from '../db/schema';
+import { loadPostTags } from './tags';
 
 interface AuthorInfo {
   uid: number | null;
@@ -208,8 +209,9 @@ export async function serializeBasicPosts(records: PostRecord[], viewerId?: stri
     return [];
 
   const ids = records.map(record => record.id);
-  const [books, stats, topComments] = await Promise.all([
+  const [books, tags, stats, topComments] = await Promise.all([
     loadBooks(ids),
+    loadPostTags(ids),
     getPostStats(ids, viewerId),
     loadTopComments(ids, viewerId),
   ]);
@@ -225,6 +227,7 @@ export async function serializeBasicPosts(records: PostRecord[], viewerId?: stri
       time: record.createdAt.getTime(),
       category: [record.category],
       book: books.get(record.id) ?? [],
+      tags: tags.get(record.id) ?? [],
       preview: makePreview(record.content),
       viewCount: record.viewCount,
       commentCount: aggregate.commentCount,

@@ -33,6 +33,7 @@
         :time="comment.post.createdAt"
         :category="comment.post.category"
         :books="comment.post.books"
+        :tags="comment.post.tags"
         :content="comment.post.content"
       />
     </section>

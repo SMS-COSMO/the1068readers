@@ -18,7 +18,23 @@
       </div>
     </header>
 
-    <Card>
+    <div v-if="detail?.post.tags.length" class="flex flex-wrap items-center gap-1.5">
+      <Badge v-for="tag in detail.post.tags" :key="tag" variant="outline" class="font-normal">
+        #{{ tag }}
+      </Badge>
+    </div>
+
+    <Card v-if="detail?.post.state === 'force_rejected'">
+      <CardHeader>
+        <CardTitle>该投稿已被强制驳回</CardTitle>
+        <CardDescription>强制驳回的投稿不能修改，也不能重新提交审核。</CardDescription>
+      </CardHeader>
+      <CardContent v-if="detail.post.rejectMessage" class="text-sm text-foreground">
+        {{ detail.post.rejectMessage }}
+      </CardContent>
+    </Card>
+
+    <Card v-else>
       <CardHeader>
         <CardTitle>修改书评</CardTitle>
         <CardDescription>修改后需要重新进入审核队列。</CardDescription>
@@ -101,6 +117,7 @@ const initialValue = computed<TPostForm | undefined>(() => {
       publisher: book.publisher,
       isbn: book.isbn,
     })),
+    tags: post.tags,
     content: post.content,
   };
 });

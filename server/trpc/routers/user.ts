@@ -170,7 +170,7 @@ export const userRouter = router({
   editPermission: adminProcedure
     .input(z.object({
       id: z.string(),
-      permissions: z.enum(['login', 'admin', 'review', 'manageUser', 'time', 'blockWords']).array(),
+      permissions: z.enum(['login', 'admin', 'review', 'content', 'manageUser', 'time', 'blockWords']).array(),
     }))
     .use(requirePermission(['manageUser']))
     .mutation(async ({ input }) => {
