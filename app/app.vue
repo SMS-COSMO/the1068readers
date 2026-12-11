@@ -7,10 +7,15 @@
 </template>
 
 <script setup lang="ts">
+import { siteName } from '~~/constants';
 import '@ztl-uwu/v-calendar/style.css';
 
+// 标题统一为「页面名 - 站点名」，页面只负责给页面名
+useHead({
+  titleTemplate: (title?: string) => (title ? `${title} - ${siteName}` : siteName),
+});
+
 useSeoMeta({
-  title: 'the1068readers 书评系统',
   description: 'the1068readers 书评系统 Made by COSMO.',
   ogTitle: 'the1068readers 书评系统',
   ogDescription: 'the1068readers 书评系统 Made by COSMO.',

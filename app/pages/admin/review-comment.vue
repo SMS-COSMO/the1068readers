@@ -71,6 +71,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '评论审核' });
+
 const { $trpc } = useNuxtApp();
 const layout = useCookie<number[]>('review-comment-resizable:layout', {
   default: () => [35, 65],

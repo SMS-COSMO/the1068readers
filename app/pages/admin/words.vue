@@ -32,6 +32,9 @@
 definePageMeta({
   layout: 'admin',
 });
+
+useHead({ title: '屏蔽词' });
+
 const { $trpc } = useNuxtApp();
 
 const { data, suspense } = useQuery({

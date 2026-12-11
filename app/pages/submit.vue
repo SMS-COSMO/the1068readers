@@ -46,6 +46,8 @@
 import type { TPostForm } from '~~/constants/validation';
 import { submissionBannedMessage } from '~~/constants';
 
+useHead({ title: '投稿书评' });
+
 const { $trpc } = useNuxtApp();
 const queryClient = useQueryClient();
 

@@ -50,6 +50,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '数据看板' });
+
 const userStore = useUserStore();
 
 if (!userStore.permissions.includes('admin'))

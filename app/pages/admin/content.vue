@@ -152,6 +152,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '内容管理' });
+
 const PAGE_SIZE = 20;
 
 const { $trpc } = useNuxtApp();

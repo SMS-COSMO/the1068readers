@@ -104,6 +104,8 @@
 import type { TSubmission } from '~~/types';
 import { submissionBannedMessage } from '~~/constants';
 
+useHead({ title: '首页' });
+
 const userStore = useUserStore();
 const { $trpc } = useNuxtApp();
 

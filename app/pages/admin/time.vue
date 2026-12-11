@@ -40,6 +40,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '开放时间' });
+
 const { $trpc } = useNuxtApp();
 const layout = useCookie<number[]>('time-resizable:layout', {
   default: () => [35, 65],

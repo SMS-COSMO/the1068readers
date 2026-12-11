@@ -99,6 +99,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '用户管理' });
+
 const { $trpc } = useNuxtApp();
 
 const { data, suspense } = useQuery({

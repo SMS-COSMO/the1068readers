@@ -48,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+useHead({ title: '数据统计' });
+
 const { $trpc } = useNuxtApp();
 
 const { data: overview, suspense: overviewSuspense } = useQuery({

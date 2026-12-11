@@ -81,6 +81,8 @@
 <script setup lang="ts">
 import type { TPostForm } from '~~/constants/validation';
 
+useHead({ title: '书评管理' });
+
 const route = useRoute();
 const postId = Number(route.params.id);
 

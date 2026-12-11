@@ -68,6 +68,8 @@ definePageMeta({
   layout: 'admin',
 });
 
+useHead({ title: '书评审核' });
+
 const { $trpc } = useNuxtApp();
 const layout = useCookie<number[]>('review-post-resizable:layout', {
   default: () => [35, 65],

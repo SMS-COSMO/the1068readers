@@ -17,6 +17,9 @@ export const postCategories = [
 
 export type TPostCategory = (typeof postCategories)[number];
 
+/** 站点名称，浏览器标题等展示品牌的地方统一取这里 */
+export const siteName = 'the1068readers';
+
 /** 被强制驳回的投稿累计达到该数量后，禁止该用户继续投稿任何内容 */
 export const forceRejectLimit = 3;
 

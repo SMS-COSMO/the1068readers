@@ -111,6 +111,8 @@
 import type { RouterOutput } from '~~/types';
 import { apiAllowedOrigins } from '~~/constants';
 
+useHead({ title: '登录' });
+
 const { $trpc } = useNuxtApp();
 const route = useRoute();
 
