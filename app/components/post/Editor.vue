@@ -92,7 +92,7 @@
         <span class="text-xs text-muted-foreground">可选，最多 {{ postTagLimits.count }} 个，每个不超过 {{ postTagLimits.length }} 字。</span>
       </div>
 
-      <PostTagsField v-model="tags" />
+      <PostTagsField ref="tagsField" v-model="tags" />
 
       <p v-if="tagsError" class="text-sm text-destructive">
         {{ tagsError }}
@@ -144,6 +144,7 @@ const books = ref<TBookForm[]>(
 );
 
 const tags = ref<string[]>(props.initialValue?.tags ? [...props.initialValue.tags] : []);
+const tagsField = ref<{ commit: () => boolean }>();
 
 const { handleSubmit } = useForm<TFormFields>({
   validationSchema: toTypedSchema(postFormSchema.omit({ book: true, tags: true })),
@@ -169,10 +170,20 @@ watch(books, () => {
   bookError.value = '';
 }, { deep: true });
 
+watch(tags, () => {
+  tagsError.value = '';
+}, { deep: true });
+
 const onSubmit = handleSubmit((formValues) => {
   const parsed = postBooksSchema.safeParse(books.value);
   if (!parsed.success) {
     bookError.value = parsed.error.issues[0]?.message ?? '请完整填写书籍信息';
+    return;
+  }
+
+  // 输入框里还可能留着没按回车的内容，先把它落成标签
+  if (tagsField.value?.commit() === false) {
+    tagsError.value = '还有未添加的标签，请修改或清空后再提交';
     return;
   }
 
