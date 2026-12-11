@@ -76,6 +76,9 @@
             </TableHead>
             <TableHead>{{ mode === 'post' ? '标题' : '评论内容' }}</TableHead>
             <TableHead class="w-40">
+              发布人
+            </TableHead>
+            <TableHead class="w-40">
               审核人
             </TableHead>
             <TableHead class="w-48">
@@ -102,6 +105,11 @@
                   {{ item.type === 'post' ? item.title : item.content }}
                 </div>
               </TableCell>
+              <TableCell>
+                <div class="max-w-40 truncate text-sm">
+                  {{ item.author?.name || item.author?.id || '—' }}
+                </div>
+              </TableCell>
               <TableCell class="text-sm">
                 <span v-if="item.reviewer">{{ item.reviewer.name ?? item.reviewer.id }}</span>
                 <span v-else class="text-muted-foreground">未审核</span>
@@ -118,7 +126,7 @@
           </template>
 
           <TableRow v-else>
-            <TableCell :colspan="5" class="h-24 text-center text-sm text-muted-foreground">
+            <TableCell :colspan="6" class="h-24 text-center text-sm text-muted-foreground">
               {{ isFetching ? '加载中……' : '没有符合条件的内容。' }}
             </TableCell>
           </TableRow>
