@@ -2,10 +2,9 @@
   <ScrollArea class="h-[calc(100svh-4rem)] p-4">
     <div class="flex flex-wrap items-center gap-3 pb-4">
       <Input
+        v-model="globalFilter"
         class="max-w-sm"
-        placeholder="搜索学号"
-        :model-value="table.getColumn('id')?.getFilterValue() as string"
-        @update:model-value=" table.getColumn('id')?.setFilterValue($event)"
+        placeholder="搜索学号或 UID"
       />
       <div class="ml-auto flex items-center gap-2">
         <Switch id="only-admin" v-model="onlyAdmin" />
@@ -73,7 +72,6 @@
 <script setup lang="ts">
 import type {
   ColumnDef,
-  ColumnFiltersState,
   ExpandedState,
   SortingState,
   VisibilityState,
@@ -112,6 +110,11 @@ await suspense();
 type a = RouterOutput['user']['list'][0];
 
 const columns: ColumnDef<a>[] = [
+  {
+    accessorKey: 'uid',
+    header: 'UID',
+    cell: ({ row }) => h('span', { class: 'font-mono' }, String(row.getValue('uid') ?? '')),
+  },
   {
     accessorKey: 'id',
     header: '学号',
@@ -164,7 +167,7 @@ const tableData = computed(() => {
 });
 
 const sorting = ref<SortingState>([]);
-const columnFilters = ref<ColumnFiltersState>([]);
+const globalFilter = ref('');
 const columnVisibility = ref<VisibilityState>({});
 const rowSelection = ref({});
 const expanded = ref<ExpandedState>({});
@@ -172,19 +175,26 @@ const expanded = ref<ExpandedState>({});
 const table = useVueTable({
   data: tableData as any,
   columns,
+  // 一个搜索框同时匹配学号与对外 UID
+  globalFilterFn: (row, _columnId, filterValue) => {
+    const keyword = String(filterValue ?? '').trim().toLowerCase();
+    if (!keyword)
+      return true;
+    return row.original.id.toLowerCase().includes(keyword)
+      || String(row.original.uid ?? '').includes(keyword);
+  },
   getCoreRowModel: getCoreRowModel(),
   getPaginationRowModel: getPaginationRowModel(),
   getSortedRowModel: getSortedRowModel(),
   getFilteredRowModel: getFilteredRowModel(),
   getExpandedRowModel: getExpandedRowModel(),
   onSortingChange: updaterOrValue => valueUpdater(updaterOrValue, sorting),
-  onColumnFiltersChange: updaterOrValue => valueUpdater(updaterOrValue, columnFilters),
   onColumnVisibilityChange: updaterOrValue => valueUpdater(updaterOrValue, columnVisibility),
   onRowSelectionChange: updaterOrValue => valueUpdater(updaterOrValue, rowSelection),
   onExpandedChange: updaterOrValue => valueUpdater(updaterOrValue, expanded),
   state: {
     get sorting() { return sorting.value; },
-    get columnFilters() { return columnFilters.value; },
+    get globalFilter() { return globalFilter.value; },
     get columnVisibility() { return columnVisibility.value; },
     get rowSelection() { return rowSelection.value; },
     get expanded() { return expanded.value; },
